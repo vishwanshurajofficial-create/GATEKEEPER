@@ -95,6 +95,149 @@ to secret-named variables. It can miss unknown formats, split or encoded values,
 over-redacts names that merely contain a secret-like segment. Never rely on it to sanitize a real
 credential: keep credentials out of test output in the first place.
 
+## GitHub Actions connector (Mission 003)
+
+The connector turns a failed GitHub Actions pull-request run into a normalized incident, and then into the
+same `InvestigationRequest` the engine already consumes. It is **read-only** and it is **not** a GitHub
+integration that has been exercised live: it has been proven against a scripted API fixture, not against
+the GitHub API. No live investigation has been performed.
+
+### Supported workflow types
+
+| Dimension | Supported | Rejected with |
+| --- | --- | --- |
+| Event | `pull_request` only | `run_event_unsupported` |
+| Conclusion | `failure`, `timed_out` | `run_not_failed` |
+| Workflow name | `ci` only | `workflow_unsupported` |
+| Job set | at least one job whose name matches `vitest` | `vitest_job_missing` |
+| Profile | TypeScript + Vitest (`github-actions/vitest-node22`) | `workflow_unsupported` |
+| PR association | the run's own PR list, confirmed against the PR head SHA | `pr_head_mismatch`, `pull_request_unresolved` |
+| Commits | full 40-character base and PR SHAs, and they must differ | `base_sha_missing`, `pr_sha_missing`, `revisions_identical` |
+
+Anything else is unsupported. A `push` run that failed is never investigated, and a failed run is never
+assumed to belong to a pull request merely because it failed: the PR the API reports is accepted only when
+its head commit equals the run's head commit. A run whose PR association is missing or stale produces no
+incident at all (`IncidentIncomplete`), not a partial one.
+
+### Read-only API operations
+
+Every operation is a `GET`. There is no code path in this connector that can create a branch, push a
+commit, comment on a pull request, merge, modify a workflow or dispatch an Actions run.
+
+| Operation | Endpoint |
+| --- | --- |
+| List failed PR runs | `GET /repos/{owner}/{repo}/actions/runs?event=pull_request&status=failure` |
+| Run metadata | `GET /repos/{owner}/{repo}/actions/runs/{id}` |
+| Jobs | `GET /repos/{owner}/{repo}/actions/runs/{id}/jobs` |
+| Pull request | `GET /repos/{owner}/{repo}/pulls/{number}` |
+| Job log | `GET /repos/{owner}/{repo}/actions/jobs/{jobId}/logs` |
+
+A test asserts that every request issued while building an incident has `method: "GET"`.
+
+### Authentication
+
+A credential provider is injected; the connector never reads a token itself and never stores one.
+`envCredentialProvider()` reads the first non-empty of `GATEKEEPER_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN`
+at call time. GATEKEEPER's own variable wins so a shell-wide `GH_TOKEN` cannot silently widen this
+connector's authority. With no token the connector makes anonymous read-only calls, which succeed only for
+public repositories.
+
+The GitHub CLI's keyring session is **not** read by the current provider: `gh auth token` would require
+running a subprocess that prints a credential, which the mission's policy forbids without a reviewed
+adapter. Export a token into `GATEKEEPER_GITHUB_TOKEN` yourself to use the connector authenticated.
+
+No token ever reaches a container, a Replay Capsule, an evidence artifact or a log line. A token that
+appears in error text is scrubbed, and a token-shaped string that appears in CI output is redacted.
+
+### Incident eligibility rules
+
+`assessIncident()` reports every check it made, including skipped ones, so a rejection can be explained
+rather than only stated. All checks must pass; each failure maps to a stable machine code:
+
+| Check | Code on failure |
+| --- | --- |
+| `event` | `run_event_unsupported` |
+| `run_conclusion` | `run_not_failed` |
+| `repository_identity` | `repository_identity_invalid` |
+| `pr_head_matches_run` | `pr_head_mismatch` |
+| `base_sha` / `pr_sha` | `base_sha_missing` / `pr_sha_missing` |
+| `revisions_differ` | `revisions_identical` |
+| `workflow_profile` | `workflow_unsupported` |
+| `vitest_job` | `vitest_job_missing` |
+| `image_digest` | `image_digest_invalid` |
+| `failed_jobs` | `failed_jobs_missing` |
+| `logs_available` | `logs_unavailable` |
+
+### Log retrieval and redaction
+
+Logs are fetched for failed jobs only, capped at five per incident. The log endpoint redirects to signed
+storage, and the redirect is followed **without** the `Authorization` header, so a signed URL never receives
+the credential. Each artifact records an outcome:
+
+| Outcome | Meaning | Blocks investigation |
+| --- | --- | --- |
+| `retrieved` | whole log, redacted | no |
+| `truncated` | redacted prefix, capped at 256 KiB / 5000 lines | no |
+| `missing` | the API has no log for this job (404) | yes |
+| `access_denied` | the credential may not read it (401/403) | yes |
+| `unavailable` | transport or server failure | yes |
+
+Content is redacted with `gatekeeper-redaction/v1` (private keys, AWS key IDs, GitHub tokens, OpenAI-style
+keys, Slack tokens, `Bearer`/`Basic` credentials, secret-named assignments) and hashed with SHA-256. As
+elsewhere in GATEKEEPER, redaction is best-effort and not a guarantee.
+
+**Logs are never used to infer a root cause.** They are evidence for a human and context for the capsule;
+only the Docker replay produces a diagnosis.
+
+### Limitations
+
+- **No live run has been performed.** The connector is verified against a scripted fixture only.
+- TypeScript + Vitest, one workflow named `ci`. No matrix expansion, no reusable workflows, no other
+  runner or language.
+- `explain` stops at the `InvestigationRequest` boundary and refuses to execute it
+  (`review-only:no-execution`), so there is no silent fallback to simulated results. Only `investigate`
+  executes, and only after acquiring both exact revisions and a verified container digest.
+- A GitHub run and a local Docker replay are different environments. The capsule reports the container
+  digest it actually used; it does not claim to have reproduced GitHub's runner.
+- Rate limits are retried on `retry-after`, bounded to three attempts. An exhausted limit surfaces as
+  `rate_limited` rather than as partial data.
+
+### CLI
+
+```bash
+npm run github -- list    --repo acme/shop            # failed pull-request runs
+npm run github -- inspect --repo acme/shop --run 9001 # run, jobs, PR, SHAs, log outcomes
+npm run github -- explain --repo acme/shop --run 9001 # eligibility, then the request it would build
+npm run github -- smoke   --repo acme/shop --run 9001 # read-only live check of one selected run
+npm run github -- investigate --repo acme/shop --run 9001 [--live-credentials] [--out <dir>]
+```
+
+`investigate` is the whole pipeline: incident -> eligibility -> logs -> image identity -> exact revision
+acquisition -> Docker replay -> diagnosis -> sealed and independently verified Replay Capsule. It requires
+the repository and run id explicitly and never picks a run itself. `--live-credentials` opts in to reading
+the existing `gh` keyring session through `gh auth token --hostname github.com`; without it the run is
+anonymous. A credential read failure exits `3` and does not fall back to anonymous access. The token is
+held in memory, never printed, never written to a capsule and never passed into a container.
+
+Output is labelled `[LIVE GITHUB]` or `[FIXTURE]`. Exit codes: `0` success, `1` rejected or error,
+`2` bad arguments, `3` authentication failure. `--repo` accepts `owner/name` or `github.com/owner/name`.
+
+`smoke` is the one live read-only step: it retrieves the selected run, its jobs, its pull request, both
+commit SHAs and its failure logs, reports them, and stops. It runs no container and produces no capsule.
+Its test drives it against the scripted fixture, so its behaviour is verified even though no live call
+has been made.
+
+### Execution image identity
+
+A tag (`gatekeeper-vitest-runner:2.0.0`) is a lookup key, never an identity. `resolveGitHubProfile()`
+resolves it to an immutable `sha256:` id and returns the profile that carries that digest; if the image does
+not resolve, it fails instead of planning an investigation without one. The digest is local to the machine
+that built the image, so it is resolved at run time and never committed as a constant.
+
+```bash
+docker image inspect gatekeeper-vitest-runner:2.0.0 --format '{{.Id}}'
+```
+
 ## Install
 
 ```bash

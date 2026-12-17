@@ -84,27 +84,42 @@ export async function probeDocker(runner: CommandRunner): Promise<DockerAvailabi
   }
 }
 
+const DIGEST_PATTERN = /^sha256:[0-9a-f]{64}$/;
+
 /**
  * Resolves a local image to its immutable digest. Uses the image ID when no repo digest exists,
  * so a locally built fixture image still gets a stable immutable identity.
  */
+/**
+ * Where the immutable identity came from. A locally built image has an image ID but no registry
+ * manifest digest; the two are not interchangeable and must never be reported as the same thing.
+ */
+export type ImageIdentityProvenance = "registry-repo-digest" | "local-image-id";
+
+export interface ResolvedImageIdentity {
+  readonly digest: string;
+  readonly imageId: string;
+  readonly provenance: ImageIdentityProvenance;
+}
+
 export async function resolveImageDigest(
   runner: CommandRunner,
   imageReference: string
-): Promise<{ readonly digest: string; readonly imageId: string }> {
+): Promise<ResolvedImageIdentity> {
   const format =
     '{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}none{{end}}|{{.Id}}|{{.Os}}/{{.Architecture}}';
   const line = await requireSuccess(runner, ["image", "inspect", imageReference, "--format", format], 60_000, `docker image inspect ${imageReference}`);
   const [repoDigest, imageId, platform] = line.split("|");
-  if (!imageId || !imageId.startsWith("sha256:")) {
-    throw new InfrastructureFailure(`could not resolve an immutable id for image ${imageReference}`);
+  // "sha256:" plus sixty-four hex characters, never a bare prefix and never a tag.
+  if (!imageId || !DIGEST_PATTERN.test(imageId)) {
+    throw new InfrastructureFailure(`could not resolve an immutable id for image ${imageReference}: '${imageId ?? ""}'`);
   }
   if (platform && !platform.startsWith("linux/")) {
     throw new InfrastructureFailure(`image ${imageReference} is not a linux image (${platform})`);
   }
-  if (repoDigest && repoDigest.startsWith("sha256:")) {
-    return { digest: repoDigest, imageId };
+  if (repoDigest && /@sha256:[0-9a-f]{64}$/.test(repoDigest)) {
+    return { digest: repoDigest.slice(repoDigest.indexOf("@") + 1), imageId, provenance: "registry-repo-digest" };
   }
   // A locally built image has no RepoDigest; its image ID is still content-addressed and immutable.
-  return { digest: imageId, imageId };
+  return { digest: imageId, imageId, provenance: "local-image-id" };
 }

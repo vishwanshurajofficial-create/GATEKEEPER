@@ -6,6 +6,7 @@
     "start": "tsx quickstart.ts",
     "test": "vitest run",
     "investigate": "tsx scripts/gatekeeper.ts",
+    "github": "tsx scripts/github.ts",
     "typecheck": "tsc --noEmit",
     "validate": "omega validate --spec omega.agent.json --json",
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
