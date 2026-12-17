@@ -1,0 +1,7 @@
+# The runner image needs exactly two fixture lockfile files and one harness script.
+# Everything else is excluded, so .git, .env*, credentials, .omega secrets, node_modules and
+# unrelated host files can never enter a build context.
+**
+!fixtures/vitest-basic/package.json
+!fixtures/vitest-basic/package-lock.json
+!docker/vitest-runner/run.mjs

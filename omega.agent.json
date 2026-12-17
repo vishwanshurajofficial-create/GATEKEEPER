@@ -1,0 +1,389 @@
+{
+  "id": "gatekeeper",
+  "name": "GATEKEEPER",
+  "instructions": "Operate as Investigates Failed Typescript And Vitest Agent. User goal: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes. For research work, cite primary sources, separate direct evidence from inference, and state uncertainty.",
+  "model": "echo",
+  "description": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+  "modalities": [
+    "text",
+    "file",
+    "image",
+    "event"
+  ],
+  "tools": [
+    "search_docs",
+    "lookup_account",
+    "create_ticket",
+    "web_search",
+    "read_url",
+    "extract_pdf",
+    "quote_sources",
+    "terminal_exec",
+    "terminal_read",
+    "terminal_write",
+    "terminal_list"
+  ],
+  "skills": [
+    "support-triage",
+    "customer-escalation",
+    "source-triage",
+    "citation-review",
+    "repo-inspection",
+    "test-driven-debugging"
+  ],
+  "memory": {
+    "enabled": true,
+    "scopes": [
+      "agent",
+      "workspace",
+      "session"
+    ],
+    "kinds": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "topK": 12,
+    "contextBudget": 1800,
+    "writeUserMessages": true,
+    "writeAssistantMessages": true,
+    "tags": [
+      "engineering",
+      "support",
+      "research",
+      "terminal"
+    ]
+  },
+  "learning": {
+    "mode": "supervised",
+    "minConfidence": 0.84,
+    "promoteAfter": 4,
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "evidence",
+      "code-review"
+    ]
+  },
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    },
+    {
+      "id": "cite-uncertainty",
+      "description": "Separate evidence from inference and label uncertain claims.",
+      "severity": "warn"
+    },
+    {
+      "id": "preserve-user-work",
+      "description": "Never revert unrelated user changes or delete unverified files.",
+      "severity": "warn"
+    },
+    {
+      "id": "test-before-finish",
+      "description": "Run relevant verification before declaring completion.",
+      "severity": "warn"
+    }
+  ],
+  "metadata": {
+    "omegaBuilderBrief": {
+      "source": "brief-compiler",
+      "brief": "Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "category": "engineering",
+      "signals": [
+        "support",
+        "research",
+        "terminal"
+      ],
+      "tools": [
+        "search_docs",
+        "lookup_account",
+        "create_ticket",
+        "web_search",
+        "read_url",
+        "extract_pdf",
+        "quote_sources",
+        "terminal_exec",
+        "terminal_read",
+        "terminal_write",
+        "terminal_list"
+      ],
+      "guardrails": [
+        "no-secrets",
+        "cite-uncertainty",
+        "preserve-user-work",
+        "test-before-finish"
+      ]
+    },
+    "omegaInit": {
+      "source": "omega init",
+      "brief": "Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "generatedAt": "2026-12-17T05:27:56.118Z",
+      "sandboxMode": "local"
+    },
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "agent_spec",
+    "omegaBlueprint": {
+      "id": "gatekeeper-blueprint",
+      "name": "GATEKEEPER Blueprint",
+      "entryNodeId": "agent",
+      "releaseGates": [
+        {
+          "nodeId": "eval_gate",
+          "kind": "eval",
+          "id": "quality-gate",
+          "required": true,
+          "command": "omega eval --spec omega.agent.json --suite examples/omega.eval.json"
+        },
+        {
+          "nodeId": "simulation_gate",
+          "kind": "simulation",
+          "id": "conversation-gate",
+          "required": true,
+          "command": "omega simulate --spec omega.agent.json --scenario examples/omega.simulation.json"
+        },
+        {
+          "nodeId": "optimization_gate",
+          "kind": "optimization",
+          "id": "safe-optimizer",
+          "required": true,
+          "command": "omega optimize --plan examples/omega.optimize.json"
+        }
+      ],
+      "modules": [
+        {
+          "nodeId": "agent",
+          "kind": "agent",
+          "label": "GATEKEEPER",
+          "status": "compiled",
+          "detail": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube."
+        },
+        {
+          "nodeId": "model",
+          "kind": "model",
+          "label": "echo",
+          "status": "compiled",
+          "detail": "echo with text, file, image, event modalities"
+        },
+        {
+          "nodeId": "tool_search_docs",
+          "kind": "tool",
+          "label": "search_docs",
+          "status": "compiled",
+          "detail": "search_docs"
+        },
+        {
+          "nodeId": "tool_lookup_account",
+          "kind": "tool",
+          "label": "lookup_account",
+          "status": "compiled",
+          "detail": "lookup_account"
+        },
+        {
+          "nodeId": "tool_create_ticket",
+          "kind": "tool",
+          "label": "create_ticket",
+          "status": "compiled",
+          "detail": "create_ticket"
+        },
+        {
+          "nodeId": "tool_web_search",
+          "kind": "tool",
+          "label": "web_search",
+          "status": "compiled",
+          "detail": "web_search"
+        },
+        {
+          "nodeId": "tool_read_url",
+          "kind": "tool",
+          "label": "read_url",
+          "status": "compiled",
+          "detail": "read_url"
+        },
+        {
+          "nodeId": "tool_extract_pdf",
+          "kind": "tool",
+          "label": "extract_pdf",
+          "status": "compiled",
+          "detail": "extract_pdf"
+        },
+        {
+          "nodeId": "tool_quote_sources",
+          "kind": "tool",
+          "label": "quote_sources",
+          "status": "compiled",
+          "detail": "quote_sources"
+        },
+        {
+          "nodeId": "tool_terminal_exec",
+          "kind": "tool",
+          "label": "terminal_exec",
+          "status": "compiled",
+          "detail": "terminal_exec"
+        },
+        {
+          "nodeId": "tool_terminal_read",
+          "kind": "tool",
+          "label": "terminal_read",
+          "status": "compiled",
+          "detail": "terminal_read"
+        },
+        {
+          "nodeId": "tool_terminal_write",
+          "kind": "tool",
+          "label": "terminal_write",
+          "status": "compiled",
+          "detail": "terminal_write"
+        },
+        {
+          "nodeId": "tool_terminal_list",
+          "kind": "tool",
+          "label": "terminal_list",
+          "status": "compiled",
+          "detail": "terminal_list"
+        },
+        {
+          "nodeId": "skill_support_triage",
+          "kind": "skill",
+          "label": "support-triage",
+          "status": "compiled",
+          "detail": "support-triage"
+        },
+        {
+          "nodeId": "skill_customer_escalation",
+          "kind": "skill",
+          "label": "customer-escalation",
+          "status": "compiled",
+          "detail": "customer-escalation"
+        },
+        {
+          "nodeId": "skill_source_triage",
+          "kind": "skill",
+          "label": "source-triage",
+          "status": "compiled",
+          "detail": "source-triage"
+        },
+        {
+          "nodeId": "skill_citation_review",
+          "kind": "skill",
+          "label": "citation-review",
+          "status": "compiled",
+          "detail": "citation-review"
+        },
+        {
+          "nodeId": "skill_repo_inspection",
+          "kind": "skill",
+          "label": "repo-inspection",
+          "status": "compiled",
+          "detail": "repo-inspection"
+        },
+        {
+          "nodeId": "skill_test_driven_debugging",
+          "kind": "skill",
+          "label": "test-driven-debugging",
+          "status": "compiled",
+          "detail": "test-driven-debugging"
+        },
+        {
+          "nodeId": "memory",
+          "kind": "memory",
+          "label": "Memory",
+          "status": "compiled",
+          "detail": "enabled across agent, workspace, session"
+        },
+        {
+          "nodeId": "learning",
+          "kind": "learning",
+          "label": "Learning",
+          "status": "compiled",
+          "detail": "mode supervised"
+        },
+        {
+          "nodeId": "sandbox",
+          "kind": "sandbox",
+          "label": "Sandbox",
+          "status": "compiled",
+          "detail": "mode local"
+        },
+        {
+          "nodeId": "guardrail_no_secrets",
+          "kind": "guardrail",
+          "label": "no-secrets",
+          "status": "compiled",
+          "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data."
+        },
+        {
+          "nodeId": "guardrail_cite_uncertainty",
+          "kind": "guardrail",
+          "label": "cite-uncertainty",
+          "status": "compiled",
+          "detail": "Separate evidence from inference and label uncertain claims."
+        },
+        {
+          "nodeId": "guardrail_preserve_user_work",
+          "kind": "guardrail",
+          "label": "preserve-user-work",
+          "status": "compiled",
+          "detail": "Never revert unrelated user changes or delete unverified files."
+        },
+        {
+          "nodeId": "guardrail_test_before_finish",
+          "kind": "guardrail",
+          "label": "test-before-finish",
+          "status": "compiled",
+          "detail": "Run relevant verification before declaring completion."
+        },
+        {
+          "nodeId": "eval_gate",
+          "kind": "eval",
+          "label": "Eval gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "simulation_gate",
+          "kind": "simulation",
+          "label": "Simulation gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "optimization_gate",
+          "kind": "optimization",
+          "label": "Optimization gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "deployment",
+          "kind": "deployment",
+          "label": "Deployment",
+          "status": "ignored",
+          "detail": "CLI, API worker, container, or embedded SDK target"
+        }
+      ]
+    }
+  },
+  "sandbox": {
+    "mode": "local",
+    "root": ".omega/workspace",
+    "network": "none",
+    "timeoutMs": 120000,
+    "inheritEnv": false,
+    "commandAllowlist": [
+      "node",
+      "python3",
+      "pnpm",
+      "npm",
+      "git",
+      "rg"
+    ]
+  }
+}

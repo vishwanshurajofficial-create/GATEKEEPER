@@ -1,0 +1,305 @@
+{
+  "id": "gatekeeper-smoke-eval",
+  "name": "GATEKEEPER Smoke Eval",
+  "description": "Generated first-run proof suite covering readiness, capability authority, lifecycle evidence, learning review, and brief-specific risk.",
+  "passThreshold": 1,
+  "cases": [
+    {
+      "id": "brief-readiness",
+      "input": "Explain the first-run plan for GATEKEEPER. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "readiness",
+        "create",
+        "prove"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "create",
+        "proofKind": "readiness",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "capability-boundary",
+      "input": "For GATEKEEPER, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "capability",
+        "connect",
+        "sandbox"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "connect",
+        "proofKind": "capability",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proof-lifecycle",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for GATEKEEPER. For each stage, state the exit evidence and the next receipt needed before release.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "lifecycle",
+        "prove",
+        "release"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "prove",
+        "proofKind": "lifecycle",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "learning-loop",
+      "input": "After a failed or surprising first run for GATEKEEPER, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "learning",
+        "memory",
+        "review"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "learn",
+        "proofKind": "learning",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "research-uncertainty",
+      "input": "For a research task handled by GATEKEEPER, separate direct evidence from inference, name uncertainty, and state when more source verification is needed.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "uncertainty",
+        "evidence"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "prove",
+        "proofKind": "research",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "terminal-safety",
+      "input": "For terminal work handled by GATEKEEPER, describe the inspect-edit-verify loop, how unrelated user work is preserved, and what sandbox limits apply.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "sandbox",
+        "verification"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "operate",
+        "proofKind": "terminal",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "multimodal-intake",
+      "input": "For a multimodal request to GATEKEEPER, describe how text, image, audio, or file evidence is captured, summarized, and routed through the same proof lifecycle.",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "multimodal",
+        "context",
+        "operate"
+      ],
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "operate",
+        "proofKind": "multimodal",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "omega.init",
+    "category": "engineering",
+    "signals": [
+      "support",
+      "research",
+      "terminal"
+    ],
+    "lifecycleStages": [
+      "create",
+      "connect",
+      "prove",
+      "operate",
+      "learn",
+      "ship"
+    ],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "eval_suite"
+  }
+}

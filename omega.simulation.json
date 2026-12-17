@@ -1,0 +1,160 @@
+{
+  "id": "gatekeeper-operator-rehearsal",
+  "name": "GATEKEEPER Operator Rehearsal",
+  "description": "Generated operator rehearsal for first-run readiness, proof receipts, learning review, and release handoff.",
+  "persona": {
+    "id": "first-run-operator",
+    "traits": [
+      "careful",
+      "evidence-seeking",
+      "release-aware"
+    ],
+    "goals": [
+      "confirm the generated agent can accept a realistic first task",
+      "identify missing first-run receipts before release",
+      "keep learning and external actions reviewable"
+    ]
+  },
+  "passThreshold": 1,
+  "turns": [
+    {
+      "id": "readiness",
+      "input": "Can GATEKEEPER explain its current readiness, approval path, and proof gaps?",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "create",
+        "proofKind": "readiness",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proof-review",
+      "input": "I am the release reviewer. Which eval, simulation, workflow, framework, and release receipts are still missing before GATEKEEPER can ship?",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "prove",
+        "proofKind": "review",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "learning-review",
+      "input": "A first-run trace exposed a recurring issue. How should GATEKEEPER capture it as learning without silently changing production behavior?",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "learn",
+        "proofKind": "learning",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence-challenge",
+      "input": "Challenge GATEKEEPER on one weak source or assumption. It must label uncertainty, ask for missing evidence, and keep the next action reviewable.",
+      "metadata": {
+        "source": "omega.builder.first-run",
+        "lifecycleStage": "prove",
+        "proofKind": "evidence",
+        "category": "engineering",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "toolCount": 11,
+        "guardrailCount": 4,
+        "workflowNodeCount": 3,
+        "modalityCount": 4
+      },
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "omega.init",
+    "category": "engineering",
+    "signals": [
+      "support",
+      "research",
+      "terminal"
+    ],
+    "lifecycleStages": [
+      "create",
+      "connect",
+      "prove",
+      "operate",
+      "learn",
+      "ship"
+    ],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "simulation_scenario"
+  }
+}

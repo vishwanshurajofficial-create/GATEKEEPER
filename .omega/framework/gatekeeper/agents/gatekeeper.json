@@ -1,0 +1,149 @@
+{
+  "description": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+  "guardrails": [
+    {
+      "builtin": "secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "id": "no-secrets",
+      "severity": "block"
+    },
+    {
+      "description": "Separate evidence from inference and label uncertain claims.",
+      "id": "cite-uncertainty",
+      "severity": "warn"
+    },
+    {
+      "description": "Never revert unrelated user changes or delete unverified files.",
+      "id": "preserve-user-work",
+      "severity": "warn"
+    },
+    {
+      "description": "Run relevant verification before declaring completion.",
+      "id": "test-before-finish",
+      "severity": "warn"
+    }
+  ],
+  "id": "gatekeeper",
+  "instructions": "Operate as Investigates Failed Typescript And Vitest Agent. User goal: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes. For research work, cite primary sources, separate direct evidence from inference, and state uncertainty.",
+  "learning": {
+    "minConfidence": 0.84,
+    "mode": "supervised",
+    "promoteAfter": 4,
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "evidence",
+      "code-review"
+    ],
+    "scopes": [
+      "agent",
+      "workspace"
+    ]
+  },
+  "memory": {
+    "contextBudget": 1800,
+    "enabled": true,
+    "kinds": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "scopes": [
+      "agent",
+      "workspace",
+      "session"
+    ],
+    "tags": [
+      "engineering",
+      "support",
+      "research",
+      "terminal"
+    ],
+    "topK": 12,
+    "writeAssistantMessages": true,
+    "writeUserMessages": true
+  },
+  "metadata": {
+    "omegaBuilderBrief": {
+      "brief": "Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "category": "engineering",
+      "guardrails": [
+        "no-secrets",
+        "cite-uncertainty",
+        "preserve-user-work",
+        "test-before-finish"
+      ],
+      "signals": [
+        "support",
+        "research",
+        "terminal"
+      ],
+      "source": "brief-compiler",
+      "tools": [
+        "search_docs",
+        "lookup_account",
+        "create_ticket",
+        "web_search",
+        "read_url",
+        "extract_pdf",
+        "quote_sources",
+        "terminal_exec",
+        "terminal_read",
+        "terminal_write",
+        "terminal_list"
+      ]
+    },
+    "omegaInit": {
+      "brief": "Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "generatedAt": "2026-12-17T05:27:56.118Z",
+      "sandboxMode": "local",
+      "source": "omega init"
+    },
+    "omegaSchemaArtifactKind": "agent_spec",
+    "omegaSchemaVersion": "2026-05-25"
+  },
+  "modalities": [
+    "text",
+    "file",
+    "image",
+    "event"
+  ],
+  "model": "echo",
+  "name": "GATEKEEPER",
+  "sandbox": {
+    "commandAllowlist": [
+      "node",
+      "python3",
+      "pnpm",
+      "npm",
+      "git",
+      "rg"
+    ],
+    "inheritEnv": false,
+    "mode": "local",
+    "network": "none",
+    "root": ".omega/workspace",
+    "timeoutMs": 120000
+  },
+  "skills": [
+    "support-triage",
+    "customer-escalation",
+    "source-triage",
+    "citation-review",
+    "repo-inspection",
+    "test-driven-debugging"
+  ],
+  "tools": [
+    "search_docs",
+    "lookup_account",
+    "create_ticket",
+    "web_search",
+    "read_url",
+    "extract_pdf",
+    "quote_sources",
+    "terminal_exec",
+    "terminal_read",
+    "terminal_write",
+    "terminal_list"
+  ]
+}

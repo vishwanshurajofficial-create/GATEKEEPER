@@ -1,0 +1,360 @@
+{
+  "capsuleId": "capsule-b328e6e17ff7a29516f9bb823329ff4c",
+  "command": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "repetitions": 2
+  },
+  "createdAt": "2026-12-17T14:37:18.124Z",
+  "diagnosis": {
+    "base": {
+      "complete": true,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 0,
+      "passed": 2,
+      "role": "base",
+      "total": 2
+    },
+    "classification": "inconclusive",
+    "pr": {
+      "complete": false,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 2,
+      "passed": 0,
+      "role": "pr",
+      "total": 2
+    },
+    "rules": [
+      {
+        "detail": "both revisions ran with an identical execution environment",
+        "rule": "R2-environment-equivalence",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "both revisions have runs recorded",
+        "rule": "R1-no-execution",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "2 run(s) were incomplete or errored and are counted as missing evidence, not as passes",
+        "rule": "R3-complete-repetitions",
+        "verdict": "satisfied"
+      }
+    ],
+    "summary": "Inconclusive: at least one repetition did not complete, so the evidence set is incomplete and cannot support a causal claim.",
+    "uncertainties": [
+      "Incomplete evidence: pr-r1(pr:incomplete exit=1), pr-r2(pr:incomplete exit=1). Missing or incomplete executions are never treated as a passing test."
+    ]
+  },
+  "environments": {
+    "base": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    },
+    "comparison": {
+      "differences": [],
+      "equivalent": true
+    },
+    "pr": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    }
+  },
+  "evidence": {
+    "clockKind": "system",
+    "clockOrigin": "1970-01-01T00:00:00.000Z",
+    "executionSkipped": false,
+    "runs": [
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r1-log",
+            "bytes": 2206,
+            "content": "$ docker run --name gatekeeper-base-r1-c597b998 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=0 timedOut=false\n--- stdout ---\n\n RUN  v3.2.4 /tmp/repo\n\n ✓ src/cart.test.ts (4 tests) 2ms\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":1,\"numFailedTestSuites\":0,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":4,\"numFailedTests\":0,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797518235392,\"success\":true,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.937624999999997,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"passed\",\"title\":\"applies a percentage discount\",\"duration\":0.09804099999999494,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.07879199999999287,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.30529200000000856,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797518235571,\"endTime\":1797518235572.3052,\"status\":\"passed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  14:37:15\n   Duration  193ms (transform 31ms, setup 0ms, collect 26ms, tests 2ms, environment 0ms, prepare 58ms)\n\n\n--- stderr ---\n[REPORTER] malformed Vitest JSON: Unexpected non-whitespace character after JSON at position 1339 (line 3 column 2)",
+            "kind": "test-log",
+            "sha256": "22e2eb854072c74464d62ff0fd334e2b4add8a65dd0eeb9c23e7b904727da425"
+          },
+          {
+            "artifactId": "base-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265\"}}",
+            "kind": "environment",
+            "sha256": "2171c7d88a436c0d3c24134b416f31dc19a42c53100a863689fc777252a3f510"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 843,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 0,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:37:15.717Z",
+        "outcome": "passed",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "base",
+        "runId": "base-r1",
+        "startedAt": "2026-12-17T14:37:14.874Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r2-log",
+            "bytes": 2205,
+            "content": "$ docker run --name gatekeeper-base-r2-2ffa2a4a --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=0 timedOut=false\n--- stdout ---\n\n RUN  v3.2.4 /tmp/repo\n\n ✓ src/cart.test.ts (4 tests) 2ms\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":1,\"numFailedTestSuites\":0,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":4,\"numFailedTests\":0,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797518236240,\"success\":true,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.9665829999999858,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"passed\",\"title\":\"applies a percentage discount\",\"duration\":0.09904199999999719,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.0795829999999853,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.3027500000000032,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797518236392,\"endTime\":1797518236393.3027,\"status\":\"passed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  14:37:16\n   Duration  164ms (transform 25ms, setup 0ms, collect 22ms, tests 2ms, environment 0ms, prepare 46ms)\n\n\n--- stderr ---\n[REPORTER] malformed Vitest JSON: Unexpected non-whitespace character after JSON at position 1338 (line 3 column 2)",
+            "kind": "test-log",
+            "sha256": "16141c4e53db93f3989541bd2423feed000095478f127a878bbbcb9b17303b84"
+          },
+          {
+            "artifactId": "base-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265\"}}",
+            "kind": "environment",
+            "sha256": "2171c7d88a436c0d3c24134b416f31dc19a42c53100a863689fc777252a3f510"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 802,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 0,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:37:16.520Z",
+        "outcome": "passed",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "base",
+        "runId": "base-r2",
+        "startedAt": "2026-12-17T14:37:15.718Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r1-log",
+            "bytes": 3813,
+            "content": "$ docker run --name gatekeeper-pr-r1-0d2b9aa3 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n\n RUN  v3.2.4 /tmp/repo\n\n ❯ src/cart.test.ts (4 tests | 1 failed) 6ms\n   ✓ sums line items 1ms\n   × applies a percentage discount 4ms\n     → expected 4488 to be 4048 // Object.is equality\n   ✓ rounds to the nearest cent 0ms\n   ✓ rejects an out-of-range discount 0ms\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":0,\"numFailedTestSuites\":1,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":3,\"numFailedTests\":1,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797518236969,\"success\":false,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.8366670000000056,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"failed\",\"title\":\"applies a percentage discount\",\"duration\":4.448082999999997,\"failureMessages\":[\"AssertionError: expected 4488 to be 4048 // Object.is equality\\n    at /tmp/repo/src/cart.test.ts:14:33\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\\n    at runTest (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\\n    at runSuite (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\\n    at runFiles (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1787:3)\"],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.09462499999997931,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.26045799999999986,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797518237117,\"endTime\":1797518237123.2605,\"status\":\"failed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n Test Files  1 failed (1)\n      Tests  1 failed | 3 passed (4)\n   Start at  14:37:16\n   Duration  165ms (transform 25ms, setup 0ms, collect 20ms, tests 6ms, environment 0ms, prepare 48ms)\n\n\n--- stderr ---\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/cart.test.ts > applies a percentage discount\nAssertionError: expected 4488 to be 4048 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 4048\u001b[39m\n\u001b[31m+ 4488\u001b[39m\n\n ❯ src/cart.test.ts:14:33\n     12| \n     13| test(\"applies a percentage discount\", () => {\n     14|   expect(totalCents(items, 10)).toBe(4048);\n       |                                 ^\n     15| });\n     16| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n[REPORTER] malformed Vitest JSON: Unexpected non-whitespace character after JSON at position 2166 (line 3 column 2)",
+            "kind": "test-log",
+            "sha256": "77b90756894152e89eaa105f6bde6f1e2accd48de954d2fba7df61b8e4178f9b"
+          },
+          {
+            "artifactId": "pr-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265\"}}",
+            "kind": "environment",
+            "sha256": "2171c7d88a436c0d3c24134b416f31dc19a42c53100a863689fc777252a3f510"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 729,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:37:17.249Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "pr",
+        "runId": "pr-r1",
+        "startedAt": "2026-12-17T14:37:16.520Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r2-log",
+            "bytes": 3812,
+            "content": "$ docker run --name gatekeeper-pr-r2-c857ad4e --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n\n RUN  v3.2.4 /tmp/repo\n\n ❯ src/cart.test.ts (4 tests | 1 failed) 8ms\n   ✓ sums line items 1ms\n   × applies a percentage discount 6ms\n     → expected 4488 to be 4048 // Object.is equality\n   ✓ rounds to the nearest cent 0ms\n   ✓ rejects an out-of-range discount 0ms\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":0,\"numFailedTestSuites\":1,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":3,\"numFailedTests\":1,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797518237743,\"success\":false,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":1.0127919999999904,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"failed\",\"title\":\"applies a percentage discount\",\"duration\":5.631541999999996,\"failureMessages\":[\"AssertionError: expected 4488 to be 4048 // Object.is equality\\n    at /tmp/repo/src/cart.test.ts:14:33\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\\n    at runTest (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\\n    at runSuite (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\\n    at runFiles (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1787:3)\"],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.14812499999999318,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.3998340000000269,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797518237961,\"endTime\":1797518237968.6316,\"status\":\"failed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n Test Files  1 failed (1)\n      Tests  1 failed | 3 passed (4)\n   Start at  14:37:17\n   Duration  243ms (transform 38ms, setup 0ms, collect 34ms, tests 8ms, environment 0ms, prepare 68ms)\n\n\n--- stderr ---\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/cart.test.ts > applies a percentage discount\nAssertionError: expected 4488 to be 4048 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 4048\u001b[39m\n\u001b[31m+ 4488\u001b[39m\n\n ❯ src/cart.test.ts:14:33\n     12| \n     13| test(\"applies a percentage discount\", () => {\n     14|   expect(totalCents(items, 10)).toBe(4048);\n       |                                 ^\n     15| });\n     16| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n[REPORTER] malformed Vitest JSON: Unexpected non-whitespace character after JSON at position 2165 (line 3 column 2)",
+            "kind": "test-log",
+            "sha256": "b51b223e334990800673bf65940530093fb441467ce651164450c4b92182cfe7"
+          },
+          {
+            "artifactId": "pr-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265\"}}",
+            "kind": "environment",
+            "sha256": "2171c7d88a436c0d3c24134b416f31dc19a42c53100a863689fc777252a3f510"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 875,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:37:18.124Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "pr",
+        "runId": "pr-r2",
+        "startedAt": "2026-12-17T14:37:17.249Z"
+      }
+    ],
+    "skipReason": null
+  },
+  "executionMode": "real",
+  "executionProfile": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "container": {
+      "digest": "sha256:bc0b9532f3ef9092cfc5e4601425cbb0a2b46c0d60330e4a93cad9f28482f265",
+      "reference": "gatekeeper-vitest-runner:2.0.0"
+    },
+    "language": "typescript",
+    "profileId": "vitest-basic",
+    "repetitions": 2,
+    "testRunner": "vitest",
+    "timeoutSeconds": 120
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "gatekeeper.canonical-json/v1",
+    "coveredFields": [
+      "schemaVersion",
+      "capsuleId",
+      "createdAt",
+      "executionMode",
+      "investigation",
+      "executionProfile",
+      "environments",
+      "command",
+      "evidence",
+      "diagnosis",
+      "redactionPolicy"
+    ],
+    "digest": "c35db65d99165abb84e64cdb3c65bf973de1f58e3b3a66df1d24002ec11bf25c"
+  },
+  "investigation": {
+    "baseCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "ece9a36efc5096be35589a447ab90a5583839e3d"
+    },
+    "investigationId": "b328e6e17ff7a29516f9bb823329ff4c",
+    "prCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "a6002816d5094f81bf500e782d7ed0490b6b9c39"
+    },
+    "repository": "gatekeeper-fixture/vitest-basic",
+    "title": "Fixture discount defect"
+  },
+  "redactionPolicy": {
+    "id": "gatekeeper-redaction/v1",
+    "note": "Regex patterns matched against test output before it is persisted. Redaction is best-effort, not a guarantee: it catches well-known credential shapes and secret-named assignments, and can miss unknown formats, split values or encoded secrets. Never place a real credential in test output and rely on this policy.",
+    "patterns": [
+      "private-key-block",
+      "aws-access-key-id",
+      "github-token",
+      "openai-style-key",
+      "slack-token",
+      "authorization-header",
+      "credential-assignment"
+    ]
+  },
+  "schemaVersion": "gatekeeper.replay-capsule/1"
+}

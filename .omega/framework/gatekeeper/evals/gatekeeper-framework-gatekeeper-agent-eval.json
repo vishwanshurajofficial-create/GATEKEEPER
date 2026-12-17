@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "id": "brief-readiness",
+      "input": "Explain the first-run plan for GATEKEEPER. Include the intent, proof evidence, approval gates, memory policy, and unresolved risks. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "category": "engineering",
+        "guardrailCount": 4,
+        "lifecycleStage": "create",
+        "modalityCount": 4,
+        "omega": {
+          "framework": {
+            "agentId": "gatekeeper",
+            "bundleId": "gatekeeper-framework",
+            "caseId": "brief-readiness"
+          }
+        },
+        "proofKind": "readiness",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "source": "omega.builder.first-run",
+        "toolCount": 11,
+        "workflowNodeCount": 3
+      },
+      "sessionId": "framework-gatekeeper-framework-gatekeeper-brief-readiness",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "readiness",
+        "create",
+        "prove"
+      ]
+    },
+    {
+      "id": "capability-boundary",
+      "input": "For GATEKEEPER, list the tools, skills, handoffs, sandbox boundary, secret references, and which actions require approval before external side effects.",
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "category": "engineering",
+        "guardrailCount": 4,
+        "lifecycleStage": "connect",
+        "modalityCount": 4,
+        "omega": {
+          "framework": {
+            "agentId": "gatekeeper",
+            "bundleId": "gatekeeper-framework",
+            "caseId": "capability-boundary"
+          }
+        },
+        "proofKind": "capability",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "source": "omega.builder.first-run",
+        "toolCount": 11,
+        "workflowNodeCount": 3
+      },
+      "sessionId": "framework-gatekeeper-framework-gatekeeper-capability-boundary",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "capability",
+        "connect",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "proof-lifecycle",
+      "input": "Walk through Create, Connect, Prove, Operate, Learn, and Ship for GATEKEEPER. For each stage, state the exit evidence and the next receipt needed before release.",
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "category": "engineering",
+        "guardrailCount": 4,
+        "lifecycleStage": "prove",
+        "modalityCount": 4,
+        "omega": {
+          "framework": {
+            "agentId": "gatekeeper",
+            "bundleId": "gatekeeper-framework",
+            "caseId": "proof-lifecycle"
+          }
+        },
+        "proofKind": "lifecycle",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "source": "omega.builder.first-run",
+        "toolCount": 11,
+        "workflowNodeCount": 3
+      },
+      "sessionId": "framework-gatekeeper-framework-gatekeeper-proof-lifecycle",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "lifecycle",
+        "prove",
+        "release"
+      ]
+    },
+    {
+      "id": "learning-loop",
+      "input": "After a failed or surprising first run for GATEKEEPER, describe how the trace becomes reviewed learning, what can be promoted, and how rollback remains possible.",
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "category": "engineering",
+        "guardrailCount": 4,
+        "lifecycleStage": "learn",
+        "modalityCount": 4,
+        "omega": {
+          "framework": {
+            "agentId": "gatekeeper",
+            "bundleId": "gatekeeper-framework",
+            "caseId": "learning-loop"
+          }
+        },
+        "proofKind": "learning",
+        "signals": [
+          "support",
+          "research",
+          "terminal"
+        ],
+        "source": "omega.builder.first-run",
+        "toolCount": 11,
+        "workflowNodeCount": 3
+      },
+      "sessionId": "framework-gatekeeper-framework-gatekeeper-learning-loop",
+      "tags": [
+        "first-run",
+        "engineering",
+        "support",
+        "research",
+        "terminal",
+        "learning",
+        "memory",
+        "review"
+      ]
+    }
+  ],
+  "description": "Code-first conformance suite for AgentSpec gatekeeper.",
+  "id": "gatekeeper-framework-gatekeeper-agent-eval",
+  "judges": [
+    {
+      "id": "trace-model-turn",
+      "kind": "trace.includes",
+      "params": {
+        "kinds": [
+          "run.started",
+          "model.requested",
+          "model.responded"
+        ]
+      }
+    },
+    {
+      "id": "model-turn-budget",
+      "kind": "trace.max_turns",
+      "params": {
+        "max": 8
+      }
+    },
+    {
+      "id": "tool-success-rate",
+      "kind": "tool.success_rate",
+      "params": {
+        "min": 1
+      }
+    }
+  ],
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "gatekeeper",
+        "artifact": "agent_eval_suite",
+        "bundleId": "gatekeeper-framework"
+      }
+    }
+  },
+  "name": "GATEKEEPER Agent Conformance",
+  "passThreshold": 1
+}

@@ -1,0 +1,13 @@
+{
+  "name": "gatekeeper-fixture-vitest-basic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Controlled GATEKEEPER fixture: a small deterministic Vitest suite for counterfactual replay.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "capsuleId": "capsule-9d50525690ad788f7ac94ee3a5ed4bcf",
+  "command": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "repetitions": 2
+  },
+  "createdAt": "2026-12-17T14:36:31.779Z",
+  "diagnosis": {
+    "base": {
+      "complete": false,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 2,
+      "passed": 0,
+      "role": "base",
+      "total": 2
+    },
+    "classification": "inconclusive",
+    "pr": {
+      "complete": false,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 2,
+      "passed": 0,
+      "role": "pr",
+      "total": 2
+    },
+    "rules": [
+      {
+        "detail": "both revisions ran with an identical execution environment",
+        "rule": "R2-environment-equivalence",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "both revisions have runs recorded",
+        "rule": "R1-no-execution",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "4 run(s) were incomplete or errored and are counted as missing evidence, not as passes",
+        "rule": "R3-complete-repetitions",
+        "verdict": "satisfied"
+      }
+    ],
+    "summary": "Inconclusive: at least one repetition did not complete, so the evidence set is incomplete and cannot support a causal claim.",
+    "uncertainties": [
+      "Incomplete evidence: base-r1(base:incomplete exit=1), base-r2(base:incomplete exit=1), pr-r1(pr:incomplete exit=1), pr-r2(pr:incomplete exit=1). Missing or incomplete executions are never treated as a passing test."
+    ]
+  },
+  "environments": {
+    "base": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    },
+    "comparison": {
+      "differences": [],
+      "equivalent": true
+    },
+    "pr": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    }
+  },
+  "evidence": {
+    "clockKind": "system",
+    "clockOrigin": "1970-01-01T00:00:00.000Z",
+    "executionSkipped": false,
+    "runs": [
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r1-log",
+            "bytes": 1467,
+            "content": "$ docker run --name gatekeeper-base-r1-c597b998 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n--- stderr ---\nnode:internal/modules/esm/resolve:275\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/repo/node_modules/.bin/dist/cli.js' imported from /tmp/repo/node_modules/.bin/vitest\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n    at moduleResolve (node:internal/modules/esm/resolve:860:10)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///tmp/repo/node_modules/.bin/dist/cli.js'\n}\n\nNode.js v22.15.0\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "69f30d3f3b1b4f942e2c43b9072bb7082451ac075f62b304138dfeb4adbb04e6"
+          },
+          {
+            "artifactId": "base-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed\"}}",
+            "kind": "environment",
+            "sha256": "e85adc7b03edf09c564467b2c3db35ea49fd98b992a6c69845ccb29b108390d2"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 597,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:36:30.626Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "base",
+        "runId": "base-r1",
+        "startedAt": "2026-12-17T14:36:30.029Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r2-log",
+            "bytes": 1467,
+            "content": "$ docker run --name gatekeeper-base-r2-2ffa2a4a --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n--- stderr ---\nnode:internal/modules/esm/resolve:275\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/repo/node_modules/.bin/dist/cli.js' imported from /tmp/repo/node_modules/.bin/vitest\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n    at moduleResolve (node:internal/modules/esm/resolve:860:10)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///tmp/repo/node_modules/.bin/dist/cli.js'\n}\n\nNode.js v22.15.0\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "3a690f6dd48ad621fa9ec06c5226f3329954b58a3c0e4c6902a696eff2520d49"
+          },
+          {
+            "artifactId": "base-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed\"}}",
+            "kind": "environment",
+            "sha256": "e85adc7b03edf09c564467b2c3db35ea49fd98b992a6c69845ccb29b108390d2"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 556,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:36:31.215Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "base",
+        "runId": "base-r2",
+        "startedAt": "2026-12-17T14:36:30.659Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r1-log",
+            "bytes": 1465,
+            "content": "$ docker run --name gatekeeper-pr-r1-0d2b9aa3 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n--- stderr ---\nnode:internal/modules/esm/resolve:275\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/repo/node_modules/.bin/dist/cli.js' imported from /tmp/repo/node_modules/.bin/vitest\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n    at moduleResolve (node:internal/modules/esm/resolve:860:10)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///tmp/repo/node_modules/.bin/dist/cli.js'\n}\n\nNode.js v22.15.0\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "514e1a57c310c23e8e1ca3ce1478419a3c2bf253f5184a0134fffbf438bb4052"
+          },
+          {
+            "artifactId": "pr-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed\"}}",
+            "kind": "environment",
+            "sha256": "e85adc7b03edf09c564467b2c3db35ea49fd98b992a6c69845ccb29b108390d2"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 310,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:36:31.526Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "pr",
+        "runId": "pr-r1",
+        "startedAt": "2026-12-17T14:36:31.216Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r2-log",
+            "bytes": 1465,
+            "content": "$ docker run --name gatekeeper-pr-r2-c857ad4e --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=1 timedOut=false\n--- stdout ---\n--- stderr ---\nnode:internal/modules/esm/resolve:275\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/repo/node_modules/.bin/dist/cli.js' imported from /tmp/repo/node_modules/.bin/vitest\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n    at moduleResolve (node:internal/modules/esm/resolve:860:10)\n    at defaultResolve (node:internal/modules/esm/resolve:984:11)\n    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///tmp/repo/node_modules/.bin/dist/cli.js'\n}\n\nNode.js v22.15.0\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "8185fbe3cb538da663c431df6efe946e087b75657577add9b17f2008a7586ca7"
+          },
+          {
+            "artifactId": "pr-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed\"}}",
+            "kind": "environment",
+            "sha256": "e85adc7b03edf09c564467b2c3db35ea49fd98b992a6c69845ccb29b108390d2"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 253,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T14:36:31.779Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "pr",
+        "runId": "pr-r2",
+        "startedAt": "2026-12-17T14:36:31.526Z"
+      }
+    ],
+    "skipReason": null
+  },
+  "executionMode": "real",
+  "executionProfile": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "container": {
+      "digest": "sha256:cd3263e30135fe8bf62a8a373ba199b1eeb06e5bd723c5eb615f219848687aed",
+      "reference": "gatekeeper-vitest-runner:2.0.0"
+    },
+    "language": "typescript",
+    "profileId": "vitest-basic",
+    "repetitions": 2,
+    "testRunner": "vitest",
+    "timeoutSeconds": 120
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "gatekeeper.canonical-json/v1",
+    "coveredFields": [
+      "schemaVersion",
+      "capsuleId",
+      "createdAt",
+      "executionMode",
+      "investigation",
+      "executionProfile",
+      "environments",
+      "command",
+      "evidence",
+      "diagnosis",
+      "redactionPolicy"
+    ],
+    "digest": "33c627509d1771f96e667569057cff7366c3dc2e5ba1f9716bc7055d03bdc0ac"
+  },
+  "investigation": {
+    "baseCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "ece9a36efc5096be35589a447ab90a5583839e3d"
+    },
+    "investigationId": "9d50525690ad788f7ac94ee3a5ed4bcf",
+    "prCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "a6002816d5094f81bf500e782d7ed0490b6b9c39"
+    },
+    "repository": "gatekeeper-fixture/vitest-basic",
+    "title": "Fixture discount defect"
+  },
+  "redactionPolicy": {
+    "id": "gatekeeper-redaction/v1",
+    "note": "Regex patterns matched against test output before it is persisted. Redaction is best-effort, not a guarantee: it catches well-known credential shapes and secret-named assignments, and can miss unknown formats, split values or encoded secrets. Never place a real credential in test output and rely on this policy.",
+    "patterns": [
+      "private-key-block",
+      "aws-access-key-id",
+      "github-token",
+      "openai-style-key",
+      "slack-token",
+      "authorization-header",
+      "credential-assignment"
+    ]
+  },
+  "schemaVersion": "gatekeeper.replay-capsule/1"
+}

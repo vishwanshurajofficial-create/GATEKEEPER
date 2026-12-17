@@ -1,0 +1,360 @@
+{
+  "capsuleId": "capsule-8df6006d91739f96cc42fca474394156",
+  "command": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "repetitions": 2
+  },
+  "createdAt": "2026-12-17T09:17:35.598Z",
+  "diagnosis": {
+    "base": {
+      "complete": false,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 2,
+      "passed": 0,
+      "role": "base",
+      "total": 2
+    },
+    "classification": "inconclusive",
+    "pr": {
+      "complete": false,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 2,
+      "passed": 0,
+      "role": "pr",
+      "total": 2
+    },
+    "rules": [
+      {
+        "detail": "both revisions ran with an identical execution environment",
+        "rule": "R2-environment-equivalence",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "both revisions have runs recorded",
+        "rule": "R1-no-execution",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "4 run(s) were incomplete or errored and are counted as missing evidence, not as passes",
+        "rule": "R3-complete-repetitions",
+        "verdict": "satisfied"
+      }
+    ],
+    "summary": "Inconclusive: at least one repetition did not complete, so the evidence set is incomplete and cannot support a causal claim.",
+    "uncertainties": [
+      "Incomplete evidence: base-r1(base:incomplete exit=126), base-r2(base:incomplete exit=126), pr-r1(pr:incomplete exit=126), pr-r2(pr:incomplete exit=126). Missing or incomplete executions are never treated as a passing test."
+    ]
+  },
+  "environments": {
+    "base": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.4+vitest3.2.4"
+    },
+    "comparison": {
+      "differences": [],
+      "equivalent": true
+    },
+    "pr": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.4+vitest3.2.4"
+    }
+  },
+  "evidence": {
+    "clockKind": "system",
+    "clockOrigin": "1970-01-01T00:00:00.000Z",
+    "executionSkipped": false,
+    "runs": [
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r1-log",
+            "bytes": 591,
+            "content": "$ docker run --name gatekeeper-base-r1-c597b998 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=126 timedOut=false\n--- stdout ---\n--- stderr ---\nsh: 1: vitest: Permission denied\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "af9bc742b6f74927d8b6d29ad39e3f84c21f3723a79f29b4edc7037141642551"
+          },
+          {
+            "artifactId": "base-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.4+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2\"}}",
+            "kind": "environment",
+            "sha256": "dcd51627a54929142e5c9ad9c65626416e90d2eeef782a436d3848fa4483d7e1"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 528,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.4+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 126,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T09:17:34.290Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "base",
+        "runId": "base-r1",
+        "startedAt": "2026-12-17T09:17:33.762Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r2-log",
+            "bytes": 591,
+            "content": "$ docker run --name gatekeeper-base-r2-2ffa2a4a --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=126 timedOut=false\n--- stdout ---\n--- stderr ---\nsh: 1: vitest: Permission denied\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "81eb84c23d1525d7e92d7473a73bf1763c0a659049cb34424562a4ef93e7111f"
+          },
+          {
+            "artifactId": "base-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.4+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2\"}}",
+            "kind": "environment",
+            "sha256": "dcd51627a54929142e5c9ad9c65626416e90d2eeef782a436d3848fa4483d7e1"
+          }
+        ],
+        "commitSha": "ece9a36efc5096be35589a447ab90a5583839e3d",
+        "durationMs": 449,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.4+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 126,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T09:17:34.740Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "base",
+        "runId": "base-r2",
+        "startedAt": "2026-12-17T09:17:34.291Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r1-log",
+            "bytes": 589,
+            "content": "$ docker run --name gatekeeper-pr-r1-0d2b9aa3 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=126 timedOut=false\n--- stdout ---\n--- stderr ---\nsh: 1: vitest: Permission denied\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "9ced8f0c43cbe023a946fdcc0f804b6b4afcfed8912d013c4950da6874542d17"
+          },
+          {
+            "artifactId": "pr-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.4+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2\"}}",
+            "kind": "environment",
+            "sha256": "dcd51627a54929142e5c9ad9c65626416e90d2eeef782a436d3848fa4483d7e1"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 432,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.4+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 126,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T09:17:35.173Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 1,
+        "role": "pr",
+        "runId": "pr-r1",
+        "startedAt": "2026-12-17T09:17:34.741Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "--no-install",
+          "vitest",
+          "run",
+          "--reporter=json",
+          "--reporter=default",
+          "--no-color"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r2-log",
+            "bytes": 589,
+            "content": "$ docker run --name gatekeeper-pr-r2-c857ad4e --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2 npx --no-install vitest run --reporter=json --reporter=default --no-color\nexit=126 timedOut=false\n--- stdout ---\n--- stderr ---\nsh: 1: vitest: Permission denied\n\n[REPORTER] the test reporter produced no output",
+            "kind": "test-log",
+            "sha256": "4646bedb70533740bd96940a9c6cc0ecd520a5b223e482048334aff7ff365271"
+          },
+          {
+            "artifactId": "pr-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.4+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2\"}}",
+            "kind": "environment",
+            "sha256": "dcd51627a54929142e5c9ad9c65626416e90d2eeef782a436d3848fa4483d7e1"
+          }
+        ],
+        "commitSha": "a6002816d5094f81bf500e782d7ed0490b6b9c39",
+        "durationMs": 424,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.4+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 126,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-17T09:17:35.598Z",
+        "outcome": "incomplete",
+        "profileId": "vitest-basic",
+        "repetition": 2,
+        "role": "pr",
+        "runId": "pr-r2",
+        "startedAt": "2026-12-17T09:17:35.174Z"
+      }
+    ],
+    "skipReason": null
+  },
+  "executionMode": "real",
+  "executionProfile": {
+    "argv": [
+      "npx",
+      "--no-install",
+      "vitest",
+      "run",
+      "--reporter=json",
+      "--reporter=default",
+      "--no-color"
+    ],
+    "container": {
+      "digest": "sha256:9cca14eaf2d2ea74a8f54fa8a96536cad86d35157babce08ce3d4183b93c86b2",
+      "reference": "gatekeeper-vitest-runner:2.0.0"
+    },
+    "language": "typescript",
+    "profileId": "vitest-basic",
+    "repetitions": 2,
+    "testRunner": "vitest",
+    "timeoutSeconds": 120
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "gatekeeper.canonical-json/v1",
+    "coveredFields": [
+      "schemaVersion",
+      "capsuleId",
+      "createdAt",
+      "executionMode",
+      "investigation",
+      "executionProfile",
+      "environments",
+      "command",
+      "evidence",
+      "diagnosis",
+      "redactionPolicy"
+    ],
+    "digest": "b60afc5f1f12a683f7695afb1f783c9b2ed45a24dfe62b23d5a44683bb46b037"
+  },
+  "investigation": {
+    "baseCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "ece9a36efc5096be35589a447ab90a5583839e3d"
+    },
+    "investigationId": "8df6006d91739f96cc42fca474394156",
+    "prCommit": {
+      "ref": "refs/heads/main",
+      "repository": "gatekeeper-fixture/vitest-basic",
+      "sha": "a6002816d5094f81bf500e782d7ed0490b6b9c39"
+    },
+    "repository": "gatekeeper-fixture/vitest-basic",
+    "title": "Fixture discount defect"
+  },
+  "redactionPolicy": {
+    "id": "gatekeeper-redaction/v1",
+    "note": "Regex patterns matched against test output before it is persisted. Redaction is best-effort, not a guarantee: it catches well-known credential shapes and secret-named assignments, and can miss unknown formats, split values or encoded secrets. Never place a real credential in test output and rely on this policy.",
+    "patterns": [
+      "private-key-block",
+      "aws-access-key-id",
+      "github-token",
+      "openai-style-key",
+      "slack-token",
+      "authorization-header",
+      "credential-assignment"
+    ]
+  },
+  "schemaVersion": "gatekeeper.replay-capsule/1"
+}
