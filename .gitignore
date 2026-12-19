@@ -4,5 +4,6 @@
 !.omega/framework/
 node_modules/
 dist/
+coverage/
 .env
 .gatekeeper/
