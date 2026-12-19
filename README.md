@@ -11,15 +11,25 @@ GATEKEEPER answers one question about a failed pull request: **did this PR intro
 the failure already present in the base revision?** It executes the same test command against both revisions
 under equivalent conditions and produces a Replay Capsule that anyone can verify.
 
-### Status: simulated vertical slice only
+### Proven against fixtures; no live investigation has been performed
 
-This is Mission 001. **Every execution is SIMULATED.** The only adapter in this repository returns scripted
-fixture outcomes. It does not run Vitest, it does not run Docker, and it does not run a GitHub Actions
-runner. No real CI investigation is implemented. Docker-backed execution (`Mission 002`) implements
-the existing `ExecutionAdapter` interface without changing the engine.
+Every claim below is one of three things, and the README marks which: **implemented and exercised by the
+test suite**, **implemented but exercised only against a scripted fixture**, or **not implemented**.
 
-Supported scope, once real execution exists: TypeScript repositories, Vitest, explicitly declared or
-containerized test profiles. No claim is made for anything else.
+- The engine, the diagnosis rules, capsule sealing and capsule verification are implemented and exercised
+  with 183 passing tests across 15 files.
+- Docker-backed replay is implemented (`Mission 002`) and exercised by a real container run during
+  acceptance; it implements the existing `ExecutionAdapter` seam without changing the engine.
+- The GitHub Actions connector (`Mission 003`) is implemented and exercised against a scripted API fixture
+  only. **No live GitHub request has been made from this repository's pipeline.**
+- No unattended run has been performed, and no SonarQube quality gate has been run. Neither is claimed.
+
+`Mission 001`'s simulated adapter remains in the tree and is still the default for `npm run investigate`
+without a container profile; it returns scripted fixture outcomes, does not run Vitest, does not run
+Docker, and does not run a GitHub Actions runner.
+
+Supported scope: TypeScript repositories, Vitest, explicitly declared or containerized test profiles. No
+claim is made for anything else.
 
 ### Run it
 
@@ -237,6 +247,14 @@ that built the image, so it is resolved at run time and never committed as a con
 ```bash
 docker image inspect gatekeeper-vitest-runner:2.0.0 --format '{{.Id}}'
 ```
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+The Ponytail coding skill under `.agents/skills/ponytail/` is third-party material from
+[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) and carries its own MIT license in
+`.agents/skills/ponytail/LICENSE`; Apache-2.0 above does not replace it.
 
 ## Install
 
