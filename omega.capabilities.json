@@ -7,21 +7,21 @@
   },
   "tools": [
     {
-      "name": "search_docs",
-      "description": "Search reviewed documentation.",
+      "name": "read_incident_evidence",
+      "description": "Read a Replay Capsule and return its investigation facts, test runs and recorded diagnosis.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Search Docs",
+        "title": "Read Incident Evidence",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -29,33 +29,30 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     },
     {
-      "name": "lookup_account",
-      "description": "Look up account context inside the approved data boundary.",
+      "name": "diagnose_evidence",
+      "description": "Run GATEKEEPER's deterministic diagnosis engine over a capsule's evidence.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Lookup Account",
+        "title": "Diagnose Evidence",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -63,33 +60,30 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     },
     {
-      "name": "create_ticket",
-      "description": "Draft or create a support ticket after approval policy is satisfied.",
+      "name": "verify_capsule",
+      "description": "Independently verify a capsule's SHA-256 integrity and re-derive its diagnosis.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Create Ticket",
+        "title": "Verify Capsule",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -97,33 +91,30 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     },
     {
-      "name": "web_search",
-      "description": "Search the web or configured search index for evidence.",
+      "name": "list_capsules",
+      "description": "List the Replay Capsules in capsules/ with sizes and digests.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Web Search",
+        "title": "List Capsules",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -131,33 +122,30 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     },
     {
-      "name": "read_url",
-      "description": "Read an approved URL and summarize relevant evidence.",
+      "name": "propose_repair",
+      "description": "Record a repair proposal for human review; never edits source.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Read Url",
-        "readOnly": true,
+        "title": "Propose Repair",
+        "readOnly": false,
         "destructive": false,
         "idempotent": true,
-        "risk": "low",
+        "risk": "medium",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -165,33 +153,30 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     },
     {
-      "name": "extract_pdf",
-      "description": "Extract text and evidence anchors from approved PDF files.",
+      "name": "read_workspace_file",
+      "description": "Read a bounded, redacted text file inside the workspace.",
       "inputSchema": {
         "type": "object",
-        "additionalProperties": true
+        "additionalProperties": false
       },
       "annotations": {
-        "title": "Extract Pdf",
+        "title": "Read Workspace File",
         "readOnly": true,
         "destructive": false,
         "idempotent": true,
         "risk": "low",
         "approval": {
           "mode": "never",
-          "reason": "Generated read-only scaffold tool."
+          "reason": "Implemented in tools.ts; confined to the workspace."
         },
         "evidence": {
           "required": true,
@@ -199,185 +184,12 @@
             "argument_keys",
             "content_preview"
           ],
-          "maxPreviewChars": 1200
+          "maxPreviewChars": 1600
         },
         "provenance": {
           "kind": "local",
-          "source": "omega init"
+          "source": "gatekeeper/tools.ts"
         }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
-      }
-    },
-    {
-      "name": "quote_sources",
-      "description": "Return source quotes and citation metadata for evidence review.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Quote Sources",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
-        },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
-      }
-    },
-    {
-      "name": "terminal_exec",
-      "description": "Run an approved terminal command in the configured sandbox.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Terminal Exec",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
-        },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
-      }
-    },
-    {
-      "name": "terminal_read",
-      "description": "Read files inside the configured sandbox.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Terminal Read",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
-        },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
-      }
-    },
-    {
-      "name": "terminal_write",
-      "description": "Write files inside the configured sandbox.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Terminal Write",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
-        },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
-      }
-    },
-    {
-      "name": "terminal_list",
-      "description": "List files or workspace entries inside the configured sandbox.",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "title": "Terminal List",
-        "readOnly": true,
-        "destructive": false,
-        "idempotent": true,
-        "risk": "low",
-        "approval": {
-          "mode": "never",
-          "reason": "Generated read-only scaffold tool."
-        },
-        "evidence": {
-          "required": true,
-          "kinds": [
-            "argument_keys",
-            "content_preview"
-          ],
-          "maxPreviewChars": 1200
-        },
-        "provenance": {
-          "kind": "local",
-          "source": "omega init"
-        }
-      },
-      "result": {
-        "scaffoldStatus": "stubbed"
       }
     }
   ],
