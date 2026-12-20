@@ -288,7 +288,7 @@ interface CapsuleFile {
   readonly capsule: Record<string, unknown>;
 }
 
-function loadCapsules(dir: string): CapsuleFile[] {
+export function loadCapsules(dir: string): CapsuleFile[] {
   const files = readdirSync(dir).filter((name) => name.startsWith("capsule-") && name.endsWith(".json"));
   const loaded: CapsuleFile[] = [];
   for (const name of files.sort()) {
@@ -303,12 +303,12 @@ function loadCapsules(dir: string): CapsuleFile[] {
 }
 
 /** The line a run's captured log shows for its container invocation. */
-function dockerCommand(log: string): string | null {
+export function dockerCommand(log: string): string | null {
   return log.split("\n").find((line) => line.startsWith("$ docker run")) ?? null;
 }
 
 /** Health of one captured log: its vitest summary line, or why there is none. */
-function logSummary(log: string): string {
+export function logSummary(log: string): string {
   const summary = log.split("\n").find((line) => /^\s*Tests\s+\d/.test(line));
   if (summary) {
     return summary.trim();
@@ -431,7 +431,7 @@ async function reportMode(dir: string): Promise<number> {
   return ok ? 0 : 1;
 }
 
-export { main };
+export { main, reportMode };
 
 if (isDirectExecution(import.meta.url)) {
   try {

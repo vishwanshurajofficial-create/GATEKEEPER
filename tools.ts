@@ -12,7 +12,7 @@ import {
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 
-import { canonicalDigest, sha256Hex } from "./src/canonical.js";
+import { canonicalDigest, compareCodeUnits, sha256Hex } from "./src/canonical.js";
 import { verifyReplayCapsule } from "./src/capsule.js";
 import { diagnose, DIAGNOSIS_ENGINE_ID } from "./src/diagnosis.js";
 import { redactSecrets } from "./src/redact.js";
@@ -107,7 +107,7 @@ export function listCapsuleFiles(limit = 50): readonly { file: string; bytes: nu
   } catch {
     return [];
   }
-  return entries.sort().slice(0, limit).map((file) => {
+  return entries.sort(compareCodeUnits).slice(0, limit).map((file) => {
     const absPath = join(CAPSULE_DIR, file);
     const raw = readFileSync(absPath);
     return { file, bytes: raw.byteLength, sha256: sha256Hex(raw.toString("utf8")) };

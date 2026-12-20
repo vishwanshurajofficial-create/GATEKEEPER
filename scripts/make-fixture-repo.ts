@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { accessSync, constants } from "node:fs";
 
 const FIXTURE_SOURCE = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "vitest-basic");
 
@@ -40,6 +41,39 @@ export function totalCents(items: readonly LineItem[], discountPercent = 0): num
 }
 `;
 
+/**
+ * Absolute directories only: an inherited PATH can carry `.` or a relative entry, which is how a
+ * fixture build picks up a shadowed `git` from the working tree.
+ */
+const TRUSTED_PATH_DIRS = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"] as const;
+
+/**
+ * The restricted PATH handed to `git`, or an error naming the problem.
+ *
+ * Only `dirs` is consulted, in its own fixed order; the inherited PATH is never read, so a relative
+ * or workspace-relative entry cannot shadow the binary. Several trusted directories may hold `git`
+ * (homebrew and `/usr/bin` both do on macOS) — that is not ambiguity, because the order here is the
+ * order the process uses.
+ */
+export function trustedGitPath(dirs: readonly string[] = TRUSTED_PATH_DIRS): string {
+  const relative = dirs.filter((dir) => !dir.startsWith("/"));
+  if (relative.length > 0) {
+    throw new Error(`git PATH entries must be absolute: ${relative.join(", ")}`);
+  }
+  const found = dirs.some((dir) => {
+    try {
+      accessSync(`${dir}/git`, constants.X_OK);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  if (!found) {
+    throw new Error(`git is not installed in any trusted directory (${dirs.join(":")})`);
+  }
+  return dirs.join(":");
+}
+
 function git(repositoryPath: string, args: readonly string[]): string {
   const result = spawnSync(
     "git",
@@ -47,7 +81,7 @@ function git(repositoryPath: string, args: readonly string[]): string {
     {
       encoding: "utf8",
       env: {
-        PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+        PATH: trustedGitPath(),
         HOME: repositoryPath,
         GIT_CONFIG_GLOBAL: "/dev/null",
         GIT_CONFIG_SYSTEM: "/dev/null",

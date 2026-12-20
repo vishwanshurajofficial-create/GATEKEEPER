@@ -6,7 +6,7 @@ import {
   type InvestigationEvidence,
   type ReplayCapsule
 } from "./domain.js";
-import { CANONICAL_JSON_ID, canonicalDigest, canonicalize } from "./canonical.js";
+import { CANONICAL_JSON_ID, canonicalDigest, canonicalize, compareCodeUnits } from "./canonical.js";
 import { REDACTION_POLICY } from "./redact.js";
 import { parseReplayCapsule } from "./validate.js";
 import { diagnose } from "./diagnosis.js";
@@ -98,8 +98,8 @@ export function verifyReplayCapsule(raw: unknown): CapsuleVerification {
       `integrity digest mismatch: stored ${integrity.digest}, recomputed ${recomputedDigest}. The capsule was modified or corrupted after it was sealed.`
     );
   }
-  const declared = [...integrity.coveredFields].sort().join(",");
-  const expected = [...CAPSULE_COVERED_FIELDS].sort().join(",");
+  const declared = [...integrity.coveredFields].sort(compareCodeUnits).join(",");
+  const expected = [...CAPSULE_COVERED_FIELDS].sort(compareCodeUnits).join(",");
   if (declared !== expected) {
     issues.push(`integrity.coveredFields does not match this build's covered fields (${expected})`);
   }

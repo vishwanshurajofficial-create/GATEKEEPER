@@ -23,6 +23,7 @@ import {
   type ToolCall
 } from "@future-agi/omega-core";
 
+import { isDirectExecution } from "../src/cli-support.js";
 import { gatekeeperAgent } from "../worker.js";
 import { gatekeeperTools } from "../tools.js";
 import { scaffoldSkills } from "../skills.js";
@@ -174,7 +175,11 @@ async function main(): Promise<number> {
   return finished?.status === "succeeded" && toolNames.length === 2 ? 0 : 1;
 }
 
-main().then((code) => process.exit(code), (error: unknown) => {
-  console.error(error);
-  process.exit(1);
-});
+export { main as runOfflineOrchestration };
+
+if (isDirectExecution(import.meta.url)) {
+  main().then((code) => process.exit(code), (error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

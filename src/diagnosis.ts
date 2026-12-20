@@ -10,7 +10,7 @@ import {
   type RevisionSummary,
   type TestRun
 } from "./domain.js";
-import { sha256Hex } from "./canonical.js";
+import { compareCodeUnits, sha256Hex } from "./canonical.js";
 
 export class DiagnosisInputError extends Error {
   constructor(message: string) {
@@ -24,7 +24,7 @@ function isComplete(run: TestRun): boolean {
 }
 
 function signatureSetKey(run: TestRun): string {
-  return [...run.failureSignatures.map((signature) => signature.id)].sort().join("+");
+  return [...run.failureSignatures.map((signature) => signature.id)].sort(compareCodeUnits).join("+");
 }
 
 export function summarizeRevision(role: RevisionRole, runs: readonly TestRun[]): RevisionSummary {
@@ -49,8 +49,8 @@ export function summarizeRevision(role: RevisionRole, runs: readonly TestRun[]):
     incomplete,
     errors,
     complete: own.length > 0 && incomplete === 0 && errors === 0,
-    failureSignatureIds: [...signatureIds].sort(),
-    distinctFailureSets: [...failureSets].sort()
+    failureSignatureIds: [...signatureIds].sort(compareCodeUnits),
+    distinctFailureSets: [...failureSets].sort(compareCodeUnits)
   };
 }
 

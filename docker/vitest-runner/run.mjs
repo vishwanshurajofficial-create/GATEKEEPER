@@ -7,9 +7,22 @@
 //
 // It executes nothing from the repository itself: only the argv this harness was given.
 import { spawn } from "node:child_process";
-import { chmodSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
 
-const WORK = "/tmp/repo";
+// `mkdtempSync` creates a unique name atomically and mode 0700, so neither a predictable path nor a
+// pre-planted symlink can be used to redirect the copy or read the tree. Everything below, including
+// HOME, lives inside it; the 0700 directory is what keeps the copied sources private to this uid.
+const WORK = mkdtempSync("/tmp/gatekeeper-run-");
+chmodSync(WORK, 0o700);
+
+function cleanUp() {
+  try {
+    rmSync(WORK, { recursive: true, force: true });
+  } catch {
+    // The tmpfs is discarded with the container either way.
+  }
+}
+process.on("exit", cleanUp);
 const DEPS = "/opt/deps/node_modules";
 const BIN = `${WORK}/node_modules/.bin`;
 
@@ -62,7 +75,7 @@ const child = spawn(command, args, {
   cwd: WORK,
   stdio: ["ignore", "inherit", "inherit"],
   shell: false,
-  env: { PATH: `${BIN}:/usr/local/bin:/usr/bin:/bin`, HOME: "/tmp", CI: "true", NODE_ENV: "test" }
+  env: { PATH: `${BIN}:/usr/local/bin:/usr/bin:/bin`, HOME: WORK, CI: "true", NODE_ENV: "test" }
 });
 
 for (const signal of ["SIGTERM", "SIGINT"]) {

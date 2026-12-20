@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GitHubTransport, type HttpFetcher, type HttpRequest, type HttpResponse } from "../../src/github/transport.js";
+import { GitHubTransport, joinUrl, type HttpFetcher, type HttpRequest, type HttpResponse } from "../../src/github/transport.js";
 import { GitHubApiError } from "../../src/github/types.js";
 import { staticCredentialProvider } from "../../src/github/auth.js";
 import { pathOf, response, scriptedFetcher, PR_PATH } from "./fixtures.js";
@@ -15,6 +15,26 @@ function transportWith(fetcher: HttpFetcher, token: string | null = TOKEN) {
     sleep: async () => undefined
   });
 }
+
+describe("joinUrl", () => {
+  it("puts exactly one slash between base and path", () => {
+    expect(joinUrl("https://api.github.com", "/repos/x/y")).toBe("https://api.github.com/repos/x/y");
+    expect(joinUrl("https://api.github.com/", "repos/x/y")).toBe("https://api.github.com/repos/x/y");
+    expect(joinUrl("https://api.github.com", "repos/x/y")).toBe("https://api.github.com/repos/x/y");
+  });
+
+  it("is linear on a base with many trailing slashes (the old regex was super-linear)", () => {
+    const base = `https://api.github.com${"/".repeat(20_000)}`;
+    const started = Date.now();
+    expect(joinUrl(base, "repos/x/y")).toBe("https://api.github.com/repos/x/y");
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it("handles an empty path and an empty base without inventing a segment", () => {
+    expect(joinUrl("https://api.github.com", "")).toBe("https://api.github.com/");
+    expect(joinUrl("", "/repos")).toBe("/repos");
+  });
+});
 
 describe("github transport", () => {
   it("sends the credential only on the API request", async () => {
