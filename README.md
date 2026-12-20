@@ -17,7 +17,7 @@ Every claim below is one of three things, and the README marks which: **implemen
 test suite**, **implemented but exercised only against a scripted fixture**, or **not implemented**.
 
 - The engine, the diagnosis rules, capsule sealing and capsule verification are implemented and exercised
-  with 195 passing tests across 17 files.
+  with 211 passing tests across 19 files.
 - Docker-backed replay is implemented (`Mission 002`) and exercised by a real container run during
   acceptance; it implements the existing `ExecutionAdapter` seam without changing the engine.
 - The GitHub Actions connector (`Mission 003`) is implemented. It has since been exercised **live** against a
@@ -28,8 +28,14 @@ test suite**, **implemented but exercised only against a scripted fixture**, or 
 - The SonarQube Cloud quality gate runs in CI (`.github/workflows/build.yml`) and has reported **passing** on
   the current `main`. The workflow authenticates through Secretless OIDC, not a stored token.
 - All eight capsules in `capsules/` verify: `Valid: yes`, `Digest matches: yes`, `Diagnosis reproducible: yes`.
-- **No six-hour unattended run has been performed.** No resume-from-checkpoint demonstration exists yet.
-  Neither is claimed anywhere in this document.
+  Seven of the eight are `gatekeeper-fixture/vitest-basic` replays; one (`capsule-a3e7589f…`) is the live
+  GitHub incident. All eight ran in Docker (`executionMode: real`); three classify `pr_regression` and five
+  classify `inconclusive` because their evidence set is incomplete.
+- Six real GATEKEEPER tools are implemented (`tools.ts`) and registered on an Omega SDK durable worker
+  (`worker.ts`). The runtime's dispatch of those tools is proven **offline with a deterministic test
+  provider**, not with live model inference — see [Omega integration](#omega-integration).
+- **No six-hour unattended run has been performed.** No resume-from-checkpoint demonstration exists yet,
+  and **no forced worker-death recovery has been observed**. None is claimed anywhere in this document.
 
 `Mission 001`'s simulated adapter remains in the tree and is still the default for `npm run investigate`
 without a container profile; it returns scripted fixture outcomes, does not run Vitest, does not run
@@ -255,6 +261,76 @@ that built the image, so it is resolved at run time and never committed as a con
 docker image inspect gatekeeper-vitest-runner:2.0.0 --format '{{.Id}}'
 ```
 
+## Omega integration
+
+The CLI worker (`omega worker`) accepts only a store, a provider and a model, so it cannot load project
+tools. `worker.ts` assembles the same durable stack from the Omega 1.0.1 SDK instead — `ToolRegistry`,
+`SkillRegistry`, `OmegaRuntime`, `FileDurableRunStore`, `DurableRunController` — and registers the six
+real tools below on the runtime the worker drains.
+
+| Tool | Contract |
+| --- | --- |
+| `list_capsules` | Lists sealed capsules with file size and SHA-256. |
+| `read_incident_evidence` | Loads one capsule and reduces it to `InvestigationEvidence`. |
+| `diagnose_evidence` | Hands stored evidence to the existing pure rule engine; no duplicate classifier. |
+| `verify_capsule` | Recomputes the digest and replays the diagnosis independently. |
+| `propose_repair` | Proposes a repair from a diagnosis; never applies it. |
+| `read_workspace_file` | Bounded, workspace-confined, redacted read. |
+
+Every tool keeps its traversal protection, read bounds and secret redaction. None returns a stub receipt.
+
+### What is proven, and with what
+
+**Deterministic offline orchestration — proven.**
+
+```bash
+npx tsx scripts/omega-offline-orchestration.ts
+```
+
+The script injects a `ModelProvider` whose only job is to choose the next tool. It is labelled in its own
+output as `DeterministicOfflineProvider (deterministic offline test provider, not a live model)`; it reads
+no credential and makes no network call. Nothing calls `tool.execute()` directly — the tools run because
+`OmegaRuntime` dispatched them.
+
+Observed result: run `durable_run_9142aa7a-e6a7-4e03-809e-97a2a71fe8cc`, status `succeeded`, identity
+preserved, 5 checkpoints, 2 dispatched tool calls. Turn 1 called `list_capsules` and received **8** — a value
+read from disk, not asserted. Turn 2 called `read_incident_evidence` on `capsule-1898b2248530e68ab82fcb7bdaa5736e`
+and received its **4 recorded runs**. The store was encrypted at rest: `0700` directory, `0600` file, key
+present, plaintext file not JSON.
+
+**Live DeepSeek inference — not demonstrated in any tool path.**
+
+There is no live run in which the FreePi-hosted `deepseek-v4.1-flash` model chose one of these six tools and
+the runtime dispatched it. The one-cycle smoke run
+(`durable_run_eea29802-0b32-448f-ab37-5743f27c42a4`, status `succeeded` — verified through `omega runs get`)
+did reach the gateway, but it declared no tools, so it made **zero** tool calls. The deterministic proof and
+live inference are therefore different claims, and this README keeps them apart. No FreePi usage, balance or
+billing interface exists in Omega 1.0.1, so the zero-cost boundary has not been established and no further
+live request has been made.
+
+**Durable execution — partly proven.**
+
+| Property | Status |
+| --- | --- |
+| Durable queue → worker → terminal state | **Proven** (`durable_run_85208c54` reached `succeeded`) |
+| Graceful pause/resume (`omega runs pause` / `resume`) | **Proven** against a live run store |
+| Run store encrypted at rest (`aes-256-gcm`) | **Proven**; credentials absent from store, checkpoints and logs |
+| Forced worker-death recovery | **Not proven** — never observed to go stale and recover |
+| Pull-the-plug recovery | **Not attempted** |
+| Exactly-once execution | **Not claimed** |
+| Mid-agent-step checkpoint continuation | **Not claimed** — the checkpoint flags belong to `omega bench repair`, not `omega run` |
+
+### The six-hour launcher is prepared and blocked
+
+`.local/six-hour/launch.sh` runs ~24 cycles against the FreePi gateway with the SDK worker, a persistent
+run store, timestamped logs, a hidden key prompt and an `EXIT` trap that always unsets the credential. It is
+**not started**, because it would spend inference whose cost could not be established. It has been smoke
+tested at `MAX_CYCLES=1`, and a defect found there is fixed: the cycle counter was incremented before the
+bound check, so `max_cycles=1` reported `cycles completed=2` while logging `cycle 1` only once. It was a
+reporting off-by-one, not duplicate execution — exactly one run id was created.
+
+`MAX_TURNS=40` bounds a live tool loop, but no live model has yet been driven through it.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
@@ -297,7 +373,7 @@ scripts/omega-live-probe.sh     # hidden prompt for the key; one probe, then uns
 ## What Was Created
 
 - `omega.agent.json`: portable agent spec for `gatekeeper`.
-- `omega.capabilities.json`: declares the tools and skills the spec references, so `omega run` can execute this project. The tools are stubs; they return a receipt marked `stubbed` and never do real work.
+- `omega.capabilities.json`: declares the tools and skills the spec references, so `omega run` can execute this project. It no longer declares any stubbed tool: the eleven generated scaffold capabilities were replaced by the six real ones registered in `tools.ts`.
 - `omega.workflow.json`: executable workflow graph.
 - `omega.blueprint.json`: visual Builder graph.
 - `omega.eval.json`: first deterministic eval suite.
@@ -306,9 +382,11 @@ scripts/omega-live-probe.sh     # hidden prompt for the key; one probe, then uns
 - `.omega/first-run-evidence.json`: local evidence packet for credential availability and trace/eval/simulation/release receipt refs.
 - `.omega/framework/gatekeeper/omega.framework.json`: portable framework bundle with release command plan.
 - `quickstart.ts`: runnable local app entrypoint.
-- `tools.ts`: generated tool stubs with evidence and approval annotations.
+- `tools.ts`: the six real GATEKEEPER tools, with evidence and approval annotations.
+- `worker.ts`: the Omega SDK durable worker that registers them on a real runtime.
 - `skills.ts`: generated skill manifests for every skill the spec declares.
-- `scripts/check-scaffold.ts`: release guard that fails while generated tool stubs remain.
+- `scripts/check-scaffold.ts`: release guard that fails while generated tool stubs remain. It currently
+  reports `No blocking scaffold tool markers found.`
 
 The scaffold is generated from the brief, so tools, skills, memory policy, approval flow, sandbox posture, tool contracts, and first proof cases are already shaped around the intended job.
 

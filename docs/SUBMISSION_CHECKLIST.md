@@ -8,50 +8,67 @@ repository **and** was verified by a command whose output is cited.
 | # | Deliverable | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | Real GitHub PR regression demonstrated | **Done** | `capsules/capsule-a3e7589f609e6a6aeca06370928872aa.json` — `pr_regression`, repo `gatekeeper-vitest-demo`, PR #1 |
-| 2 | Docker counterfactual investigation | **Done** | All 8 capsules have `executionMode: real`; each verifies `Valid: yes` / `Digest matches: yes` / `Diagnosis reproducible: yes` |
+| 2 | Docker counterfactual investigation | **Done** | All 8 capsules have `executionMode: real`; each verifies `Valid: yes` / `Digest matches: yes` / `Diagnosis reproducible: yes`. 3 classify `pr_regression`, 5 `inconclusive` on incomplete evidence |
 | 3 | Evidence-backed diagnosis | **Done** | `src/diagnosis.ts` pure rule engine R1–R9; incomplete repetitions counted as missing evidence, never passes |
-| 4 | Human-reviewed repair | **Done** | Repair published to `demo/intentional-discount-regression`, confirmed green in GitHub Actions (4/4 tests) |
+| 4 | Human-reviewed repair | **Done** | Repair published to `demo/intentional-discount-regression`, confirmed green in GitHub Actions (4/4 tests). `propose_repair` proposes only and never applies |
 | 5 | SonarQube quality gate | **Done** | `.github/workflows/build.yml`, Secretless OIDC, gate reported passing on `main` |
 | 6 | Three-minute demonstration script | **Done** | `docs/DEMO.md` |
 | 7 | Architecture diagram | **Done** | `docs/ARCHITECTURE.md` |
 | 8 | Updated README | **Done** | README status section corrected from "no live investigation" to the measured state |
 | 9 | Public repository | **Done** | `github.com/vishwanshurajofficial-create/GATEKEEPER`, visibility `PUBLIC`, Apache-2.0 |
-| 10 | Omega orchestration off the echo model | **Partial** | `quickstart.ts` uses `gatewayModel()`; every config repointed to `model: gateway`; `omega validate` exit 0. **No live inference confirmed yet** — see blocker below |
-| 11 | Six-hour unattended run | **Not done** | No run performed. No log, no checkpoint, no resume evidence exists. |
-| 12 | Pull-the-plug / resume demonstration | **Not done** | Depends on #11 |
-| 13 | Feedback form | **Blocked** | The form URL is not present anywhere in this repository. Only the organiser can supply it. |
+| 10 | Six real tools on an SDK durable worker | **Done** | `tools.ts` (6 tools), `worker.ts` (SDK stack), `tests/tools.test.ts`, `tests/worker.test.ts`; scaffold guard clean |
+| 11 | Runtime actually dispatches those tools | **Done (offline)** | `scripts/omega-offline-orchestration.ts` — run `durable_run_9142aa7a-…` `succeeded`, 5 checkpoints, 2 dispatches returning 8 capsules and 4 recorded runs |
+| 12 | Live DeepSeek choosing those tools | **Not done** | The smoke run declared no tools and made zero tool calls. No live tool-selection evidence exists |
+| 13 | Six-hour unattended run | **Not done** | Prepared in `.local/six-hour/launch.sh`, blocked on the unestablished FreePi cost boundary. No run performed |
+| 14 | Pull-the-plug / worker-death recovery | **Not done** | Never observed. Graceful pause/resume *is* proven; forced worker-death recovery is not. Depends on #13 |
+| 15 | Feedback form | **Blocked** | The form URL is not present anywhere in this repository. Only the organiser can supply it. |
 
 ## Verification commands and their last observed results
 
 | Command | Result |
 | --- | --- |
 | `npx tsc --noEmit` | exit **0** |
-| `npx vitest run` | **195 passed / 0 failed**, 17 files |
+| `npx vitest run` | **211 passed / 0 failed**, 19 files |
 | `npx omega validate --spec omega.agent.json --json` | exit **0**, `unresolvedTools: []`, `unresolvedSkills: []` |
+| `npx omega workflow validate omega.workflow.json --json` | exit **0**, `ok: true`, `issues: []` |
+| `npx omega framework check .omega/framework/gatekeeper/omega.framework.json --json` | exit **0**, `passed: true`, 0 errors, 0 warnings (after regenerating a stale bundle) |
+| `npx tsx scripts/check-scaffold.ts` | `No blocking scaffold tool markers found.` |
+| `npx tsx scripts/omega-offline-orchestration.ts` | `succeeded`, 5 checkpoints, 2 tool dispatches |
 | `npm run investigate -- verify` (all 8 capsules) | every capsule: valid, digest matches, diagnosis reproducible |
 | `scripts/omega-probe.sh` guard with no credential | exit **2**, refuses to run against a fallback |
 
-## The one open blocker
+## The two open blockers
 
-Omega's credential path is **built and validated but not yet exercised live**. The probe
-(`scripts/omega-probe.ts`) uses Omega's own `runModelProviderSmokeProof()` and reads only
-`OMEGA_MODEL_BASE_URL`, `OMEGA_MODEL` and `OMEGA_MODEL_API_KEY`.
+**1. Live DeepSeek tool selection (#12) is unproven.** The credential path works — the one-cycle smoke run
+reached the gateway and `durable_run_eea29802-0b32-448f-ab37-5743f27c42a4` is `succeeded` per `omega runs
+get`. But that run declared no tools and made zero tool calls, so nothing shows the live model choosing a
+GATEKEEPER tool. One bounded cycle through `scripts/omega-tools-live.ts` would settle it.
 
-Run it once, entering the key at the hidden prompt:
-
-```bash
-scripts/omega-live-probe.sh
-```
-
-It prints the provider id, endpoint, model, status and a key-scrubbed preview, then unsets the credential.
-
-**Until that prints `status=passed`, deliverable #10 stays Partial and #11, #12 cannot start.** Nothing in
-this checklist claims otherwise, and the README states the same limit.
+**2. The FreePi cost boundary is unestablished (#13).** Omega 1.0.1 exposes no usage, balance or billing
+interface, and no pricing metadata accompanies the provider, so the zero-cost question cannot be answered
+from inside this project. Until it is, neither the bounded probe nor the six-hour run starts. Both are
+prepared; neither is running.
 
 ## What is deliberately not claimed
 
-- Six hours of unattended operation.
-- Checkpoint/resume integrity across an interrupt.
-- Live model inference in the demonstration path.
+- Six hours of unattended operation (#13).
+- Forced worker-death or pull-the-plug recovery (#14). Graceful pause/resume *is* proven and is reported
+  separately.
+- Exactly-once execution, or mid-agent-step checkpoint continuation.
+- Live model inference in the demonstration path, or live tool selection (#12).
 
 Each of those is listed as not done above rather than described in the future tense.
+
+## Evidence index
+
+| Artifact | Identifier |
+| --- | --- |
+| Live GitHub PR regression capsule | `capsule-a3e7589f609e6a6aeca06370928872aa` · digest `1fc03ac5…dfe59e` · repo `gatekeeper-vitest-demo` |
+| Durable run, offline orchestration | `durable_run_9142aa7a-e6a7-4e03-809e-97a2a71fe8cc` · `succeeded` · 5 checkpoints |
+| Durable run, durable queue proof | `durable_run_85208c54` · `succeeded` |
+| Durable run, live smoke (no tool calls) | `durable_run_eea29802-0b32-448f-ab37-5743f27c42a4` · `succeeded` |
+| Capsule read by the orchestration proof | `capsule-1898b2248530e68ab82fcb7bdaa5736e` · 4 recorded runs |
+| Commits, Mission 010 | `35434a1`, `e6ecbe5`, `b5d2351`, `3b7bc30` |
+
+Capsule digests are the `integrity.digest` values; each is re-derivable with
+`npm run investigate -- verify <capsule>`.

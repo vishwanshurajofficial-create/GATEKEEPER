@@ -15,7 +15,8 @@ answer it with a red X.
 ls capsules/ | wc -l
 ```
 
-Eight sealed Replay Capsules. Verify any of them, independently of the code that produced it:
+Eight sealed Replay Capsules, every one executed in Docker. Verify any of them, independently of the code
+that produced it:
 
 ```bash
 npm run investigate -- verify capsules/capsule-a3e7589f609e6a6aeca06370928872aa.json
@@ -23,8 +24,11 @@ npm run investigate -- verify capsules/capsule-a3e7589f609e6a6aeca06370928872aa.
 
 Expected output: `Valid: yes` · `Digest matches: yes` · `Diagnosis reproducible: yes`.
 
-That capsule is a **real** GitHub incident, not a fixture. It points at
-`github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo`.
+Be precise about what the eight are, because a demo that blurs this is worthless: **one** is a real GitHub
+incident (`github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo`, PR #1); the other **seven** are
+replays of the `gatekeeper-fixture/vitest-basic` fixture repository. All eight are `executionMode: real` —
+they ran containers, not scripted adapters. Three classify `pr_regression`; five classify `inconclusive`
+because their evidence set is incomplete, which is the honest outcome rather than a guess.
 
 ## 0:50 — Live: a real failed PR (60s)
 
@@ -88,6 +92,24 @@ And the quality gate: SonarQube Cloud runs in CI over Secretless OIDC and report
 
 ---
 
+## If the judges ask about Omega (outside the three minutes)
+
+Have this ready to run; it takes about ten seconds and spends nothing:
+
+```bash
+npx tsx scripts/omega-offline-orchestration.ts
+```
+
+It drives the real `DurableRunController` and `OmegaRuntime` with the six registered GATEKEEPER tools, using
+a provider labelled `DeterministicOfflineProvider (deterministic offline test provider, not a live model)`.
+The runtime offers the tools, the provider picks `list_capsules`, the real handler returns **8** capsules,
+then `read_incident_evidence` returns **4 recorded runs** for the first one — and the run ends `succeeded`
+with 5 checkpoints.
+
+Say exactly this: *"This proves the runtime dispatches our tools and that real results reach the model. It
+does not prove a live model would choose them — the smoke run made zero tool calls, and I have no confirmed
+zero-cost boundary, so I have not spent a rupee more."* Do not upgrade that claim under questioning.
+
 ## If something fails on the day
 
 - **No Docker daemon** → skip to the capsule verification at 0:20. That alone proves the engine.
@@ -99,5 +121,9 @@ And the quality gate: SonarQube Cloud runs in CI over Secretless OIDC and report
 ## What this demo does *not* claim
 
 - No six-hour unattended run.
-- No interrupt/resume demonstration.
-- No live Omega model inference in the demo path (the probe exists; see `scripts/omega-live-probe.sh`).
+- No forced worker-death or pull-the-plug recovery. Graceful `omega runs pause` / `resume` **is** proven and
+  can be shown, but it is a different property and is not presented as recovery.
+- No live model choosing a GATEKEEPER tool. The six tools and the SDK durable worker are proven by
+  `npx tsx scripts/omega-offline-orchestration.ts`, which uses a labelled deterministic offline test
+  provider. That is runtime dispatch, not live inference.
+- Exactly-once execution, or mid-agent-step checkpoint continuation.
