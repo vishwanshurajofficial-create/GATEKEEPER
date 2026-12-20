@@ -1,0 +1,392 @@
+{
+  "capsuleId": "capsule-a3e7589f609e6a6aeca06370928872aa",
+  "command": {
+    "argv": [
+      "npx",
+      "vitest",
+      "run",
+      "--reporter=json"
+    ],
+    "repetitions": 2
+  },
+  "createdAt": "2026-12-19T19:32:18.339Z",
+  "diagnosis": {
+    "base": {
+      "complete": true,
+      "distinctFailureSets": [],
+      "errors": 0,
+      "failed": 0,
+      "failureSignatureIds": [],
+      "incomplete": 0,
+      "passed": 2,
+      "role": "base",
+      "total": 2
+    },
+    "classification": "pr_regression",
+    "pr": {
+      "complete": true,
+      "distinctFailureSets": [
+        "1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c"
+      ],
+      "errors": 0,
+      "failed": 2,
+      "failureSignatureIds": [
+        "1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c"
+      ],
+      "incomplete": 0,
+      "passed": 0,
+      "role": "pr",
+      "total": 2
+    },
+    "rules": [
+      {
+        "detail": "both revisions ran with an identical execution environment",
+        "rule": "R2-environment-equivalence",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "both revisions have runs recorded",
+        "rule": "R1-no-execution",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "every run completed (4 runs)",
+        "rule": "R3-complete-repetitions",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "every failed run carries at least one failure signature",
+        "rule": "R4-failure-has-signature",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "each revision produced one consistent outcome across its repetitions",
+        "rule": "R5-intermittent",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "the revisions do not fail with an identical signature set",
+        "rule": "R6-preexisting-failure",
+        "verdict": "not_satisfied"
+      },
+      {
+        "detail": "base passes while the PR fails all 2 repetitions with 1 new signature(s)",
+        "rule": "R7-pr-regression",
+        "verdict": "satisfied"
+      }
+    ],
+    "summary": "PR regression: the base revision passed all 2 repetitions, while the PR failed all 2 repetitions with 1 failure signature(s) absent from the base.",
+    "uncertainties": []
+  },
+  "environments": {
+    "base": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    },
+    "comparison": {
+      "differences": [],
+      "equivalent": true
+    },
+    "pr": {
+      "arch": "aarch64",
+      "ciProvider": "docker",
+      "container": {
+        "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+        "reference": "gatekeeper-vitest-runner:2.0.0"
+      },
+      "os": "linux",
+      "runtime": "node22.15.0+vitest3.2.4"
+    }
+  },
+  "evidence": {
+    "clockKind": "system",
+    "clockOrigin": "1970-01-01T00:00:00.000Z",
+    "executionSkipped": false,
+    "runs": [
+      {
+        "argv": [
+          "npx",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r1-log",
+            "bytes": 1807,
+            "content": "$ docker run --name gatekeeper-base-r1-641cf5b9 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31 npx vitest run --reporter=json\nexit=0 timedOut=false\n--- stdout ---\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":1,\"numFailedTestSuites\":0,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":4,\"numFailedTests\":0,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797708736970,\"success\":true,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.4452500000000015,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"passed\",\"title\":\"applies a percentage discount\",\"duration\":0.04608400000000756,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.03983300000000156,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.1372080000000011,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797708737049,\"endTime\":1797708737049.4453,\"status\":\"passed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n--- stderr ---",
+            "kind": "test-log",
+            "sha256": "e0dc754c8c58a8aa006f8d76b8f3a865015c319b97930d37154e7ffe5c65e59d"
+          },
+          {
+            "artifactId": "base-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31\"}}",
+            "kind": "environment",
+            "sha256": "ef127e5f1aa4667e511fd97d830f845090cc9492e8d845b2f98602f7fe4b4985"
+          }
+        ],
+        "commitSha": "30f79e622a26b93f68d5baec93dffbebb2cdd389",
+        "durationMs": 549,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 0,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-19T19:32:17.130Z",
+        "outcome": "passed",
+        "profileId": "github-actions/vitest-node22",
+        "repetition": 1,
+        "role": "base",
+        "runId": "base-r1",
+        "startedAt": "2026-12-19T19:32:16.581Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "base-r2-log",
+            "bytes": 1809,
+            "content": "$ docker run --name gatekeeper-base-r2-9ab5a315 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31 npx vitest run --reporter=json\nexit=0 timedOut=false\n--- stdout ---\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":1,\"numFailedTestSuites\":0,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":4,\"numFailedTests\":0,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797708737378,\"success\":true,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.46820799999998997,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"passed\",\"title\":\"applies a percentage discount\",\"duration\":0.04775000000000773,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.038334000000006085,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.1405420000000106,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797708737455,\"endTime\":1797708737456.1406,\"status\":\"passed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n--- stderr ---",
+            "kind": "test-log",
+            "sha256": "ba187c628811104c78c005583b347815433878c36005914fb9cbd9b212aecbdd"
+          },
+          {
+            "artifactId": "base-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31\"}}",
+            "kind": "environment",
+            "sha256": "ef127e5f1aa4667e511fd97d830f845090cc9492e8d845b2f98602f7fe4b4985"
+          }
+        ],
+        "commitSha": "30f79e622a26b93f68d5baec93dffbebb2cdd389",
+        "durationMs": 406,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 0,
+        "failureSignatures": [],
+        "finishedAt": "2026-12-19T19:32:17.537Z",
+        "outcome": "passed",
+        "profileId": "github-actions/vitest-node22",
+        "repetition": 2,
+        "role": "base",
+        "runId": "base-r2",
+        "startedAt": "2026-12-19T19:32:17.131Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r1-log",
+            "bytes": 2633,
+            "content": "$ docker run --name gatekeeper-pr-r1-d3b926a2 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31 npx vitest run --reporter=json\nexit=1 timedOut=false\n--- stdout ---\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":0,\"numFailedTestSuites\":1,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":3,\"numFailedTests\":1,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797708737778,\"success\":false,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.47341699999999776,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"failed\",\"title\":\"applies a percentage discount\",\"duration\":2.463707999999997,\"failureMessages\":[\"AssertionError: expected 4488 to be 4048 // Object.is equality\\n    at /tmp/repo/src/cart.test.ts:14:33\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\\n    at runTest (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\\n    at runSuite (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\\n    at runFiles (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1787:3)\"],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.04737500000000239,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.12970799999999372,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797708737852,\"endTime\":1797708737855.4636,\"status\":\"failed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n--- stderr ---",
+            "kind": "test-log",
+            "sha256": "99a883ac3aa403199fedfde602f45912fdaea86b003b88b2384f84cbb5d5cb92"
+          },
+          {
+            "artifactId": "pr-r1-signatures",
+            "bytes": 568,
+            "content": "[{\"id\":\"1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c\",\"testId\":\"applies a percentage discount\",\"errorType\":\"AssertionError\",\"message\":\"AssertionError: expected 4488 to be 4048 // Object.is equality at <path><location> at file://<path><location> at file://<path><location> at file://<path><location> at new Promise (<anonymous>) at runWithTimeout (file://<path><location>) at runTest (file://<path><location>) at processTicksAndRejections (node:internal<path><location>) at runSuite (file://<path><location>) at runFiles (file://<path><location>)\"}]",
+            "kind": "failure-signature-set",
+            "sha256": "1ebc23f12b99a55f80ba99d1164326c36fa0289eaa6b26e2c34edbf5431c172b"
+          },
+          {
+            "artifactId": "pr-r1-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31\"}}",
+            "kind": "environment",
+            "sha256": "ef127e5f1aa4667e511fd97d830f845090cc9492e8d845b2f98602f7fe4b4985"
+          }
+        ],
+        "commitSha": "7a42f64efd6393554a94fa3f359be05b5be9e991",
+        "durationMs": 397,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [
+          {
+            "errorType": "AssertionError",
+            "id": "1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c",
+            "message": "AssertionError: expected 4488 to be 4048 // Object.is equality at <path><location> at file://<path><location> at file://<path><location> at file://<path><location> at new Promise (<anonymous>) at runWithTimeout (file://<path><location>) at runTest (file://<path><location>) at processTicksAndRejections (node:internal<path><location>) at runSuite (file://<path><location>) at runFiles (file://<path><location>)",
+            "testId": "applies a percentage discount"
+          }
+        ],
+        "finishedAt": "2026-12-19T19:32:17.935Z",
+        "outcome": "failed",
+        "profileId": "github-actions/vitest-node22",
+        "repetition": 1,
+        "role": "pr",
+        "runId": "pr-r1",
+        "startedAt": "2026-12-19T19:32:17.538Z"
+      },
+      {
+        "argv": [
+          "npx",
+          "vitest",
+          "run",
+          "--reporter=json"
+        ],
+        "artifacts": [
+          {
+            "artifactId": "pr-r2-log",
+            "bytes": 2630,
+            "content": "$ docker run --name gatekeeper-pr-r2-17e72693 --network none --cap-drop ALL --security-opt no-new-privileges --read-only --user 1000:1000 --memory 2048m --memory-swap 2048m --cpus 2 --pids-limit 256 --workdir /work --tmpfs /tmp:rw,nosuid,nodev,exec,size=256m --mount <redacted-path> --env HOME=/tmp --env CI=true sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31 npx vitest run --reporter=json\nexit=1 timedOut=false\n--- stdout ---\n{\"numTotalTestSuites\":1,\"numPassedTestSuites\":0,\"numFailedTestSuites\":1,\"numPendingTestSuites\":0,\"numTotalTests\":4,\"numPassedTests\":3,\"numFailedTests\":1,\"numPendingTests\":0,\"numTodoTests\":0,\"snapshot\":{\"added\":0,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0,\"didUpdate\":false},\"startTime\":1797708738182,\"success\":false,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"fullName\":\"sums line items\",\"status\":\"passed\",\"title\":\"sums line items\",\"duration\":0.43029099999999687,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"applies a percentage discount\",\"status\":\"failed\",\"title\":\"applies a percentage discount\",\"duration\":2.356583999999998,\"failureMessages\":[\"AssertionError: expected 4488 to be 4048 // Object.is equality\\n    at /tmp/repo/src/cart.test.ts:14:33\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\\n    at file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\\n    at new Promise (<anonymous>)\\n    at runWithTimeout (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\\n    at runTest (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\\n    at runSuite (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\\n    at runFiles (file:///opt/deps/node_modules/@vitest/runner/dist/chunk-hooks.js:1787:3)\"],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rounds to the nearest cent\",\"status\":\"passed\",\"title\":\"rounds to the nearest cent\",\"duration\":0.0557500000000033,\"failureMessages\":[],\"meta\":{}},{\"ancestorTitles\":[],\"fullName\":\"rejects an out-of-range discount\",\"status\":\"passed\",\"title\":\"rejects an out-of-range discount\",\"duration\":0.147790999999998,\"failureMessages\":[],\"meta\":{}}],\"startTime\":1797708738255,\"endTime\":1797708738258.3567,\"status\":\"failed\",\"message\":\"\",\"name\":\"/tmp/repo/src/cart.test.ts\"}]}\n\n--- stderr ---",
+            "kind": "test-log",
+            "sha256": "078c744b49c86f96cd8c309da4b339fb32339160b23f60b7b3bbe3068699d72d"
+          },
+          {
+            "artifactId": "pr-r2-signatures",
+            "bytes": 568,
+            "content": "[{\"id\":\"1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c\",\"testId\":\"applies a percentage discount\",\"errorType\":\"AssertionError\",\"message\":\"AssertionError: expected 4488 to be 4048 // Object.is equality at <path><location> at file://<path><location> at file://<path><location> at file://<path><location> at new Promise (<anonymous>) at runWithTimeout (file://<path><location>) at runTest (file://<path><location>) at processTicksAndRejections (node:internal<path><location>) at runSuite (file://<path><location>) at runFiles (file://<path><location>)\"}]",
+            "kind": "failure-signature-set",
+            "sha256": "1ebc23f12b99a55f80ba99d1164326c36fa0289eaa6b26e2c34edbf5431c172b"
+          },
+          {
+            "artifactId": "pr-r2-environment",
+            "bytes": 231,
+            "content": "{\"os\":\"linux\",\"arch\":\"aarch64\",\"runtime\":\"node22.15.0+vitest3.2.4\",\"ciProvider\":\"docker\",\"container\":{\"reference\":\"gatekeeper-vitest-runner:2.0.0\",\"digest\":\"sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31\"}}",
+            "kind": "environment",
+            "sha256": "ef127e5f1aa4667e511fd97d830f845090cc9492e8d845b2f98602f7fe4b4985"
+          }
+        ],
+        "commitSha": "7a42f64efd6393554a94fa3f359be05b5be9e991",
+        "durationMs": 403,
+        "environment": {
+          "arch": "aarch64",
+          "ciProvider": "docker",
+          "container": {
+            "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+            "reference": "gatekeeper-vitest-runner:2.0.0"
+          },
+          "os": "linux",
+          "runtime": "node22.15.0+vitest3.2.4"
+        },
+        "executionMode": "real",
+        "exitCode": 1,
+        "failureSignatures": [
+          {
+            "errorType": "AssertionError",
+            "id": "1036abb5145009a368b12e53393c8dfd3316ec63aff44c8957de13a8748f496c",
+            "message": "AssertionError: expected 4488 to be 4048 // Object.is equality at <path><location> at file://<path><location> at file://<path><location> at file://<path><location> at new Promise (<anonymous>) at runWithTimeout (file://<path><location>) at runTest (file://<path><location>) at processTicksAndRejections (node:internal<path><location>) at runSuite (file://<path><location>) at runFiles (file://<path><location>)",
+            "testId": "applies a percentage discount"
+          }
+        ],
+        "finishedAt": "2026-12-19T19:32:18.339Z",
+        "outcome": "failed",
+        "profileId": "github-actions/vitest-node22",
+        "repetition": 2,
+        "role": "pr",
+        "runId": "pr-r2",
+        "startedAt": "2026-12-19T19:32:17.936Z"
+      }
+    ],
+    "skipReason": null
+  },
+  "executionMode": "real",
+  "executionProfile": {
+    "argv": [
+      "npx",
+      "vitest",
+      "run",
+      "--reporter=json"
+    ],
+    "container": {
+      "digest": "sha256:18b8cd8e0cbc3a8e5c7a9ad716fd27bd9cbcffdc9f1d7452d7096229e6f58f31",
+      "reference": "gatekeeper-vitest-runner:2.0.0"
+    },
+    "language": "typescript",
+    "profileId": "github-actions/vitest-node22",
+    "repetitions": 2,
+    "testRunner": "vitest",
+    "timeoutSeconds": 120
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "gatekeeper.canonical-json/v1",
+    "coveredFields": [
+      "schemaVersion",
+      "capsuleId",
+      "createdAt",
+      "executionMode",
+      "investigation",
+      "executionProfile",
+      "environments",
+      "command",
+      "evidence",
+      "diagnosis",
+      "redactionPolicy"
+    ],
+    "digest": "1fc03ac5176a702a3cdec8af3d989421a5d24ec4edec4003dd441de4d0dfe59e"
+  },
+  "investigation": {
+    "baseCommit": {
+      "ref": "refs/heads/main",
+      "repository": "github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo",
+      "sha": "30f79e622a26b93f68d5baec93dffbebb2cdd389"
+    },
+    "investigationId": "a3e7589f609e6a6aeca06370928872aa",
+    "prCommit": {
+      "ref": "refs/pull/1/head",
+      "repository": "github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo",
+      "sha": "7a42f64efd6393554a94fa3f359be05b5be9e991"
+    },
+    "repository": "github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo",
+    "title": "PR #1: demo: intentionally introduce discount regression"
+  },
+  "redactionPolicy": {
+    "id": "gatekeeper-redaction/v1",
+    "note": "Regex patterns matched against test output before it is persisted. Redaction is best-effort, not a guarantee: it catches well-known credential shapes and secret-named assignments, and can miss unknown formats, split values or encoded secrets. Never place a real credential in test output and rely on this policy.",
+    "patterns": [
+      "private-key-block",
+      "aws-access-key-id",
+      "github-token",
+      "openai-style-key",
+      "slack-token",
+      "authorization-header",
+      "credential-assignment"
+    ]
+  },
+  "schemaVersion": "gatekeeper.replay-capsule/1"
+}
