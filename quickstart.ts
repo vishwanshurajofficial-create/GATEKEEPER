@@ -1,12 +1,14 @@
-import { EchoModelProvider, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
+import { gatewayModel, OmegaRuntime, ProviderRegistry, SkillRegistry, ToolRegistry, type AgentSpec } from "@future-agi/omega-core";
 import agentJson from "./omega.agent.json" with { type: "json" };
-import { scaffoldTools } from "./tools.js";
+import { gatekeeperTools } from "./tools.js";
 import { scaffoldSkills } from "./skills.js";
 
 const agent = agentJson as AgentSpec;
-const providers = new ProviderRegistry().register(new EchoModelProvider());
+// Reads OMEGA_MODEL_BASE_URL, OMEGA_MODEL and OMEGA_MODEL_API_KEY. With none set it targets a
+// placeholder host instead of answering locally, so a missing credential fails rather than echoing.
+const providers = new ProviderRegistry().register(gatewayModel());
 const tools = new ToolRegistry();
-for (const tool of scaffoldTools) {
+for (const tool of gatekeeperTools) {
   tools.register(tool);
 }
 // The spec's skills are registered too: a spec that declares a skill nothing registers is blocked

@@ -2,7 +2,7 @@
   "id": "gatekeeper",
   "name": "GATEKEEPER",
   "instructions": "Operate as Investigates Failed Typescript And Vitest Agent. User goal: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes. For research work, cite primary sources, separate direct evidence from inference, and state uncertainty.",
-  "model": "echo",
+  "model": "gateway",
   "description": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
   "modalities": [
     "text",
@@ -11,17 +11,12 @@
     "event"
   ],
   "tools": [
-    "search_docs",
-    "lookup_account",
-    "create_ticket",
-    "web_search",
-    "read_url",
-    "extract_pdf",
-    "quote_sources",
-    "terminal_exec",
-    "terminal_read",
-    "terminal_write",
-    "terminal_list"
+    "read_incident_evidence",
+    "diagnose_evidence",
+    "verify_capsule",
+    "list_capsules",
+    "propose_repair",
+    "read_workspace_file"
   ],
   "skills": [
     "support-triage",
@@ -103,17 +98,12 @@
         "terminal"
       ],
       "tools": [
-        "search_docs",
-        "lookup_account",
-        "create_ticket",
-        "web_search",
-        "read_url",
-        "extract_pdf",
-        "quote_sources",
-        "terminal_exec",
-        "terminal_read",
-        "terminal_write",
-        "terminal_list"
+        "read_incident_evidence",
+        "diagnose_evidence",
+        "verify_capsule",
+        "list_capsules",
+        "propose_repair",
+        "read_workspace_file"
       ],
       "guardrails": [
         "no-secrets",
@@ -168,86 +158,51 @@
         {
           "nodeId": "model",
           "kind": "model",
-          "label": "echo",
+          "label": "gateway",
           "status": "compiled",
-          "detail": "echo with text, file, image, event modalities"
+          "detail": "gateway with text, file, image, event modalities"
         },
         {
-          "nodeId": "tool_search_docs",
+          "nodeId": "tool_read_incident_evidence",
           "kind": "tool",
-          "label": "search_docs",
+          "label": "read_incident_evidence",
           "status": "compiled",
-          "detail": "search_docs"
+          "detail": "read_incident_evidence"
         },
         {
-          "nodeId": "tool_lookup_account",
+          "nodeId": "tool_diagnose_evidence",
           "kind": "tool",
-          "label": "lookup_account",
+          "label": "diagnose_evidence",
           "status": "compiled",
-          "detail": "lookup_account"
+          "detail": "diagnose_evidence"
         },
         {
-          "nodeId": "tool_create_ticket",
+          "nodeId": "tool_verify_capsule",
           "kind": "tool",
-          "label": "create_ticket",
+          "label": "verify_capsule",
           "status": "compiled",
-          "detail": "create_ticket"
+          "detail": "verify_capsule"
         },
         {
-          "nodeId": "tool_web_search",
+          "nodeId": "tool_list_capsules",
           "kind": "tool",
-          "label": "web_search",
+          "label": "list_capsules",
           "status": "compiled",
-          "detail": "web_search"
+          "detail": "list_capsules"
         },
         {
-          "nodeId": "tool_read_url",
+          "nodeId": "tool_propose_repair",
           "kind": "tool",
-          "label": "read_url",
+          "label": "propose_repair",
           "status": "compiled",
-          "detail": "read_url"
+          "detail": "propose_repair"
         },
         {
-          "nodeId": "tool_extract_pdf",
+          "nodeId": "tool_read_workspace_file",
           "kind": "tool",
-          "label": "extract_pdf",
+          "label": "read_workspace_file",
           "status": "compiled",
-          "detail": "extract_pdf"
-        },
-        {
-          "nodeId": "tool_quote_sources",
-          "kind": "tool",
-          "label": "quote_sources",
-          "status": "compiled",
-          "detail": "quote_sources"
-        },
-        {
-          "nodeId": "tool_terminal_exec",
-          "kind": "tool",
-          "label": "terminal_exec",
-          "status": "compiled",
-          "detail": "terminal_exec"
-        },
-        {
-          "nodeId": "tool_terminal_read",
-          "kind": "tool",
-          "label": "terminal_read",
-          "status": "compiled",
-          "detail": "terminal_read"
-        },
-        {
-          "nodeId": "tool_terminal_write",
-          "kind": "tool",
-          "label": "terminal_write",
-          "status": "compiled",
-          "detail": "terminal_write"
-        },
-        {
-          "nodeId": "tool_terminal_list",
-          "kind": "tool",
-          "label": "terminal_list",
-          "status": "compiled",
-          "detail": "terminal_list"
+          "detail": "read_workspace_file"
         },
         {
           "nodeId": "skill_support_triage",

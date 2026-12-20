@@ -7,3 +7,6 @@ dist/
 coverage/
 .env
 .gatekeeper/
+# Local run stores, session logs and probe evidence stay machine-local; they hold run
+# inputs and are never source. Historical copies on disk are untouched by this rule.
+.local/

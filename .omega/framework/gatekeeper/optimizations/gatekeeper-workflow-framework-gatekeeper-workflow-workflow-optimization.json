@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/gatekeeper.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/gatekeeper.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "gatekeeper-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "gatekeeper-workflow-framework",
+            "role": "baseline",
+            "workflowId": "gatekeeper-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/gatekeeper-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "gatekeeper-workflow-framework",
+        "optimizer": "workflow",
+        "workflowId": "gatekeeper-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json"
+  ]
+}

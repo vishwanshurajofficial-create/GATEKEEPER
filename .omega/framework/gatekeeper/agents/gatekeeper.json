@@ -64,6 +64,211 @@
     "writeUserMessages": true
   },
   "metadata": {
+    "omegaBlueprint": {
+      "entryNodeId": "agent",
+      "id": "gatekeeper-blueprint",
+      "modules": [
+        {
+          "detail": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
+          "kind": "agent",
+          "label": "GATEKEEPER",
+          "nodeId": "agent",
+          "status": "compiled"
+        },
+        {
+          "detail": "gateway with text, file, image, event modalities",
+          "kind": "model",
+          "label": "gateway",
+          "nodeId": "model",
+          "status": "compiled"
+        },
+        {
+          "detail": "read_incident_evidence",
+          "kind": "tool",
+          "label": "read_incident_evidence",
+          "nodeId": "tool_read_incident_evidence",
+          "status": "compiled"
+        },
+        {
+          "detail": "diagnose_evidence",
+          "kind": "tool",
+          "label": "diagnose_evidence",
+          "nodeId": "tool_diagnose_evidence",
+          "status": "compiled"
+        },
+        {
+          "detail": "verify_capsule",
+          "kind": "tool",
+          "label": "verify_capsule",
+          "nodeId": "tool_verify_capsule",
+          "status": "compiled"
+        },
+        {
+          "detail": "list_capsules",
+          "kind": "tool",
+          "label": "list_capsules",
+          "nodeId": "tool_list_capsules",
+          "status": "compiled"
+        },
+        {
+          "detail": "propose_repair",
+          "kind": "tool",
+          "label": "propose_repair",
+          "nodeId": "tool_propose_repair",
+          "status": "compiled"
+        },
+        {
+          "detail": "read_workspace_file",
+          "kind": "tool",
+          "label": "read_workspace_file",
+          "nodeId": "tool_read_workspace_file",
+          "status": "compiled"
+        },
+        {
+          "detail": "support-triage",
+          "kind": "skill",
+          "label": "support-triage",
+          "nodeId": "skill_support_triage",
+          "status": "compiled"
+        },
+        {
+          "detail": "customer-escalation",
+          "kind": "skill",
+          "label": "customer-escalation",
+          "nodeId": "skill_customer_escalation",
+          "status": "compiled"
+        },
+        {
+          "detail": "source-triage",
+          "kind": "skill",
+          "label": "source-triage",
+          "nodeId": "skill_source_triage",
+          "status": "compiled"
+        },
+        {
+          "detail": "citation-review",
+          "kind": "skill",
+          "label": "citation-review",
+          "nodeId": "skill_citation_review",
+          "status": "compiled"
+        },
+        {
+          "detail": "repo-inspection",
+          "kind": "skill",
+          "label": "repo-inspection",
+          "nodeId": "skill_repo_inspection",
+          "status": "compiled"
+        },
+        {
+          "detail": "test-driven-debugging",
+          "kind": "skill",
+          "label": "test-driven-debugging",
+          "nodeId": "skill_test_driven_debugging",
+          "status": "compiled"
+        },
+        {
+          "detail": "enabled across agent, workspace, session",
+          "kind": "memory",
+          "label": "Memory",
+          "nodeId": "memory",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode supervised",
+          "kind": "learning",
+          "label": "Learning",
+          "nodeId": "learning",
+          "status": "compiled"
+        },
+        {
+          "detail": "mode local",
+          "kind": "sandbox",
+          "label": "Sandbox",
+          "nodeId": "sandbox",
+          "status": "compiled"
+        },
+        {
+          "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+          "kind": "guardrail",
+          "label": "no-secrets",
+          "nodeId": "guardrail_no_secrets",
+          "status": "compiled"
+        },
+        {
+          "detail": "Separate evidence from inference and label uncertain claims.",
+          "kind": "guardrail",
+          "label": "cite-uncertainty",
+          "nodeId": "guardrail_cite_uncertainty",
+          "status": "compiled"
+        },
+        {
+          "detail": "Never revert unrelated user changes or delete unverified files.",
+          "kind": "guardrail",
+          "label": "preserve-user-work",
+          "nodeId": "guardrail_preserve_user_work",
+          "status": "compiled"
+        },
+        {
+          "detail": "Run relevant verification before declaring completion.",
+          "kind": "guardrail",
+          "label": "test-before-finish",
+          "nodeId": "guardrail_test_before_finish",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "eval",
+          "label": "Eval gate",
+          "nodeId": "eval_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "simulation",
+          "label": "Simulation gate",
+          "nodeId": "simulation_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "required release gate",
+          "kind": "optimization",
+          "label": "Optimization gate",
+          "nodeId": "optimization_gate",
+          "status": "compiled"
+        },
+        {
+          "detail": "CLI, API worker, container, or embedded SDK target",
+          "kind": "deployment",
+          "label": "Deployment",
+          "nodeId": "deployment",
+          "status": "ignored"
+        }
+      ],
+      "name": "GATEKEEPER Blueprint",
+      "releaseGates": [
+        {
+          "command": "omega eval --spec omega.agent.json --suite examples/omega.eval.json",
+          "id": "quality-gate",
+          "kind": "eval",
+          "nodeId": "eval_gate",
+          "required": true
+        },
+        {
+          "command": "omega simulate --spec omega.agent.json --scenario examples/omega.simulation.json",
+          "id": "conversation-gate",
+          "kind": "simulation",
+          "nodeId": "simulation_gate",
+          "required": true
+        },
+        {
+          "command": "omega optimize --plan examples/omega.optimize.json",
+          "id": "safe-optimizer",
+          "kind": "optimization",
+          "nodeId": "optimization_gate",
+          "required": true
+        }
+      ]
+    },
     "omegaBuilderBrief": {
       "brief": "Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
       "category": "engineering",
@@ -80,17 +285,12 @@
       ],
       "source": "brief-compiler",
       "tools": [
-        "search_docs",
-        "lookup_account",
-        "create_ticket",
-        "web_search",
-        "read_url",
-        "extract_pdf",
-        "quote_sources",
-        "terminal_exec",
-        "terminal_read",
-        "terminal_write",
-        "terminal_list"
+        "read_incident_evidence",
+        "diagnose_evidence",
+        "verify_capsule",
+        "list_capsules",
+        "propose_repair",
+        "read_workspace_file"
       ]
     },
     "omegaInit": {
@@ -108,7 +308,7 @@
     "image",
     "event"
   ],
-  "model": "echo",
+  "model": "gateway",
   "name": "GATEKEEPER",
   "sandbox": {
     "commandAllowlist": [
@@ -134,16 +334,11 @@
     "test-driven-debugging"
   ],
   "tools": [
-    "search_docs",
-    "lookup_account",
-    "create_ticket",
-    "web_search",
-    "read_url",
-    "extract_pdf",
-    "quote_sources",
-    "terminal_exec",
-    "terminal_read",
-    "terminal_write",
-    "terminal_list"
+    "read_incident_evidence",
+    "diagnose_evidence",
+    "verify_capsule",
+    "list_capsules",
+    "propose_repair",
+    "read_workspace_file"
   ]
 }

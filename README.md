@@ -11,18 +11,25 @@ GATEKEEPER answers one question about a failed pull request: **did this PR intro
 the failure already present in the base revision?** It executes the same test command against both revisions
 under equivalent conditions and produces a Replay Capsule that anyone can verify.
 
-### Proven against fixtures; no live investigation has been performed
+### Status: proven live, including one real GitHub PR regression
 
 Every claim below is one of three things, and the README marks which: **implemented and exercised by the
 test suite**, **implemented but exercised only against a scripted fixture**, or **not implemented**.
 
 - The engine, the diagnosis rules, capsule sealing and capsule verification are implemented and exercised
-  with 183 passing tests across 15 files.
+  with 195 passing tests across 17 files.
 - Docker-backed replay is implemented (`Mission 002`) and exercised by a real container run during
   acceptance; it implements the existing `ExecutionAdapter` seam without changing the engine.
-- The GitHub Actions connector (`Mission 003`) is implemented and exercised against a scripted API fixture
-  only. **No live GitHub request has been made from this repository's pipeline.**
-- No unattended run has been performed, and no SonarQube quality gate has been run. Neither is claimed.
+- The GitHub Actions connector (`Mission 003`) is implemented. It has since been exercised **live** against a
+  real public repository: a failing pull-request run was acquired, replayed in Docker against both revisions,
+  and sealed as a `pr_regression` capsule
+  (`capsules/capsule-a3e7589f609e6a6aeca06370928872aa.json`, repository
+  `github.com/vishwanshurajofficial-create/gatekeeper-vitest-demo`).
+- The SonarQube Cloud quality gate runs in CI (`.github/workflows/build.yml`) and has reported **passing** on
+  the current `main`. The workflow authenticates through Secretless OIDC, not a stored token.
+- All eight capsules in `capsules/` verify: `Valid: yes`, `Digest matches: yes`, `Diagnosis reproducible: yes`.
+- **No six-hour unattended run has been performed.** No resume-from-checkpoint demonstration exists yet.
+  Neither is claimed anywhere in this document.
 
 `Mission 001`'s simulated adapter remains in the tree and is still the default for `npm run investigate`
 without a container profile; it returns scripted fixture outcomes, does not run Vitest, does not run
@@ -108,9 +115,8 @@ credential: keep credentials out of test output in the first place.
 ## GitHub Actions connector (Mission 003)
 
 The connector turns a failed GitHub Actions pull-request run into a normalized incident, and then into the
-same `InvestigationRequest` the engine already consumes. It is **read-only** and it is **not** a GitHub
-integration that has been exercised live: it has been proven against a scripted API fixture, not against
-the GitHub API. No live investigation has been performed.
+same `InvestigationRequest` the engine already consumes. It is **read-only**, and it has been exercised
+against the live GitHub API on a real public repository in addition to its scripted fixture tests.
 
 ### Supported workflow types
 
@@ -201,7 +207,8 @@ only the Docker replay produces a diagnosis.
 
 ### Limitations
 
-- **No live run has been performed.** The connector is verified against a scripted fixture only.
+- Live use is limited to one repository so far. The connector is otherwise exercised against a scripted
+  fixture.
 - TypeScript + Vitest, one workflow named `ci`. No matrix expansion, no reusable workflows, no other
   runner or language.
 - `explain` stops at the `InvestigationRequest` boundary and refuses to execute it
@@ -279,7 +286,13 @@ runs the same agent through the SDK with the real implementations in `tools.ts`.
 `tools.ts` and delete its entry from `omega.capabilities.json` to move a capability from declared
 to implemented.
 
-Model id: `echo`.
+Model id: `gateway`. `quickstart.ts` builds it with `gatewayModel()`, which reads `OMEGA_MODEL_BASE_URL`,
+`OMEGA_MODEL` and `OMEGA_MODEL_API_KEY`. With none set it targets a placeholder host rather than answering
+locally, so a missing credential fails loudly instead of returning fabricated output.
+
+```bash
+scripts/omega-live-probe.sh     # hidden prompt for the key; one probe, then unsets it
+```
 
 ## What Was Created
 

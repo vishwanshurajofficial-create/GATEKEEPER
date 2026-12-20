@@ -2,7 +2,7 @@
   "files": [
     {
       "artifactId": "agent_spec_gatekeeper-json",
-      "fingerprint": "fnv1a64:007010bc146f1b08",
+      "fingerprint": "fnv1a64:ae81ffdd1d546b87",
       "id": "gatekeeper",
       "kind": "agent_spec",
       "metadata": {
@@ -15,11 +15,11 @@
         }
       },
       "path": ".omega/framework/gatekeeper/agents/gatekeeper.json",
-      "uri": "omega://framework/gatekeeper-framework/agents/gatekeeper.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/agents/gatekeeper.json"
     },
     {
       "artifactId": "workflow_gatekeeper-workflow-json",
-      "fingerprint": "fnv1a64:a6db3b6c438566eb",
+      "fingerprint": "fnv1a64:352f62192a1ead95",
       "id": "gatekeeper-workflow",
       "kind": "workflow",
       "metadata": {
@@ -32,91 +32,90 @@
         }
       },
       "path": ".omega/framework/gatekeeper/workflows/gatekeeper-workflow.json",
-      "uri": "omega://framework/gatekeeper-framework/workflows/gatekeeper-workflow.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/workflows/gatekeeper-workflow.json"
     },
     {
-      "artifactId": "eval_gatekeeper-framework-gatekeeper-agent-eval-json",
-      "fingerprint": "fnv1a64:13e4dc6bb4eda339",
-      "id": "gatekeeper-framework-gatekeeper-agent-eval",
+      "artifactId": "eval_gatekeeper-workflow-framework-gatekeeper-agent-eval-json",
+      "fingerprint": "fnv1a64:e68a87d9bb30255b",
+      "id": "gatekeeper-workflow-framework-gatekeeper-agent-eval",
       "kind": "eval_suite",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "gatekeeper-framework-gatekeeper-agent-eval",
+            "id": "gatekeeper-workflow-framework-gatekeeper-agent-eval",
             "kind": "eval_suite"
           }
         }
       },
-      "path": ".omega/framework/gatekeeper/evals/gatekeeper-framework-gatekeeper-agent-eval.json",
-      "uri": "omega://framework/gatekeeper-framework/evals/gatekeeper-framework-gatekeeper-agent-eval.json"
+      "path": ".omega/framework/gatekeeper/evals/gatekeeper-workflow-framework-gatekeeper-agent-eval.json",
+      "uri": "omega://framework/gatekeeper-workflow-framework/evals/gatekeeper-workflow-framework-gatekeeper-agent-eval.json"
     },
     {
-      "artifactId": "eval_gatekeeper-framework-gatekeeper-workflow-workflow-eval-json",
-      "fingerprint": "fnv1a64:2228bca161ae5793",
-      "id": "gatekeeper-framework-gatekeeper-workflow-workflow-eval",
+      "artifactId": "eval_gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:ddcebfd381d2a1b7",
+      "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval",
       "kind": "workflow_eval_suite",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "gatekeeper-framework-gatekeeper-workflow-workflow-eval",
+            "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval",
             "kind": "workflow_eval_suite"
           }
         }
       },
-      "path": ".omega/framework/gatekeeper/workflow-evals/gatekeeper-framework-gatekeeper-workflow-workflow-eval.json",
-      "uri": "omega://framework/gatekeeper-framework/workflow-evals/gatekeeper-framework-gatekeeper-workflow-workflow-eval.json"
+      "path": ".omega/framework/gatekeeper/workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json",
+      "uri": "omega://framework/gatekeeper-workflow-framework/workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json"
     },
     {
-      "artifactId": "custom_gatekeeper-framework-gatekeeper-agent-optimization-json",
-      "fingerprint": "fnv1a64:ecc8a6104dec8c8f",
-      "id": "gatekeeper-framework-gatekeeper-agent-optimization",
+      "artifactId": "custom_gatekeeper-workflow-framework-gatekeeper-agent-optimization-json",
+      "fingerprint": "fnv1a64:58e1ba5ee9586831",
+      "id": "gatekeeper-workflow-framework-gatekeeper-agent-optimization",
       "kind": "agent_optimization_plan",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "gatekeeper-framework-gatekeeper-agent-optimization",
+            "id": "gatekeeper-workflow-framework-gatekeeper-agent-optimization",
             "kind": "agent_optimization_plan"
           }
         }
       },
-      "path": ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-agent-optimization.json",
-      "uri": "omega://framework/gatekeeper-framework/optimizations/gatekeeper-framework-gatekeeper-agent-optimization.json"
+      "path": ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-agent-optimization.json",
+      "uri": "omega://framework/gatekeeper-workflow-framework/optimizations/gatekeeper-workflow-framework-gatekeeper-agent-optimization.json"
     },
     {
-      "artifactId": "custom_gatekeeper-framework-gatekeeper-workflow-workflow-optimization-json",
-      "fingerprint": "fnv1a64:e1d43b0fd7c47098",
-      "id": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization",
+      "artifactId": "custom_gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:eb58543a8117f2ce",
+      "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
       "kind": "workflow_optimization_plan",
       "metadata": {
         "omega": {
           "framework": {
             "contentType": "application/json",
-            "id": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization",
+            "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
             "kind": "workflow_optimization_plan"
           }
         }
       },
-      "path": ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.json",
-      "uri": "omega://framework/gatekeeper-framework/optimizations/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.json"
+      "path": ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.json",
+      "uri": "omega://framework/gatekeeper-workflow-framework/optimizations/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.json"
     }
   ],
-  "id": "gatekeeper-framework",
+  "id": "gatekeeper-workflow-framework",
   "metadata": {
-    "category": "engineering",
     "omega": {
       "framework": {
         "agents": 1,
-        "bundleId": "gatekeeper-framework",
+        "bundleId": "gatekeeper-workflow-framework",
         "evalSuites": 1,
         "files": 6,
         "manifest": "omega.framework",
         "optimizationPlans": 2,
         "releaseArtifacts": 6,
         "releaseCommandPlan": {
-          "bundleId": "gatekeeper-framework",
+          "bundleId": "gatekeeper-workflow-framework",
           "command": "omega",
           "commands": [
             {
@@ -127,16 +126,16 @@
                 ".omega/framework/gatekeeper/omega.framework.json",
                 "--json"
               ],
-              "id": "gatekeeper-framework-framework-check",
+              "id": "gatekeeper-workflow-framework-framework-check",
               "label": "Check framework bundle",
               "metadata": {
-                "bundleId": "gatekeeper-framework",
+                "bundleId": "gatekeeper-workflow-framework",
                 "kind": "framework_check"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework.framework-check.json"
+                ".omega/framework/gatekeeper-workflow-framework.framework-check.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework.framework-check.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework.framework-check.json"
             },
             {
               "args": [
@@ -145,25 +144,25 @@
                 "--spec",
                 ".omega/framework/gatekeeper/agents/gatekeeper.json",
                 "--suite",
-                ".omega/framework/gatekeeper/evals/gatekeeper-framework-gatekeeper-agent-eval.json",
+                ".omega/framework/gatekeeper/evals/gatekeeper-workflow-framework-gatekeeper-agent-eval.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/gatekeeper/agents/gatekeeper.json",
-                ".omega/framework/gatekeeper/evals/gatekeeper-framework-gatekeeper-agent-eval.json"
+                ".omega/framework/gatekeeper/evals/gatekeeper-workflow-framework-gatekeeper-agent-eval.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-agent-eval-eval",
-              "label": "Run agent eval gatekeeper-framework-gatekeeper-agent-eval",
+              "id": "gatekeeper-workflow-framework-gatekeeper-agent-eval-eval",
+              "label": "Run agent eval gatekeeper-workflow-framework-gatekeeper-agent-eval",
               "metadata": {
                 "agentId": "gatekeeper",
-                "bundleId": "gatekeeper-framework",
-                "evalSuiteId": "gatekeeper-framework-gatekeeper-agent-eval",
+                "bundleId": "gatekeeper-workflow-framework",
+                "evalSuiteId": "gatekeeper-workflow-framework-gatekeeper-agent-eval",
                 "kind": "agent_eval"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-eval.eval.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-eval.eval.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-agent-eval.eval.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-eval.eval.json"
             },
             {
               "args": [
@@ -172,48 +171,48 @@
                 "eval",
                 ".omega/framework/gatekeeper/workflows/gatekeeper-workflow.json",
                 "--suite",
-                ".omega/framework/gatekeeper/workflow-evals/gatekeeper-framework-gatekeeper-workflow-workflow-eval.json",
+                ".omega/framework/gatekeeper/workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/gatekeeper/workflows/gatekeeper-workflow.json",
-                ".omega/framework/gatekeeper/workflow-evals/gatekeeper-framework-gatekeeper-workflow-workflow-eval.json"
+                ".omega/framework/gatekeeper/workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-workflow-workflow-eval-workflow-eval",
-              "label": "Run workflow eval gatekeeper-framework-gatekeeper-workflow-workflow-eval",
+              "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval-workflow-eval",
+              "label": "Run workflow eval gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval",
               "metadata": {
-                "bundleId": "gatekeeper-framework",
-                "evalSuiteId": "gatekeeper-framework-gatekeeper-workflow-workflow-eval",
+                "bundleId": "gatekeeper-workflow-framework",
+                "evalSuiteId": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval",
                 "kind": "workflow_eval",
                 "workflowId": "gatekeeper-workflow"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json"
             },
             {
               "args": [
                 "omega",
                 "optimize",
                 "--plan",
-                ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-agent-optimization.json",
+                ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-agent-optimization.json",
                 "--json"
               ],
               "consumes": [
-                ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-agent-optimization.json"
+                ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-agent-optimization.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-agent-optimization-optimization",
-              "label": "Run agent optimization gatekeeper-framework-gatekeeper-agent-optimization",
+              "id": "gatekeeper-workflow-framework-gatekeeper-agent-optimization-optimization",
+              "label": "Run agent optimization gatekeeper-workflow-framework-gatekeeper-agent-optimization",
               "metadata": {
-                "bundleId": "gatekeeper-framework",
+                "bundleId": "gatekeeper-workflow-framework",
                 "kind": "agent_optimization",
-                "optimizationPlanId": "gatekeeper-framework-gatekeeper-agent-optimization"
+                "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-agent-optimization"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.optimization.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.optimization.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.optimization.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.optimization.json"
             },
             {
               "args": [
@@ -221,23 +220,23 @@
                 "workflow",
                 "optimize",
                 "--plan",
-                ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.json",
+                ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.json",
                 "--json"
               ],
               "consumes": [
-                ".omega/framework/gatekeeper/optimizations/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.json"
+                ".omega/framework/gatekeeper/optimizations/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization-optimization",
-              "label": "Run workflow optimization gatekeeper-framework-gatekeeper-workflow-workflow-optimization",
+              "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization-optimization",
+              "label": "Run workflow optimization gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
               "metadata": {
-                "bundleId": "gatekeeper-framework",
+                "bundleId": "gatekeeper-workflow-framework",
                 "kind": "workflow_optimization",
-                "optimizationPlanId": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization"
+                "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
             },
             {
               "args": [
@@ -251,31 +250,31 @@
                 "--policy",
                 "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
                 "--framework-check-result",
-                ".omega/framework/gatekeeper-framework.framework-check.json",
+                ".omega/framework/gatekeeper-workflow-framework.framework-check.json",
                 "--eval-result",
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-eval.eval.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-eval.eval.json",
                 "--optimization-result",
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.optimization.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.optimization.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/gatekeeper/agents/gatekeeper.json",
-                ".omega/framework/gatekeeper-framework.framework-check.json",
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-eval.eval.json",
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.optimization.json"
+                ".omega/framework/gatekeeper-workflow-framework.framework-check.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-eval.eval.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.optimization.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-agent-optimization-release",
+              "id": "gatekeeper-workflow-framework-gatekeeper-agent-optimization-release",
               "label": "Create governed agent release gatekeeper",
               "metadata": {
                 "agentId": "gatekeeper",
-                "bundleId": "gatekeeper-framework",
+                "bundleId": "gatekeeper-workflow-framework",
                 "kind": "agent_release",
-                "optimizationPlanId": "gatekeeper-framework-gatekeeper-agent-optimization"
+                "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-agent-optimization"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.release.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.release.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-agent-optimization.release.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-agent-optimization.release.json"
             },
             {
               "args": [
@@ -289,37 +288,37 @@
                 "--policy",
                 "{\"id\":\"framework-workflow-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireWorkflowEvalPass\":true,\"requireWorkflowOptimizationEvidence\":true,\"requireWorkflowCommunicationProfileEvidence\":false,\"requireWorkflowCommunicationPolicyEvidence\":false,\"requireManualApproval\":false,\"allowWarnings\":false}",
                 "--framework-check-result",
-                ".omega/framework/gatekeeper-framework.framework-check.json",
+                ".omega/framework/gatekeeper-workflow-framework.framework-check.json",
                 "--workflow-eval-result",
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json",
                 "--workflow-optimization-result",
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json",
                 "--json"
               ],
               "consumes": [
                 ".omega/framework/gatekeeper/agents/gatekeeper.json",
-                ".omega/framework/gatekeeper-framework.framework-check.json",
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json",
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
+                ".omega/framework/gatekeeper-workflow-framework.framework-check.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.workflow-eval.json",
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.workflow-optimization.json"
               ],
-              "id": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization-release",
+              "id": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization-release",
               "label": "Create governed workflow release gatekeeper-workflow",
               "metadata": {
                 "agentId": "gatekeeper",
                 "autoWorkflowCommunicationPolicy": false,
-                "bundleId": "gatekeeper-framework",
+                "bundleId": "gatekeeper-workflow-framework",
                 "kind": "workflow_release",
-                "optimizationPlanId": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization",
+                "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
                 "protocolEvolutionRequired": false,
                 "workflowId": "gatekeeper-workflow"
               },
               "produces": [
-                ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.release.json"
+                ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.release.json"
               ],
-              "stdoutPath": ".omega/framework/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.release.json"
+              "stdoutPath": ".omega/framework/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.release.json"
             }
           ],
-          "id": "gatekeeper-framework-release-command-plan",
+          "id": "gatekeeper-workflow-framework-release-command-plan",
           "stores": {
             "releaseStore": ".omega/releases.json",
             "workflowCommunicationPolicyStore": ".omega/workflow-communication-policies.json"
@@ -330,110 +329,109 @@
         "workflows": 1
       }
     },
-    "omegaSchemaArtifactKind": "framework_bundle",
-    "omegaSchemaVersion": "2026-05-25",
-    "signals": [
-      "support",
-      "research",
-      "terminal"
+    "source": "omega.framework.bundle",
+    "specPaths": [
+      "omega.agent.json"
     ],
-    "source": "omega.init"
+    "workflowPaths": [
+      "omega.workflow.json"
+    ]
   },
-  "name": "GATEKEEPER Framework Bundle",
+  "name": "GATEKEEPER Workflow Framework",
   "releaseArtifacts": [
     {
-      "fingerprint": "fnv1a64:007010bc146f1b08",
+      "fingerprint": "fnv1a64:ae81ffdd1d546b87",
       "id": "agent_spec_gatekeeper-json",
       "kind": "agent_spec",
       "metadata": {
         "agentId": "gatekeeper",
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/gatekeeper-framework/agents/gatekeeper.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/agents/gatekeeper.json"
     },
     {
-      "fingerprint": "fnv1a64:a6db3b6c438566eb",
+      "fingerprint": "fnv1a64:352f62192a1ead95",
       "id": "workflow_gatekeeper-workflow-json",
       "kind": "workflow",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         },
         "workflowId": "gatekeeper-workflow"
       },
-      "uri": "omega://framework/gatekeeper-framework/workflows/gatekeeper-workflow.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/workflows/gatekeeper-workflow.json"
     },
     {
-      "fingerprint": "fnv1a64:13e4dc6bb4eda339",
-      "id": "eval_gatekeeper-framework-gatekeeper-agent-eval-json",
+      "fingerprint": "fnv1a64:e68a87d9bb30255b",
+      "id": "eval_gatekeeper-workflow-framework-gatekeeper-agent-eval-json",
       "kind": "eval",
       "metadata": {
-        "evalSuiteId": "gatekeeper-framework-gatekeeper-agent-eval",
+        "evalSuiteId": "gatekeeper-workflow-framework-gatekeeper-agent-eval",
         "evaluator": "agent",
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/gatekeeper-framework/evals/gatekeeper-framework-gatekeeper-agent-eval.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/evals/gatekeeper-workflow-framework-gatekeeper-agent-eval.json"
     },
     {
-      "fingerprint": "fnv1a64:2228bca161ae5793",
-      "id": "eval_gatekeeper-framework-gatekeeper-workflow-workflow-eval-json",
+      "fingerprint": "fnv1a64:ddcebfd381d2a1b7",
+      "id": "eval_gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval-json",
       "kind": "eval",
       "metadata": {
-        "evalSuiteId": "gatekeeper-framework-gatekeeper-workflow-workflow-eval",
+        "evalSuiteId": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval",
         "evaluator": "workflow",
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         }
       },
-      "uri": "omega://framework/gatekeeper-framework/workflow-evals/gatekeeper-framework-gatekeeper-workflow-workflow-eval.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/workflow-evals/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-eval.json"
     },
     {
-      "fingerprint": "fnv1a64:8d690d8789e23c80",
-      "id": "custom_gatekeeper-framework-gatekeeper-agent-optimization-json",
+      "fingerprint": "fnv1a64:11469d6b69f4290f",
+      "id": "custom_gatekeeper-workflow-framework-gatekeeper-agent-optimization-json",
       "kind": "custom",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         },
-        "optimizationPlanId": "gatekeeper-framework-gatekeeper-agent-optimization",
+        "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-agent-optimization",
         "optimizer": "agent"
       },
-      "uri": "omega://framework/gatekeeper-framework/optimizations/gatekeeper-framework-gatekeeper-agent-optimization.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/optimizations/gatekeeper-workflow-framework-gatekeeper-agent-optimization.json"
     },
     {
-      "fingerprint": "fnv1a64:c13fa628d518b94c",
-      "id": "custom_gatekeeper-framework-gatekeeper-workflow-workflow-optimization-json",
+      "fingerprint": "fnv1a64:b290e4a629f5522d",
+      "id": "custom_gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization-json",
       "kind": "custom",
       "metadata": {
         "omega": {
           "framework": {
-            "bundleId": "gatekeeper-framework",
+            "bundleId": "gatekeeper-workflow-framework",
             "contentType": "application/json"
           }
         },
-        "optimizationPlanId": "gatekeeper-framework-gatekeeper-workflow-workflow-optimization",
+        "optimizationPlanId": "gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization",
         "optimizer": "workflow"
       },
-      "uri": "omega://framework/gatekeeper-framework/optimizations/gatekeeper-framework-gatekeeper-workflow-workflow-optimization.json"
+      "uri": "omega://framework/gatekeeper-workflow-framework/optimizations/gatekeeper-workflow-framework-gatekeeper-workflow-workflow-optimization.json"
     }
   ]
 }

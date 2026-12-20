@@ -23,7 +23,7 @@
           "id": "gatekeeper",
           "name": "GATEKEEPER",
           "instructions": "Operate as Investigates Failed Typescript And Vitest Agent. User goal: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes. For research work, cite primary sources, separate direct evidence from inference, and state uncertainty.",
-          "model": "echo",
+          "model": "gateway",
           "description": "Engineering agent generated from builder brief. Signals: support, research, terminal. Brief: Investigates failed TypeScript and Vitest CI workflows by comparing base and pull request commits in controlled environments, producing evidence-backed Replay Capsules, delegating supported repairs to Tirion, and verifying changes through tests and SonarQube.",
           "modalities": [
             "text",
@@ -32,17 +32,192 @@
             "event"
           ],
           "tools": [
-            "search_docs",
-            "lookup_account",
-            "create_ticket",
-            "web_search",
-            "read_url",
-            "extract_pdf",
-            "quote_sources",
-            "terminal_exec",
-            "terminal_read",
-            "terminal_write",
-            "terminal_list"
+            {
+              "name": "read_incident_evidence",
+              "description": "Read a Replay Capsule and return its investigation facts, test runs and recorded diagnosis.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "Read Incident Evidence",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            },
+            {
+              "name": "diagnose_evidence",
+              "description": "Run GATEKEEPER's deterministic diagnosis engine over a capsule's evidence.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "Diagnose Evidence",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            },
+            {
+              "name": "verify_capsule",
+              "description": "Independently verify a capsule's SHA-256 integrity and re-derive its diagnosis.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "Verify Capsule",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            },
+            {
+              "name": "list_capsules",
+              "description": "List the Replay Capsules in capsules/ with sizes and digests.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "List Capsules",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            },
+            {
+              "name": "propose_repair",
+              "description": "Record a repair proposal for human review; never edits source.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "Propose Repair",
+                "readOnly": false,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "medium",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            },
+            {
+              "name": "read_workspace_file",
+              "description": "Read a bounded, redacted text file inside the workspace.",
+              "inputSchema": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "annotations": {
+                "title": "Read Workspace File",
+                "readOnly": true,
+                "destructive": false,
+                "idempotent": true,
+                "risk": "low",
+                "approval": {
+                  "mode": "never",
+                  "reason": "Implemented in tools.ts; confined to the workspace."
+                },
+                "evidence": {
+                  "required": true,
+                  "kinds": [
+                    "argument_keys",
+                    "content_preview"
+                  ],
+                  "maxPreviewChars": 1600
+                },
+                "provenance": {
+                  "kind": "local",
+                  "source": "gatekeeper/tools.ts"
+                }
+              }
+            }
           ],
           "skills": [
             "support-triage",
@@ -139,17 +314,192 @@
                 "terminal"
               ],
               "tools": [
-                "search_docs",
-                "lookup_account",
-                "create_ticket",
-                "web_search",
-                "read_url",
-                "extract_pdf",
-                "quote_sources",
-                "terminal_exec",
-                "terminal_read",
-                "terminal_write",
-                "terminal_list"
+                {
+                  "name": "read_incident_evidence",
+                  "description": "Read a Replay Capsule and return its investigation facts, test runs and recorded diagnosis.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "Read Incident Evidence",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                },
+                {
+                  "name": "diagnose_evidence",
+                  "description": "Run GATEKEEPER's deterministic diagnosis engine over a capsule's evidence.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "Diagnose Evidence",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                },
+                {
+                  "name": "verify_capsule",
+                  "description": "Independently verify a capsule's SHA-256 integrity and re-derive its diagnosis.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "Verify Capsule",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                },
+                {
+                  "name": "list_capsules",
+                  "description": "List the Replay Capsules in capsules/ with sizes and digests.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "List Capsules",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                },
+                {
+                  "name": "propose_repair",
+                  "description": "Record a repair proposal for human review; never edits source.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "Propose Repair",
+                    "readOnly": false,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "medium",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                },
+                {
+                  "name": "read_workspace_file",
+                  "description": "Read a bounded, redacted text file inside the workspace.",
+                  "inputSchema": {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "title": "Read Workspace File",
+                    "readOnly": true,
+                    "destructive": false,
+                    "idempotent": true,
+                    "risk": "low",
+                    "approval": {
+                      "mode": "never",
+                      "reason": "Implemented in tools.ts; confined to the workspace."
+                    },
+                    "evidence": {
+                      "required": true,
+                      "kinds": [
+                        "argument_keys",
+                        "content_preview"
+                      ],
+                      "maxPreviewChars": 1600
+                    },
+                    "provenance": {
+                      "kind": "local",
+                      "source": "gatekeeper/tools.ts"
+                    }
+                  }
+                }
               ],
               "guardrails": [
                 "no-secrets",
@@ -204,17 +554,192 @@
       "event"
     ],
     "tools": [
-      "search_docs",
-      "lookup_account",
-      "create_ticket",
-      "web_search",
-      "read_url",
-      "extract_pdf",
-      "quote_sources",
-      "terminal_exec",
-      "terminal_read",
-      "terminal_write",
-      "terminal_list"
+      {
+        "name": "read_incident_evidence",
+        "description": "Read a Replay Capsule and return its investigation facts, test runs and recorded diagnosis.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Read Incident Evidence",
+          "readOnly": true,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "low",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      },
+      {
+        "name": "diagnose_evidence",
+        "description": "Run GATEKEEPER's deterministic diagnosis engine over a capsule's evidence.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Diagnose Evidence",
+          "readOnly": true,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "low",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      },
+      {
+        "name": "verify_capsule",
+        "description": "Independently verify a capsule's SHA-256 integrity and re-derive its diagnosis.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Verify Capsule",
+          "readOnly": true,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "low",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      },
+      {
+        "name": "list_capsules",
+        "description": "List the Replay Capsules in capsules/ with sizes and digests.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "List Capsules",
+          "readOnly": true,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "low",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      },
+      {
+        "name": "propose_repair",
+        "description": "Record a repair proposal for human review; never edits source.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Propose Repair",
+          "readOnly": false,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "medium",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      },
+      {
+        "name": "read_workspace_file",
+        "description": "Read a bounded, redacted text file inside the workspace.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Read Workspace File",
+          "readOnly": true,
+          "destructive": false,
+          "idempotent": true,
+          "risk": "low",
+          "approval": {
+            "mode": "never",
+            "reason": "Implemented in tools.ts; confined to the workspace."
+          },
+          "evidence": {
+            "required": true,
+            "kinds": [
+              "argument_keys",
+              "content_preview"
+            ],
+            "maxPreviewChars": 1600
+          },
+          "provenance": {
+            "kind": "local",
+            "source": "gatekeeper/tools.ts"
+          }
+        }
+      }
     ],
     "skills": [
       "support-triage",
