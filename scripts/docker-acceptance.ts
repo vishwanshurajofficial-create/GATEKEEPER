@@ -29,6 +29,7 @@ import { runProcess, type ProcessOutcome } from "../src/execution/docker/process
 import { DEFAULT_CONTAINER_LIMITS } from "../src/execution/docker/args.js";
 import { systemClock, type InvestigationRequest } from "../src/domain.js";
 import { createFixtureRepository, removeFixtureRepository } from "./make-fixture-repo.js";
+import { isDirectExecution } from "../src/cli-support.js";
 
 export const IMAGE_REFERENCE = "gatekeeper-vitest-runner:2.0.0";
 export const DOCKERFILE = "docker/vitest-runner/Dockerfile";
@@ -50,12 +51,43 @@ function step(n: number, title: string): void {
   console.log(`\n[${n}/12] ${title}`);
 }
 
-async function main(): Promise<number> {
-  const outDir = resolve(process.argv[2] ?? "capsules");
+export type AcceptanceCommand =
+  | { readonly mode: "acceptance"; readonly outDir: string }
+  | { readonly mode: "report" };
 
-  if (process.argv[2] === "report") {
+const USAGE = "usage: docker-acceptance.ts [capsules [outDir] | report]";
+
+/**
+ * `capsules [outDir]` runs the full 1-12 acceptance operation. `report` re-reads capsules already
+ * on disk and runs nothing. Anything else is an error: an unrecognised argument must never fall
+ * through to a full build-and-run pass.
+ */
+export function parseAcceptanceArgs(
+  argv: readonly string[]
+): AcceptanceCommand | { readonly error: string } {
+  const [command, ...rest] = argv;
+  if (command === "report") {
+    return rest.length === 0 ? { mode: "report" } : { error: `report takes no arguments; ${USAGE}` };
+  }
+  if (command === "capsules" || command === undefined) {
+    if (rest.length > 1) {
+      return { error: `capsules takes at most one output directory; ${USAGE}` };
+    }
+    return { mode: "acceptance", outDir: resolve(rest[0] ?? "capsules") };
+  }
+  return { error: `unknown command '${command}'; ${USAGE}` };
+}
+
+async function main(): Promise<number> {
+  const parsed = parseAcceptanceArgs(process.argv.slice(2));
+  if ("error" in parsed) {
+    console.error(`[FAIL] arguments\n${parsed.error}`);
+    return 2;
+  }
+  if (parsed.mode === "report") {
     return reportMode(resolve("capsules"));
   }
+  const outDir = parsed.outDir;
 
   // ---- 1. preflight -------------------------------------------------------------------------
   step(1, "preflight");
@@ -399,10 +431,13 @@ async function reportMode(dir: string): Promise<number> {
   return ok ? 0 : 1;
 }
 
-main().then(
-  (code) => process.exit(code),
-  (error: unknown) => {
+export { main };
+
+if (isDirectExecution(import.meta.url)) {
+  try {
+    process.exitCode = await main();
+  } catch (error: unknown) {
     console.error(error instanceof Error ? `${error.name}: ${error.message}` : String(error));
-    process.exit(1);
+    process.exitCode = 1;
   }
-);
+}

@@ -17,19 +17,26 @@ export const GH_TOKEN_TIMEOUT_MS = 5_000;
 /** One token-shaped line. Anything else — banners, empty output, multi-line output — is rejected. */
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{20,}$/;
 
-/** `gh` with a minimal environment: no browser, no prompts, no host token variables inherited. */
+/**
+ * `gh` with a minimal environment: no browser, no prompts, no host token variables inherited.
+ * GH_CONFIG_DIR is forwarded only when it is set, so `gh` falls back to its own default config
+ * directory; an empty string is not that default, it makes `gh` fail to find its own config.
+ */
+export function ghCliEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  return {
+    PATH: env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+    GH_PROMPT_DISABLED: "1",
+    GH_NO_UPDATE_NOTIFIER: "1",
+    GIT_TERMINAL_PROMPT: "0",
+    ...(env.GH_CONFIG_DIR ? { GH_CONFIG_DIR: env.GH_CONFIG_DIR } : {})
+  };
+}
+
 export const defaultGhRunner: GhRunner = (argv, timeoutMs) =>
   runProcess([GH_BINARY, ...argv], {
     timeoutMs,
     maxOutputBytes: 8 * 1024,
-    env: {
-      PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
-      GH_PROMPT_DISABLED: "1",
-      GH_NO_UPDATE_NOTIFIER: "1",
-      // Never let the CLI pick up a different host or an ambient token instead of the keyring.
-      GH_CONFIG_DIR: process.env.GH_CONFIG_DIR ?? "",
-      GIT_TERMINAL_PROMPT: "0"
-    }
+    env: ghCliEnv()
   });
 
 export class CredentialUnavailable extends InfrastructureFailure {
