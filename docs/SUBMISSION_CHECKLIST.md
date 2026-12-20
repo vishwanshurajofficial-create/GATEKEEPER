@@ -72,3 +72,18 @@ Each of those is listed as not done above rather than described in the future te
 
 Capsule digests are the `integrity.digest` values; each is re-derivable with
 `npm run investigate -- verify <capsule>`.
+
+## Risk register
+
+| # | Risk | Impact | Mitigation |
+| --- | --- | --- | --- |
+| R1 | Live model has never chosen a tool | Demo could imply live autonomy | Every doc states the offline/deterministic distinction; the demo script has an explicit line for judges |
+| R2 | FreePi cost boundary unknown | Six-hour run cannot start | Launcher prepared and blocked; no live call made without a confirmed zero-cost answer |
+| R3 | `MAX_TURNS=40` never exercised live | A runaway tool loop would be unbounded in practice | Worker timeout (1800 s) and bounded waits already cap damage; unproven for loops |
+| R4 | Seven of eight capsules are fixture replays | "Eight capsules" could read as eight live incidents | README, DEMO and checklist all name exactly one live GitHub capsule |
+| R5 | Forced worker-death recovery never observed | "Durable" could be overclaimed | Pause/resume reported separately from recovery; both named explicitly |
+| R6 | Single live repository | Connector generality unproven | Stated as a limitation in README; one repository, one workflow, TypeScript + Vitest only |
+| R7 | Coverage measured at 3.5% | Judges may read it as untested | 211 tests exercise behaviour directly; coverage is line-based and the adapter layer is Docker-gated |
+| R8 | Feedback form URL absent | Deliverable #15 cannot be completed by me | Only the organiser can supply it; listed as blocked, not skipped |
+
+No risk above is closed by claiming it is. Each names the evidence that is missing.
