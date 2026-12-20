@@ -135,6 +135,21 @@ describe("github transport", () => {
     expect(seen[1]?.headers.authorization).toBeUndefined();
   });
 
+  it("classifies a 4xx outside the named codes as malformed_response", async () => {
+    const error = await transportWith(scriptedFetcher({ [PR_PATH]: response(418, "teapot") }).fetcher)
+      .get(PR_PATH, { json: true })
+      .catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(GitHubApiError);
+    expect((error as GitHubApiError).code).toBe("malformed_response");
+    expect((error as GitHubApiError).message).toContain("418");
+  });
+
+  it("does not retry an unexpected status", async () => {
+    const fetcher = scriptedFetcher({ [PR_PATH]: response(418, "teapot") });
+    await transportWith(fetcher.fetcher).get(PR_PATH, { json: true }).catch(() => undefined);
+    expect(fetcher.requests).toHaveLength(1);
+  });
+
   it("never echoes the token in an error message", async () => {
     const fetcher: HttpFetcher = async (request) => {
       throw new Error(`connect ECONNREFUSED while calling ${request.url} with Bearer ${TOKEN}`);

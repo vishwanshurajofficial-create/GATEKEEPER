@@ -1,9 +1,14 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { trustedGitPath } from "../scripts/make-fixture-repo.js";
+import {
+  createFixtureRepository,
+  removeFixtureRepository,
+  trustedGitPath
+} from "../scripts/make-fixture-repo.js";
 
 /**
  * `make-fixture-repo` shells out to `git` to build the fixture repository. An inherited PATH can
@@ -85,5 +90,66 @@ describe("trustedGitPath", () => {
     const resolved = trustedGitPath();
     expect(resolved.startsWith("/")).toBe(true);
     expect(resolved.split(":").every((entry) => entry.startsWith("/"))).toBe(true);
+  });
+});
+
+describe("createFixtureRepository", () => {
+  /**
+   * The fixture is a real local git repository with two deterministic commits. Building it needs no
+   * network and no Docker: `git` runs offline against a temp directory.
+   */
+  it("builds two distinct commits, the second carrying the deliberate defect", () => {
+    const fixture = createFixtureRepository();
+    try {
+      expect(fixture.baseSha).toMatch(/^[0-9a-f]{40}$/);
+      expect(fixture.prSha).toMatch(/^[0-9a-f]{40}$/);
+      expect(fixture.baseSha).not.toBe(fixture.prSha);
+
+      // The tested revision applies the discount as a flat amount; the base does not.
+      const cart = readFileSync(join(fixture.path, "src", "cart.ts"), "utf8");
+      expect(cart).toContain("subtotal - discountPercent");
+
+      const parent = execFileSync(
+        "git",
+        ["-C", fixture.path, "rev-parse", "HEAD~1"],
+        { encoding: "utf8", env: { PATH: trustedGitPath(), HOME: fixture.path } }
+      ).trim();
+      expect(parent).toBe(fixture.baseSha);
+    } finally {
+      removeFixtureRepository(fixture.path);
+    }
+  });
+
+  it("copies every fixture source file and leaves node_modules out", () => {
+    const fixture = createFixtureRepository();
+    try {
+      for (const file of ["package.json", "tsconfig.json", "src", "vitest.config.ts"]) {
+        expect(existsSync(join(fixture.path, file))).toBe(true);
+      }
+      expect(existsSync(join(fixture.path, "node_modules"))).toBe(false);
+    } finally {
+      removeFixtureRepository(fixture.path);
+    }
+  });
+
+  it("commits only as the fixed fixture author, with hooks disabled", () => {
+    const fixture = createFixtureRepository();
+    try {
+      const author = execFileSync(
+        "git",
+        ["-C", fixture.path, "log", "-1", "--format=%an <%ae>|%s"],
+        { encoding: "utf8", env: { PATH: trustedGitPath(), HOME: fixture.path } }
+      ).trim();
+      expect(author.startsWith("GATEKEEPER Fixture <fixture@gatekeeper.invalid>")).toBe(true);
+      expect(author).toContain("pr: apply the discount as a flat amount");
+    } finally {
+      removeFixtureRepository(fixture.path);
+    }
+  });
+
+  it("removes the whole tree on cleanup", () => {
+    const fixture = createFixtureRepository();
+    removeFixtureRepository(fixture.path);
+    expect(existsSync(fixture.path)).toBe(false);
   });
 });
