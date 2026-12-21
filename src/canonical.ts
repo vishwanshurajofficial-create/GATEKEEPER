@@ -38,13 +38,22 @@ function write(value: unknown, path: readonly string[]): string {
   const record = value as Record<string, unknown>;
   const keys = Object.keys(record)
     .filter((key) => record[key] !== undefined)
-    .sort();
+    .sort(compareCodeUnits);
   const members = keys.map((key) => `${JSON.stringify(key)}:${write(record[key], [...path, key])}`);
   return `{${members.join(",")}}`;
 }
 
 function describe(path: readonly string[]): string {
   return path.length === 0 ? "$ (root)" : `$.${path.join(".")}`;
+}
+
+/**
+ * Locale-independent ordering by UTF-16 code unit: exactly what the engine's default
+ * `Array.prototype.sort()` does for strings, written explicitly so a host locale can never
+ * reorder keys, identifiers or digest inputs.
+ */
+export function compareCodeUnits(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 export function sha256Hex(input: string): string {

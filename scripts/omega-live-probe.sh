@@ -9,10 +9,15 @@
 
 set -uo pipefail
 
+# Lockfile-pinned local CLI. Never `npx`: it would download an undeclared package and run its
+# lifecycle scripts with the credential below in the environment.
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TSX="$repo_root/node_modules/.bin/tsx"
+
 OMEGA_MODEL_BASE_URL="${OMEGA_MODEL_BASE_URL:-https://inference.freepi.ai/v1}"
 OMEGA_MODEL="${OMEGA_MODEL:-deepseek-v4.1-flash}"
 
-if [ ! -t 0 ]; then
+if [[ ! -t 0 ]]; then
   echo "fatal: needs an interactive terminal for the hidden key prompt" >&2
   exit 2
 fi
@@ -24,7 +29,7 @@ printf 'FreePi API key (input hidden): '
 IFS= read -r -s OMEGA_MODEL_API_KEY
 printf '\n'
 
-if [ -z "${OMEGA_MODEL_API_KEY:-}" ]; then
+if [[ -z "${OMEGA_MODEL_API_KEY:-}" ]]; then
   echo "fatal: empty key" >&2
   exit 2
 fi
@@ -32,12 +37,17 @@ fi
 export OMEGA_MODEL_BASE_URL OMEGA_MODEL OMEGA_MODEL_API_KEY
 
 status=0
-if [ "$#" -gt 0 ] && [ "$1" = "--" ]; then
+if [[ "$#" -gt 0 && "$1" == "--" ]]; then
   shift
   "$@"
   status=$?
 else
-  npx tsx scripts/omega-probe.ts
+  if [[ ! -x "$TSX" ]]; then
+    echo "fatal: $TSX is missing — run npm ci (no npx fallback: it would fetch packages)" >&2
+    unset OMEGA_MODEL_API_KEY
+    exit 127
+  fi
+  "$TSX" "$repo_root/scripts/omega-probe.ts"
   status=$?
 fi
 

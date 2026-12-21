@@ -69,7 +69,7 @@ export function createGatekeeperWorker(options: GatekeeperWorkerOptions): Gateke
 /** The agent the worker runs. Its declared tools are the registry's registered ones. */
 export const gatekeeperAgent = agentJson as unknown as AgentSpec;
 
-interface CliOptions {
+export interface CliOptions {
   readonly storePath: string;
   readonly task?: string;
   readonly maxRuns?: number;
@@ -78,7 +78,7 @@ interface CliOptions {
   readonly json: boolean;
 }
 
-function parseArgs(argv: readonly string[]): CliOptions {
+export function parseArgs(argv: readonly string[]): CliOptions {
   const values = new Map<string, string>();
   const flags = new Set<string>();
   for (let i = 0; i < argv.length; i += 1) {
@@ -111,9 +111,9 @@ function parseArgs(argv: readonly string[]): CliOptions {
   };
 }
 
-async function main(): Promise<number> {
+async function main(provider?: ModelProvider): Promise<number> {
   const options = parseArgs(process.argv.slice(2));
-  const { controller, store, toolNames } = createGatekeeperWorker({ storePath: options.storePath });
+  const { controller, store, toolNames } = createGatekeeperWorker({ storePath: options.storePath, provider });
 
   let submitted: string | undefined;
   if (options.task) {
@@ -177,6 +177,8 @@ async function main(): Promise<number> {
   void store;
   return ok ? 0 : 1;
 }
+
+export { main as runWorkerCli };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().then(

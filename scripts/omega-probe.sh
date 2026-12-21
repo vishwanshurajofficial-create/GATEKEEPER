@@ -19,7 +19,7 @@ trap 'rm -rf "$scratch"' EXIT
 
 # Fail loudly rather than silently falling back to echo.
 for v in OMEGA_MODEL_BASE_URL OMEGA_MODEL_API_KEY; do
-  if [ -z "${!v:-}" ]; then
+  if [[ -z "${!v:-}" ]]; then
     echo "probe: $v is unset — Omega would fall back to the echo provider" >&2
     exit 2
   fi

@@ -22,13 +22,19 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { buildReplayCapsule, serializeCapsule, verifyReplayCapsule } from "../src/capsule.js";
-import { buildInvestigationId, runInvestigation } from "../src/orchestrator.js";
+import { buildInvestigationId, runInvestigation, type OrchestratorDeps, type InvestigationResult } from "../src/orchestrator.js";
 import { createDockerExecutionAdapter, cleanupSnapshots } from "../src/execution/docker/adapter.js";
-import { defaultGitRunner, dockerBinary } from "../src/execution/docker/cli.js";
-import { runProcess, type ProcessOutcome } from "../src/execution/docker/process.js";
+import { defaultGitRunner, dockerBinary, type CommandRunner } from "../src/execution/docker/cli.js";
+import { runProcess } from "../src/execution/docker/process.js";
 import { DEFAULT_CONTAINER_LIMITS } from "../src/execution/docker/args.js";
-import { systemClock, type InvestigationRequest } from "../src/domain.js";
-import { createFixtureRepository, removeFixtureRepository } from "./make-fixture-repo.js";
+import {
+  systemClock,
+  type Clock,
+  type InvestigationDiagnosis,
+  type InvestigationEvidence,
+  type InvestigationRequest
+} from "../src/domain.js";
+import { createFixtureRepository, removeFixtureRepository, type FixtureRepository } from "./make-fixture-repo.js";
 import { isDirectExecution } from "../src/cli-support.js";
 
 export const IMAGE_REFERENCE = "gatekeeper-vitest-runner:2.0.0";
@@ -39,16 +45,90 @@ const EXPECTED_BASE_DIGEST = "sha256:557e52a0fcb928ee113df7e1fb5d4f60c1341dbda53
 /** Byte-identical for both revisions. An argv array, never a concatenated shell string. */
 export const FIXTURE_ARGV = ["npx", "--no-install", "vitest", "run", "--reporter=json", "--reporter=default", "--no-color"] as const;
 
-const DOCKER = (argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome> =>
-  runProcess([dockerBinary, ...argv], { timeoutMs });
+const DOCKER_RUNNER: CommandRunner = (argv, timeoutMs) => runProcess([dockerBinary, ...argv], { timeoutMs });
 
-function fail(step: string, detail: string): never {
-  console.error(`\n[FAIL] ${step}\n${detail}`);
-  process.exit(1);
+/**
+ * A step that cannot proceed. Carries its own detail so the caller decides how to report it: the CLI
+ * prints it and exits 1, while a test asserts on it without the process exiting.
+ */
+export class AcceptanceFailure extends Error {
+  constructor(
+    readonly stepName: string,
+    readonly detail: string
+  ) {
+    super(`${stepName}: ${detail}`);
+    this.name = "AcceptanceFailure";
+  }
+}
+
+function fail(stepName: string, detail: string): never {
+  throw new AcceptanceFailure(stepName, detail);
 }
 
 function step(n: number, title: string): void {
   console.log(`\n[${n}/12] ${title}`);
+}
+
+/** A reviewed Dockerfile pins its base by digest, matches the audited digest and drops root. */
+export function assertPinnedDockerfile(dockerfile: string): string {
+  const from = dockerfile.split("\n").find((line) => line.startsWith("FROM ")) ?? "";
+  if (!/@sha256:[0-9a-f]{64}$/.test(from.trim())) {
+    fail("base image is not pinned by digest", from);
+  }
+  if (!from.includes(EXPECTED_BASE_DIGEST)) {
+    fail("unexpected base digest", from);
+  }
+  if (!/^USER 1000:1000$/m.test(dockerfile)) {
+    fail("image does not declare a non-root user", "expected `USER 1000:1000`");
+  }
+  return from.trim();
+}
+
+/** The build context is default-deny: `**` first, then the files explicitly allowed. */
+export function assertDefaultDenyContext(ignoreFile: string): readonly string[] {
+  const entries = ignoreFile
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "" && !line.startsWith("#"));
+  if (entries[0] !== "**") {
+    fail("build context is not default-deny", ".dockerignore must start with `**`");
+  }
+  return entries.slice(1);
+}
+
+/** A container image identity must be an immutable sha256 id, never a tag. */
+export function assertImmutableImageId(stdout: string): string {
+  const digest = stdout.trim();
+  if (!/^sha256:[0-9a-f]{64}$/.test(digest)) {
+    fail("image id is not an immutable sha256 digest", digest);
+  }
+  return digest;
+}
+
+export interface AcceptanceVerdictInput {
+  readonly evidence: InvestigationEvidence;
+  readonly diagnosis: InvestigationDiagnosis;
+  readonly digest: string;
+  readonly capsuleVerified: boolean;
+}
+
+/** The six claims the acceptance report makes. Each one is a fact about the collected runs. */
+export function acceptanceChecks(input: AcceptanceVerdictInput): ReadonlyArray<readonly [string, boolean]> {
+  const { evidence, diagnosis, digest, capsuleVerified } = input;
+  const baseRuns = evidence.runs.filter((run) => run.role === "base");
+  const prRuns = evidence.runs.filter((run) => run.role === "pr");
+  const basePass = baseRuns.length === 2 && baseRuns.every((run) => run.outcome === "passed" && run.exitCode === 0);
+  const prFail = prRuns.length === 2 && prRuns.every((run) => run.outcome === "failed" && run.exitCode !== 0);
+  const sameDigest = evidence.runs.every((run) => run.environment.container?.digest === digest);
+  const real = evidence.runs.every((run) => run.executionMode === "real");
+  return [
+    ["base revision passes (both repetitions)", basePass],
+    ["pr revision fails (both repetitions)", prFail],
+    ["all runs use one immutable digest", sameDigest],
+    ["execution is real and Docker-backed", real],
+    ["diagnosis is pr_regression", diagnosis.classification === "pr_regression"],
+    ["capsule integrity verifies", capsuleVerified]
+  ];
 }
 
 export type AcceptanceCommand =
@@ -78,8 +158,41 @@ export function parseAcceptanceArgs(
   return { error: `unknown command '${command}'; ${USAGE}` };
 }
 
-async function main(): Promise<number> {
-  const parsed = parseAcceptanceArgs(process.argv.slice(2));
+/**
+ * Every side effect of the acceptance operation, injected. The real values are the process runner,
+ * the on-disk fixture repository and the system clock; a test supplies fakes so orchestration can be
+ * checked without a daemon. A fake runner proves the sequence, never that Docker ran.
+ */
+export interface AcceptanceDeps {
+  readonly docker: CommandRunner;
+  readonly createFixture: () => FixtureRepository;
+  readonly removeFixture: (path: string) => void;
+  readonly createAdapter: typeof createDockerExecutionAdapter;
+  readonly cleanup: (scratchRoot: string) => void;
+  readonly runInvestigation: (request: InvestigationRequest, deps: OrchestratorDeps) => Promise<InvestigationResult>;
+  readonly clock: Clock;
+  readonly dockerfile: string;
+  readonly dockerignore: string;
+  readonly argv?: readonly string[];
+}
+
+function defaultDeps(): AcceptanceDeps {
+  return {
+    docker: DOCKER_RUNNER,
+    createFixture: createFixtureRepository,
+    removeFixture: removeFixtureRepository,
+    createAdapter: createDockerExecutionAdapter,
+    cleanup: cleanupSnapshots,
+    runInvestigation,
+    clock: systemClock,
+    dockerfile: readFileSync(resolve(DOCKERFILE), "utf8"),
+    dockerignore: readFileSync(resolve(".dockerignore"), "utf8")
+  };
+}
+
+async function main(overrides: Partial<AcceptanceDeps> = {}): Promise<number> {
+  const deps: AcceptanceDeps = { ...defaultDeps(), ...overrides };
+  const parsed = parseAcceptanceArgs(deps.argv ?? process.argv.slice(2));
   if ("error" in parsed) {
     console.error(`[FAIL] arguments\n${parsed.error}`);
     return 2;
@@ -88,6 +201,19 @@ async function main(): Promise<number> {
     return reportMode(resolve("capsules"));
   }
   const outDir = parsed.outDir;
+  try {
+    return await runAcceptance(deps, outDir);
+  } catch (error: unknown) {
+    if (error instanceof AcceptanceFailure) {
+      console.error(`\n[FAIL] ${error.stepName}\n${error.detail}`);
+      return 1;
+    }
+    throw error;
+  }
+}
+
+async function runAcceptance(deps: AcceptanceDeps, outDir: string): Promise<number> {
+  const DOCKER = deps.docker;
 
   // ---- 1. preflight -------------------------------------------------------------------------
   step(1, "preflight");
@@ -107,26 +233,10 @@ async function main(): Promise<number> {
 
   // ---- 2. validate the Dockerfile and build context -----------------------------------------
   step(2, "validate Dockerfile + build context");
-  const dockerfile = readFileSync(resolve(DOCKERFILE), "utf8");
-  const from = dockerfile.split("\n").find((line) => line.startsWith("FROM ")) ?? "";
-  if (!/@sha256:[0-9a-f]{64}$/.test(from.trim())) {
-    fail("base image is not pinned by digest", from);
-  }
-  if (!from.includes(EXPECTED_BASE_DIGEST)) {
-    fail("unexpected base digest", from);
-  }
-  if (!/^USER 1000:1000$/m.test(dockerfile)) {
-    fail("image does not declare a non-root user", "expected `USER 1000:1000`");
-  }
-  const ignore = readFileSync(resolve(".dockerignore"), "utf8")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line !== "" && !line.startsWith("#"));
-  if (ignore[0] !== "**") {
-    fail("build context is not default-deny", ".dockerignore must start with `**`");
-  }
-  const allowed = ignore.slice(1);
-  console.log(`   base pinned: ${from.trim()}`);
+  const dockerfile = deps.dockerfile;
+  const from = assertPinnedDockerfile(dockerfile);
+  const allowed = assertDefaultDenyContext(deps.dockerignore);
+  console.log(`   base pinned: ${from}`);
   console.log(`   context allows exactly ${allowed.length} file(s): ${allowed.join(", ")}`);
 
   // ---- 3. confirm the immutable base-image digest --------------------------------------------
@@ -173,7 +283,7 @@ async function main(): Promise<number> {
 
   // ---- 7. fixture commits + snapshots --------------------------------------------------------
   step(6, "create fixture commits");
-  const fixture = createFixtureRepository();
+  const fixture = deps.createFixture();
   console.log(`   base ${fixture.baseSha}`);
   console.log(`   pr   ${fixture.prSha}`);
 
@@ -196,7 +306,7 @@ async function main(): Promise<number> {
       }
     };
 
-    const created = await createDockerExecutionAdapter({
+    const created = await deps.createAdapter({
       repositoryPath: fixture.path,
       imageReference: IMAGE_REFERENCE,
       dockerRunner: DOCKER,
@@ -211,7 +321,7 @@ async function main(): Promise<number> {
 
     // ---- 8/9/10. containers, evidence, diagnosis ---------------------------------------------
     step(8, "run four hardened containers");
-    const clock = systemClock;
+    const clock = deps.clock;
     const investigationId = buildInvestigationId({
       repository: request.repository,
       baseSha: request.baseCommit.sha,
@@ -219,7 +329,7 @@ async function main(): Promise<number> {
       profileId: request.profile.profileId,
       createdAt: clock.at(0)
     });
-    const { evidence, diagnosis } = await runInvestigation(request, {
+    const { evidence, diagnosis } = await deps.runInvestigation(request, {
       adapter: created.adapter,
       clock,
       investigationId
@@ -250,21 +360,7 @@ async function main(): Promise<number> {
 
     // ---- 12. report ---------------------------------------------------------------------------
     step(12, "acceptance report");
-    const baseRuns = evidence.runs.filter((run) => run.role === "base");
-    const prRuns = evidence.runs.filter((run) => run.role === "pr");
-    const basePass = baseRuns.length === 2 && baseRuns.every((run) => run.outcome === "passed" && run.exitCode === 0);
-    const prFail = prRuns.length === 2 && prRuns.every((run) => run.outcome === "failed" && run.exitCode !== 0);
-    const sameDigest = evidence.runs.every((run) => run.environment.container?.digest === digest);
-    const real = evidence.runs.every((run) => run.executionMode === "real");
-
-    const checks: ReadonlyArray<readonly [string, boolean]> = [
-      ["base revision passes (both repetitions)", basePass],
-      ["pr revision fails (both repetitions)", prFail],
-      ["all runs use one immutable digest", sameDigest],
-      ["execution is real and Docker-backed", real],
-      ["diagnosis is pr_regression", diagnosis.classification === "pr_regression"],
-      ["capsule integrity verifies", verified]
-    ];
+    const checks = acceptanceChecks({ evidence, diagnosis, digest, capsuleVerified: verified });
     for (const [label, ok] of checks) {
       console.log(`   ${ok ? "PASS" : "FAIL"}  ${label}`);
     }
@@ -273,9 +369,9 @@ async function main(): Promise<number> {
     return ok ? 0 : 1;
   } finally {
     if (scratchRoot !== null) {
-      cleanupSnapshots(scratchRoot);
+      deps.cleanup(scratchRoot);
     }
-    removeFixtureRepository(fixture.path);
+    deps.removeFixture(fixture.path);
   }
 }
 
@@ -288,7 +384,7 @@ interface CapsuleFile {
   readonly capsule: Record<string, unknown>;
 }
 
-function loadCapsules(dir: string): CapsuleFile[] {
+export function loadCapsules(dir: string): CapsuleFile[] {
   const files = readdirSync(dir).filter((name) => name.startsWith("capsule-") && name.endsWith(".json"));
   const loaded: CapsuleFile[] = [];
   for (const name of files.sort()) {
@@ -303,12 +399,12 @@ function loadCapsules(dir: string): CapsuleFile[] {
 }
 
 /** The line a run's captured log shows for its container invocation. */
-function dockerCommand(log: string): string | null {
+export function dockerCommand(log: string): string | null {
   return log.split("\n").find((line) => line.startsWith("$ docker run")) ?? null;
 }
 
 /** Health of one captured log: its vitest summary line, or why there is none. */
-function logSummary(log: string): string {
+export function logSummary(log: string): string {
   const summary = log.split("\n").find((line) => /^\s*Tests\s+\d/.test(line));
   if (summary) {
     return summary.trim();
@@ -431,13 +527,8 @@ async function reportMode(dir: string): Promise<number> {
   return ok ? 0 : 1;
 }
 
-export { main };
+export { main, reportMode };
 
 if (isDirectExecution(import.meta.url)) {
-  try {
-    process.exitCode = await main();
-  } catch (error: unknown) {
-    console.error(error instanceof Error ? `${error.name}: ${error.message}` : String(error));
-    process.exitCode = 1;
-  }
+  process.exitCode = await main();
 }

@@ -19,6 +19,19 @@ export interface HttpRequest {
 
 export type HttpFetcher = (request: HttpRequest) => Promise<HttpResponse>;
 
+/**
+ * Joins a base URL and a path with exactly one slash between them, using index walks rather than
+ * `/\/+$/`-style regexes: a backtracking pattern is super-linear on a URL with many trailing slashes,
+ * and this runs before every request.
+ */
+export function joinUrl(baseUrl: string, path: string): string {
+  let baseEnd = baseUrl.length;
+  while (baseEnd > 0 && baseUrl[baseEnd - 1] === "/") baseEnd -= 1;
+  let pathStart = 0;
+  while (pathStart < path.length && path[pathStart] === "/") pathStart += 1;
+  return `${baseUrl.slice(0, baseEnd)}/${path.slice(pathStart)}`;
+}
+
 export interface TransportOptions {
   readonly baseUrl: string;
   readonly credentials: CredentialProvider;
@@ -121,7 +134,7 @@ export class GitHubTransport implements Transport {
    */
   async get(path: string, options: { readonly json: boolean; readonly follow?: boolean }): Promise<unknown> {
     const token = await this.options.credentials.read();
-    const url = `${this.options.baseUrl.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+    const url = joinUrl(this.options.baseUrl, path);
     const headers: Record<string, string> = {
       accept: "application/vnd.github+json",
       "x-github-api-version": "2022-11-28",

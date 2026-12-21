@@ -1,5 +1,5 @@
 // Stable failure signatures: the identity of a failure, independent of noise.
-import { sha256Hex } from "./canonical.js";
+import { compareCodeUnits, sha256Hex } from "./canonical.js";
 import type { FailureSignature, RawFailure } from "./domain.js";
 
 const SIGNATURE_VERSION = "gatekeeper.failure-signature/v1";
@@ -35,10 +35,10 @@ export function createFailureSignatures(raws: readonly RawFailure[]): readonly F
     const signature = createFailureSignature(raw);
     byId.set(signature.id, signature);
   }
-  return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+  return [...byId.values()].sort((a, b) => compareCodeUnits(a.id, b.id));
 }
 
 /** A stable identity for one run's whole failure set, used to detect unstable failures. */
 export function failureSetId(signatures: readonly FailureSignature[]): string {
-  return sha256Hex([...signatures.map((signature) => signature.id)].sort().join("\n"));
+  return sha256Hex([...signatures.map((signature) => signature.id)].sort(compareCodeUnits).join("\n"));
 }
