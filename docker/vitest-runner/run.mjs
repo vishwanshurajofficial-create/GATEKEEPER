@@ -7,22 +7,63 @@
 //
 // It executes nothing from the repository itself: only the argv this harness was given.
 import { spawn } from "node:child_process";
-import { chmodSync, cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  statSync
+} from "node:fs";
+import { homedir } from "node:os";
 
-// `mkdtempSync` creates a unique name atomically and mode 0700, so neither a predictable path nor a
-// pre-planted symlink can be used to redirect the copy or read the tree. Everything below, including
-// HOME, lives inside it; the 0700 directory is what keeps the copied sources private to this uid.
-const WORK = mkdtempSync("/tmp/gatekeeper-run-");
+// The work tree must not be created under a world-writable directory such as /tmp: any local user
+// could pre-plant a symlink or read the copied sources. The image provisions an app-owned root at
+// /var/lib/gatekeeper/work (0700, owned by uid 1000); on a developer machine the harness falls back
+// to ~/.gatekeeper/work, which the app owns and nobody else can enter.
+function applicationOwnedRoot() {
+  const candidates = [
+    process.env.GATEKEEPER_WORK_ROOT,
+    "/var/lib/gatekeeper/work",
+    `${homedir()}/.gatekeeper/work`
+  ].filter((dir) => typeof dir === "string" && dir !== "");
+
+  for (const dir of candidates) {
+    try {
+      // `recursive` is idempotent; 0700 keeps the root private even when we created it ourselves.
+      mkdirSync(dir, { recursive: true, mode: 0o700 });
+      chmodSync(dir, 0o700);
+      return dir;
+    } catch {
+      // Not writable here; try the next candidate.
+    }
+  }
+  process.stderr.write("[harness] no private work root is available\n");
+  process.exit(78);
+}
+
+// `mkdtempSync` creates a unique name atomically inside a root only this uid can write, so neither a
+// predictable path nor a pre-planted symlink can redirect the copy or read the tree.
+const WORK = mkdtempSync(`${applicationOwnedRoot()}/run-`);
 chmodSync(WORK, 0o700);
 
 function cleanUp() {
   try {
     rmSync(WORK, { recursive: true, force: true });
   } catch {
-    // The tmpfs is discarded with the container either way.
+    // Nothing further can be done at exit; the container's work root is discarded with it.
   }
 }
 process.on("exit", cleanUp);
+for (const signal of ["SIGTERM", "SIGINT"]) {
+  process.on(signal, () => {
+    cleanUp();
+    process.exit(128 + (signal === "SIGTERM" ? 15 : 2));
+  });
+}
 const DEPS = "/opt/deps/node_modules";
 const BIN = `${WORK}/node_modules/.bin`;
 
@@ -32,6 +73,31 @@ cpSync("/work", WORK, { recursive: true, dereference: false });
 if (existsSync(DEPS) && !existsSync(`${WORK}/node_modules`)) {
   cpSync(DEPS, `${WORK}/node_modules`, { recursive: true, dereference: false });
 }
+
+// The copied sources and HOME contents are private to this uid: regular files 0600. Executables keep
+// their mode and are restored below. `lstatSync` is deliberate — chmod must never follow a symlink
+// out of the work tree.
+function hardenTree(dir) {
+  for (const name of readdirSync(dir)) {
+    const path = `${dir}/${name}`;
+    let stat;
+    try {
+      stat = lstatSync(path);
+    } catch {
+      continue;
+    }
+    if (stat.isSymbolicLink()) {
+      continue;
+    }
+    if (stat.isDirectory()) {
+      chmodSync(path, 0o700);
+      hardenTree(path);
+    } else if (stat.isFile() && (stat.mode & 0o111) === 0) {
+      chmodSync(path, 0o600);
+    }
+  }
+}
+hardenTree(WORK);
 
 // The copy does not always carry the executable bit, and a missing +x surfaces as npx's
 // "sh: vitest: Permission denied" (exit 126). `statSync`/`chmodSync` follow the symlink, so this
