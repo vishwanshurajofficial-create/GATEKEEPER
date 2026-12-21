@@ -322,7 +322,7 @@ live request has been made.
 
 ### The six-hour launcher is prepared and blocked
 
-`.local/six-hour/launch.sh` runs ~24 cycles against the FreePi gateway with the SDK worker, a persistent
+`.local/six-hour/launch.sh` — a gitignored local artifact, so it is not part of the published repository — runs ~24 cycles against the FreePi gateway with the SDK worker, a persistent
 run store, timestamped logs, a hidden key prompt and an `EXIT` trap that always unsets the credential. It is
 **not started**, because it would spend inference whose cost could not be established. It has been smoke
 tested at `MAX_CYCLES=1`, and a defect found there is fixed: the cycle counter was incremented before the
@@ -330,6 +330,13 @@ bound check, so `max_cycles=1` reported `cycles completed=2` while logging `cycl
 reporting off-by-one, not duplicate execution — exactly one run id was created.
 
 `MAX_TURNS=40` bounds a live tool loop, but no live model has yet been driven through it.
+
+### Where every claimed result can be checked
+
+`docs/EVIDENCE_INDEX.md` lists each GitHub Actions run ID, every capsule's `integrity.digest`,
+the durable run IDs and the verification commands with their last observed output — including the two CI
+runs that failed, kept rather than hidden. It also records the four gaps (live tool selection, the six-hour
+run, forced worker-death recovery, the feedback form) and the documented reason no live inference was run.
 
 ## License
 

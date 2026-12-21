@@ -107,8 +107,11 @@ then `read_incident_evidence` returns **4 recorded runs** for the first one — 
 with 5 checkpoints.
 
 Say exactly this: *"This proves the runtime dispatches our tools and that real results reach the model. It
-does not prove a live model would choose them — the smoke run made zero tool calls, and I have no confirmed
-zero-cost boundary, so I have not spent a rupee more."* Do not upgrade that claim under questioning.
+does not prove a live model would choose them."* Do not upgrade that claim under questioning.
+
+If a judge asks why there is no live run: Freepi's own documentation says the free unlimited DeepSeek lane
+covers signed-in CLI and Desktop users only, and that the Inference API — the only route this project has —
+is not on that lane. The remaining daily allowance cannot be read from here, so no live call was made.
 
 ## If something fails on the day
 

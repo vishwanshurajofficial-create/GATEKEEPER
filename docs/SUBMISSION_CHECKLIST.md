@@ -3,6 +3,19 @@
 Honest status for every mandatory deliverable. A box is ticked only when the artifact exists in the
 repository **and** was verified by a command whose output is cited.
 
+## Release decision
+
+The submission ships on verified offline evidence. No live inference call was made and no charge was
+incurred. Four statements, kept separate so none of them absorbs the others:
+
+- The deterministic offline provider **did** dispatch real GATEKEEPER tools.
+- The real tool handlers **did** return actual capsule and incident evidence.
+- Live DeepSeek autonomous tool selection **remains unverified**.
+- No six-hour live run was completed.
+
+Runtime dispatch is proven. Live model autonomy is not. The difference is stated in this file, in
+`docs/DEMO.md` and in `docs/EVIDENCE_INDEX.md`, and it is not to be upgraded under questioning.
+
 ## Deliverables
 
 | # | Deliverable | Status | Evidence |
@@ -18,10 +31,11 @@ repository **and** was verified by a command whose output is cited.
 | 9 | Public repository | **Done** | `github.com/vishwanshurajofficial-create/GATEKEEPER`, visibility `PUBLIC`, Apache-2.0 |
 | 10 | Six real tools on an SDK durable worker | **Done** | `tools.ts` (6 tools), `worker.ts` (SDK stack), `tests/tools.test.ts`, `tests/worker.test.ts`; scaffold guard clean |
 | 11 | Runtime actually dispatches those tools | **Done (offline)** | `scripts/omega-offline-orchestration.ts` — run `durable_run_9142aa7a-…` `succeeded`, 5 checkpoints, 2 dispatches returning 8 capsules and 4 recorded runs |
-| 12 | Live DeepSeek choosing those tools | **Not done** | The smoke run declared no tools and made zero tool calls. No live tool-selection evidence exists |
-| 13 | Six-hour unattended run | **Not done** | Prepared in `.local/six-hour/launch.sh`, blocked on the unestablished FreePi cost boundary. No run performed |
+| 12 | Live DeepSeek choosing those tools | **Not done — deliberate** | Runtime dispatch is proven (#11), but **live DeepSeek autonomous tool selection is unverified**. The one smoke run declared no tools and made zero tool calls |
+| 13 | Six-hour unattended run | **Not done — deliberate** | Launcher prepared in `.local/six-hour/launch.sh` (gitignored, local-only; not in the repository) and idle. **No six-hour live run was completed** |
 | 14 | Pull-the-plug / worker-death recovery | **Not done** | Never observed. Graceful pause/resume *is* proven; forced worker-death recovery is not. Depends on #13 |
 | 15 | Feedback form | **Blocked** | The form URL is not present anywhere in this repository. Only the organiser can supply it. |
+| 16 | Evidence index | **Done** | `docs/EVIDENCE_INDEX.md` — every run ID, capsule digest and verification result, plus the four open gaps and why no live inference was run |
 
 ## Verification commands and their last observed results
 
@@ -44,10 +58,10 @@ reached the gateway and `durable_run_eea29802-0b32-448f-ab37-5743f27c42a4` is `s
 get`. But that run declared no tools and made zero tool calls, so nothing shows the live model choosing a
 GATEKEEPER tool. One bounded cycle through `scripts/omega-tools-live.ts` would settle it.
 
-**2. The FreePi cost boundary is unestablished (#13).** Omega 1.0.1 exposes no usage, balance or billing
-interface, and no pricing metadata accompanies the provider, so the zero-cost question cannot be answered
-from inside this project. Until it is, neither the bounded probe nor the six-hour run starts. Both are
-prepared; neither is running.
+**2. The FreePi free lane excludes the only route this project can use (#13).** Freepi states that the
+free unlimited DeepSeek lane covers signed-in CLI and Desktop users only, and that the Inference API is not
+on that lane. The remaining daily allowance cannot be read from here, so neither the probe nor the six-hour run
+starts. Both are prepared; neither is running.
 
 ## What is deliberately not claimed
 
