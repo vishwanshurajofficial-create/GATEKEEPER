@@ -17,7 +17,7 @@ Every claim below is one of three things, and the README marks which: **implemen
 test suite**, **implemented but exercised only against a scripted fixture**, or **not implemented**.
 
 - The engine, the diagnosis rules, capsule sealing and capsule verification are implemented and exercised
-  with 211 passing tests across 19 files.
+  with 344 passing tests across 30 files.
 - Docker-backed replay is implemented (`Mission 002`) and exercised by a real container run during
   acceptance; it implements the existing `ExecutionAdapter` seam without changing the engine.
 - The GitHub Actions connector (`Mission 003`) is implemented. It has since been exercised **live** against a

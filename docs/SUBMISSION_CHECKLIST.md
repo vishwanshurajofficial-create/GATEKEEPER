@@ -11,7 +11,7 @@ repository **and** was verified by a command whose output is cited.
 | 2 | Docker counterfactual investigation | **Done** | All 8 capsules have `executionMode: real`; each verifies `Valid: yes` / `Digest matches: yes` / `Diagnosis reproducible: yes`. 3 classify `pr_regression`, 5 `inconclusive` on incomplete evidence |
 | 3 | Evidence-backed diagnosis | **Done** | `src/diagnosis.ts` pure rule engine R1–R9; incomplete repetitions counted as missing evidence, never passes |
 | 4 | Human-reviewed repair | **Done** | Repair published to `demo/intentional-discount-regression`, confirmed green in GitHub Actions (4/4 tests). `propose_repair` proposes only and never applies |
-| 5 | SonarQube quality gate | **Done** | `.github/workflows/build.yml`, Secretless OIDC, gate reported passing on `main` |
+| 5 | SonarQube quality gate | **Done** | `.github/workflows/build.yml`, Secretless OIDC. Gate **passed on the merged release** `8d6b6c2`: CI run `50789483556` success, all six conditions OK, new-code coverage 84.7% |
 | 6 | Three-minute demonstration script | **Done** | `docs/DEMO.md` |
 | 7 | Architecture diagram | **Done** | `docs/ARCHITECTURE.md` |
 | 8 | Updated README | **Done** | README status section corrected from "no live investigation" to the measured state |
@@ -28,7 +28,7 @@ repository **and** was verified by a command whose output is cited.
 | Command | Result |
 | --- | --- |
 | `npx tsc --noEmit` | exit **0** |
-| `npx vitest run` | **211 passed / 0 failed**, 19 files |
+| `npx vitest run` | **344 passed / 0 failed**, 30 files |
 | `npx omega validate --spec omega.agent.json --json` | exit **0**, `unresolvedTools: []`, `unresolvedSkills: []` |
 | `npx omega workflow validate omega.workflow.json --json` | exit **0**, `ok: true`, `issues: []` |
 | `npx omega framework check .omega/framework/gatekeeper/omega.framework.json --json` | exit **0**, `passed: true`, 0 errors, 0 warnings (after regenerating a stale bundle) |
@@ -83,7 +83,7 @@ Capsule digests are the `integrity.digest` values; each is re-derivable with
 | R4 | Seven of eight capsules are fixture replays | "Eight capsules" could read as eight live incidents | README, DEMO and checklist all name exactly one live GitHub capsule |
 | R5 | Forced worker-death recovery never observed | "Durable" could be overclaimed | Pause/resume reported separately from recovery; both named explicitly |
 | R6 | Single live repository | Connector generality unproven | Stated as a limitation in README; one repository, one workflow, TypeScript + Vitest only |
-| R7 | Coverage measured at 3.5% | Judges may read it as untested | 211 tests exercise behaviour directly; coverage is line-based and the adapter layer is Docker-gated |
+| R7 | Line coverage reads low: **73.9% whole-project** (504 of 2278 lines uncovered) — distinct from SonarQube's **84.7% new-code coverage**, the metric the gate enforces | Judges may confuse the two figures or read either as untested | 344 tests exercise behaviour directly; whole-project coverage is dragged down by the Docker-gated adapter layer, which needs a live daemon to reach |
 | R8 | Feedback form URL absent | Deliverable #15 cannot be completed by me | Only the organiser can supply it; listed as blocked, not skipped |
 
 No risk above is closed by claiming it is. Each names the evidence that is missing.
