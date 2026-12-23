@@ -1,0 +1,109 @@
+{
+  "schema": "gatekeeper.mission026.six-hour.state/1",
+  "mission": "GATEKEEPER — LOQ EXECUTION MISSION 026 — six-hour unattended durable worker",
+  "pid": 20484,
+  "startedAt": "2026-12-23T07:49:05.410Z",
+  "deadlineAt": "2026-12-23T13:49:05.410Z",
+  "plannedDurationMs": 21600000,
+  "phase": "completed",
+  "stopReason": "duration-complete",
+  "cycleLimit": null,
+  "completedCycles": 522,
+  "passedCycles": 434,
+  "failedCycles": 88,
+  "investigatorRuns": 522,
+  "verifierRuns": 495,
+  "handoffs": 495,
+  "lastCycle": {
+    "cycle": 522,
+    "startedAt": "2026-12-23T13:48:59.742Z",
+    "endedAt": "2026-12-23T13:49:28.531Z",
+    "durationMs": 28789,
+    "capsule": "capsule-8df6006d91739f96cc42fca474394156.json",
+    "classification": "inconclusive",
+    "variant": "corpus",
+    "storePath": ".omega/mission-026-six-hour/store-026.json",
+    "investigator": {
+      "runId": "durable_run_d3001334-aaae-4410-a90b-7eb7ab8c20d6",
+      "agentId": "gatekeeper-investigator",
+      "status": "succeeded",
+      "error": "",
+      "durationMs": 14445,
+      "checkpoints": 7,
+      "ok": true,
+      "problems": [],
+      "handoff": {
+        "toAgentId": "gatekeeper-verifier",
+        "reason": "Investigation complete for capsule-8df6006d91739f96cc42fca474394156.json",
+        "payload": {
+          "capsule": "capsule-8df6006d91739f96cc42fca474394156.json"
+        }
+      },
+      "finalContent": "Calling omega_handoff...",
+      "toolTrace": [
+        "list_capsules:ok",
+        "read_incident_evidence:ok",
+        "diagnose_evidence:ok",
+        "omega_handoff:ok"
+      ],
+      "workerError": null
+    },
+    "verifier": {
+      "runId": "durable_run_06f265ae-99e3-47a1-9569-55baf90422c4",
+      "agentId": "gatekeeper-verifier",
+      "status": "succeeded",
+      "error": "",
+      "durationMs": 14274,
+      "checkpoints": 7,
+      "ok": true,
+      "problems": [],
+      "finalContent": "{\n  \"capsuleId\": \"capsule-8df6006d91739f96cc42fca474394156\",\n  \"classification\": \"inconclusive\",\n  \"verified\": true,\n  \"digestMatch\": true,\n  \"repairProposal\": false\n}",
+      "toolTrace": [
+        "read_incident_evidence:ok",
+        "verify_capsule:ok",
+        "diagnose_evidence:ok"
+      ],
+      "workerError": null
+    },
+    "ok": true,
+    "problems": [],
+    "hardware": {
+      "at": "2026-12-23T13:49:19.559Z",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "temperatureC": 74,
+        "memoryUsedMb": 2276,
+        "memoryTotalMb": 8151,
+        "utilizationPct": 93,
+        "powerDrawW": 93.03
+      },
+      "gpuError": null,
+      "cpuPercent": 14.2,
+      "ramTotalMb": 16092,
+      "ramFreeMb": 2485,
+      "ramUsedPct": 84.6
+    }
+  },
+  "lastCycleAt": "2026-12-23T13:49:28.531Z",
+  "lastHardware": {
+    "at": "2026-12-23T13:49:28.590Z",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "temperatureC": 75,
+      "memoryUsedMb": 2276,
+      "memoryTotalMb": 8151,
+      "utilizationPct": 92,
+      "powerDrawW": 91.36
+    },
+    "gpuError": null,
+    "cpuPercent": 12.9,
+    "ramTotalMb": 16092,
+    "ramFreeMb": 2871,
+    "ramUsedPct": 82.2
+  },
+  "heartbeatAt": "2026-12-23T13:49:28.591Z",
+  "storeDir": ".omega/mission-026-six-hour",
+  "outDir": "evidence/mission-026/six-hour",
+  "model": "qwen3:1.7b",
+  "endpoint": "http://127.0.0.1:11434"
+}

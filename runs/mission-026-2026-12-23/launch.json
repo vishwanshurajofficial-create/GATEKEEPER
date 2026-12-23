@@ -1,0 +1,23 @@
+{
+  "schema": "gatekeeper.mission026.six-hour.launch/1",
+  "startedAt": "2026-12-23T07:49:05.410Z",
+  "pid": 20484,
+  "argv": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\Users\\[REDACTED_USER]\\Desktop\\GATEKEEPER-LOQ-20261223\\GATEKEEPER\\scripts\\mission026\\six-hour-worker.ts"
+  ],
+  "node": "v26.15.1",
+  "platform": "win32 10.0.26200",
+  "hostname": "LAPTOP-DATQLFTO",
+  "durationMs": 21600000,
+  "deadlineAt": "2026-12-23T13:49:05.410Z",
+  "cycleLimit": null,
+  "pauseMs": 12000,
+  "blockSize": 20,
+  "hardwareIntervalMs": 15000,
+  "outDir": "evidence/mission-026/six-hour",
+  "storeDir": ".omega/mission-026-six-hour",
+  "model": "qwen3:1.7b",
+  "endpoint": "http://127.0.0.1:11434",
+  "steering": "Per-agent prompt shaping only: after each tool result a user reminder names the next required tool and the offered tool schemas are narrowed to the next required step; the model generates every tool call and argument (see scripts/mission026/lib.ts createSteeredProvider). Empty (thinking-only) model replies are re-asked; runtime toolChoice=none turns receive no tools."
+}

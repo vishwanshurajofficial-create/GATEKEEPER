@@ -1,0 +1,45 @@
+{
+  "schema": "gatekeeper.mission026.six-hour.summary/1",
+  "mission": "GATEKEEPER — LOQ EXECUTION MISSION 026 — six-hour unattended durable worker",
+  "phase": "completed",
+  "stopReason": "duration-complete",
+  "startedAt": "2026-12-23T07:49:05.410Z",
+  "endedAt": "2026-12-23T13:49:28.591Z",
+  "elapsedMs": 21623181,
+  "plannedDurationMs": 21600000,
+  "deadlineAt": "2026-12-23T13:49:05.410Z",
+  "cycleLimit": null,
+  "completedCycles": 522,
+  "passedCycles": 434,
+  "failedCycles": 88,
+  "successRate": 0.831,
+  "investigatorRuns": 522,
+  "verifierRuns": 495,
+  "handoffs": 495,
+  "lastCycleAt": "2026-12-23T13:49:28.531Z",
+  "lastHardware": {
+    "at": "2026-12-23T13:49:28.590Z",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "temperatureC": 75,
+      "memoryUsedMb": 2276,
+      "memoryTotalMb": 8151,
+      "utilizationPct": 92,
+      "powerDrawW": 91.36
+    },
+    "gpuError": null,
+    "cpuPercent": 12.9,
+    "ramTotalMb": 16092,
+    "ramFreeMb": 2871,
+    "ramUsedPct": 82.2
+  },
+  "paths": {
+    "state": "evidence/mission-026/six-hour/state.json",
+    "cycles": "evidence/mission-026/six-hour/cycles.jsonl",
+    "hardware": "evidence/mission-026/six-hour/hardware.jsonl",
+    "workerLog": "evidence/mission-026/six-hour/worker.log",
+    "launch": "evidence/mission-026/six-hour/launch.json",
+    "summary": "evidence/mission-026/six-hour/summary.json",
+    "storeDir": ".omega/mission-026-six-hour"
+  }
+}
