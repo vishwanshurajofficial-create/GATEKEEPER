@@ -34,8 +34,11 @@ test suite**, **implemented but exercised only against a scripted fixture**, or 
 - Six real GATEKEEPER tools are implemented (`tools.ts`) and registered on an Omega SDK durable worker
   (`worker.ts`). The runtime's dispatch of those tools is proven **offline with a deterministic test
   provider**, not with live model inference — see [Omega integration](#omega-integration).
-- **No six-hour unattended run has been performed.** No resume-from-checkpoint demonstration exists yet,
-  and **no forced worker-death recovery has been observed**. None is claimed anywhere in this document.
+- A six-hour unattended run was performed on 2026-12-23: 522 cycles, 434 passed, 88 failed,
+  495 investigator→verifier handoffs, duration 6h 00m 23.181s. Evidence:
+  `runs/mission-026-2026-12-23/`. **No forced worker-death recovery has been observed** — that
+  experiment was not executed. Live DeepSeek tool selection is also not independently verified in
+  the published evidence.
 
 `Mission 001`'s simulated adapter remains in the tree and is still the default for `npm run investigate`
 without a container profile; it returns scripted fixture outcomes, does not run Vitest, does not run
@@ -279,6 +282,25 @@ real tools below on the runtime the worker drains.
 
 Every tool keeps its traversal protection, read bounds and secret redaction. None returns a stub receipt.
 
+### Investigator and Verifier agents
+
+Two Omega agents coordinate on each investigation cycle:
+
+**gatekeeper-investigator**
+- Reads incident evidence using `read_incident_evidence`.
+- Reduces evidence and classifies it using `diagnose_evidence`.
+- Hands findings to the verifier through Omega's `omega_handoff` tool.
+
+**gatekeeper-verifier**
+- Receives the investigator's handoff.
+- Independently re-examines evidence using `verify_capsule` and `diagnose_evidence`.
+- Where appropriate, proposes a repair using `propose_repair`. Repairs remain proposals — they
+  are never automatically applied.
+
+Omega coordinates tool dispatch and durable execution across both agents. Each agent runs in its own
+durable run with persisted checkpoints. A handoff is a structured tool call that passes the capsule
+identifier and investigation context from the investigator's run to the verifier's run.
+
 ### What is proven, and with what
 
 **Deterministic offline orchestration — proven.**
@@ -320,16 +342,17 @@ live request has been made.
 | Exactly-once execution | **Not claimed** |
 | Mid-agent-step checkpoint continuation | **Not claimed** — the checkpoint flags belong to `omega bench repair`, not `omega run` |
 
-### The six-hour launcher is prepared and blocked
+### The six-hour run is complete
 
-`.local/six-hour/launch.sh` runs ~24 cycles against the FreePi gateway with the SDK worker, a persistent
-run store, timestamped logs, a hidden key prompt and an `EXIT` trap that always unsets the credential. It is
-**not started**, because it would spend inference whose cost could not be established. It has been smoke
-tested at `MAX_CYCLES=1`, and a defect found there is fixed: the cycle counter was incremented before the
-bound check, so `max_cycles=1` reported `cycles completed=2` while logging `cycle 1` only once. It was a
-reporting off-by-one, not duplicate execution — exactly one run id was created.
+A six-hour unattended run was performed on 2026-12-23 against the local Ollama endpoint
+(`http://localhost:11434`, model `qwen3:1.7b`): 522 cycles, 434 passed, 88 failed, 495
+investigator→verifier handoffs, duration 6h 00m 23.181s. Evidence:
+`runs/mission-026-2026-12-23/`. The run was launched from a gitignored local script
+(`.local/six-hour/launch.sh`, not part of the published repository) with timestamped logs,
+a persistent run store, and a credential that lives only in process memory.
 
-`MAX_TURNS=40` bounds a live tool loop, but no live model has yet been driven through it.
+**Not verified:** forced worker-death recovery (experiment not executed) and live DeepSeek tool
+selection (FreePi Inference API excluded from the free lane).
 
 ## License
 
@@ -339,13 +362,27 @@ The Ponytail coding skill under `.agents/skills/ponytail/` is third-party materi
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) and carries its own MIT license in
 `.agents/skills/ponytail/LICENSE`; Apache-2.0 above does not replace it.
 
+## AI Tools Used
+
+The following AI tools were used during GATEKEEPER development, distinguished by role:
+
+| Tool | Role | Runtime inference? |
+|------|------|-------------------|
+| FreePi — DeepSeek V4.1 Flash 1214 | Development assistance via Omega gateway | No (probed only; zero-cost boundary not established) |
+| Ollama — Qwen3 1.7B | Local model inference for Mission 026 six-hour run | Yes (local, `http://localhost:11434`) |
+| Kilo Code | Development environment (this agent) | No |
+| MausBot | Documentation and video-production support | No |
+
+No AI tool was used to fabricate evidence, generate false tool traces, or simulate recovery results.
+Tirion is named in Omega configuration as a supported-repair delegate but is not invoked by the
+read-only codebase.
+
+
 ## Install
 
 ```bash
 npm install
 ```
-
-
 
 ## Run
 
@@ -369,6 +406,32 @@ locally, so a missing credential fails loudly instead of returning fabricated ou
 ```bash
 scripts/omega-live-probe.sh     # hidden prompt for the key; one probe, then unsets it
 ```
+
+### Local Ollama / Qwen3
+
+GATEKEEPER also supports local inference through Ollama with `qwen3:1.7b`. The provider is
+implemented in `ollama-provider.ts` and targets `http://localhost:11434` (endpoint and model are
+hardcoded — no environment variables required).
+
+1. Install Ollama: `brew install ollama` (or download from ollama.com).
+2. Start Ollama: `ollama serve` (listens on `http://localhost:11434`).
+3. Pull the model: `ollama pull qwen3:1.7b`.
+4. Validate Omega configuration:
+   ```bash
+   npm run validate
+   npm run workflow
+   npm run framework
+   ```
+5. Start the agent workflow:
+   ```bash
+   npm start
+   ```
+
+`npm start` runs `tsx quickstart.ts`, which builds the Omega runtime with the six real
+GATEKEEPER tools registered and runs the agent once with a default input. This exercises the
+durable worker and tool dispatch through the local Ollama endpoint without requiring a remote
+inference service.
+
 
 ## What Was Created
 

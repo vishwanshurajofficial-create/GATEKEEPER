@@ -45,13 +45,12 @@ get`. But that run declared no tools and made zero tool calls, so nothing shows 
 GATEKEEPER tool. One bounded cycle through `scripts/omega-tools-live.ts` would settle it.
 
 **2. The FreePi cost boundary is unestablished (#13).** Omega 1.0.1 exposes no usage, balance or billing
-interface, and no pricing metadata accompanies the provider, so the zero-cost question cannot be answered
-from inside this project. Until it is, neither the bounded probe nor the six-hour run starts. Both are
-prepared; neither is running.
+interface, and no pricing metadata accompanies the provider. The Mission 026 six-hour run used local
+Ollama/Qwen3-1.7b instead, bypassing FreePi entirely. Zero-cost inference was therefore not required
+for the six-hour run.
 
 ## What is deliberately not claimed
 
-- Six hours of unattended operation (#13).
 - Forced worker-death or pull-the-plug recovery (#14). Graceful pause/resume *is* proven and is reported
   separately.
 - Exactly-once execution, or mid-agent-step checkpoint continuation.
@@ -78,7 +77,7 @@ Capsule digests are the `integrity.digest` values; each is re-derivable with
 | # | Risk | Impact | Mitigation |
 | --- | --- | --- | --- |
 | R1 | Live model has never chosen a tool | Demo could imply live autonomy | Every doc states the offline/deterministic distinction; the demo script has an explicit line for judges |
-| R2 | FreePi cost boundary unknown | Six-hour run cannot start | Launcher prepared and blocked; no live call made without a confirmed zero-cost answer |
+| R2 | FreePi cost boundary unknown | Six-hour run used local Ollama/Qwen3 instead | No FreePi cost needed; run completed with local model |
 | R3 | `MAX_TURNS=40` never exercised live | A runaway tool loop would be unbounded in practice | Worker timeout (1800 s) and bounded waits already cap damage; unproven for loops |
 | R4 | Seven of eight capsules are fixture replays | "Eight capsules" could read as eight live incidents | README, DEMO and checklist all name exactly one live GitHub capsule |
 | R5 | Forced worker-death recovery never observed | "Durable" could be overclaimed | Pause/resume reported separately from recovery; both named explicitly |
