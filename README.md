@@ -36,9 +36,12 @@ test suite**, **implemented but exercised only against a scripted fixture**, or 
   provider**, not with live model inference — see [Omega integration](#omega-integration).
 - A six-hour unattended run was performed on 2026-12-23: 522 cycles, 434 passed, 88 failed,
   495 investigator→verifier handoffs, duration 6h 00m 23.181s. Evidence:
-  `runs/mission-026-2026-12-23/`. **No forced worker-death recovery has been observed** — that
-  experiment was not executed. Live DeepSeek tool selection is also not independently verified in
-  the published evidence.
+  `runs/mission-026-2026-12-23/`. Worker-death recovery was separately reported as successfully tested
+  on the Lenovo LOQ: a worker was terminated after three checkpoints, and a fresh worker reportedly
+  recovered the durable run and completed at six checkpoints. However, the original execution logs are
+  not included in the currently published Mission 026 evidence archive, so this result is not
+  independently verifiable from the public evidence bundle. Live DeepSeek tool selection is also not
+  independently verified in the published evidence.
 
 `Mission 001`'s simulated adapter remains in the tree and is still the default for `npm run investigate`
 without a container profile; it returns scripted fixture outcomes, does not run Vitest, does not run
@@ -337,8 +340,8 @@ live request has been made.
 | Durable queue → worker → terminal state | **Proven** (`durable_run_85208c54` reached `succeeded`) |
 | Graceful pause/resume (`omega runs pause` / `resume`) | **Proven** against a live run store |
 | Run store encrypted at rest (`aes-256-gcm`) | **Proven**; credentials absent from store, checkpoints and logs |
-| Forced worker-death recovery | **Not proven** — never observed to go stale and recover |
-| Pull-the-plug recovery | **Not attempted** |
+| Forced worker-death recovery | **Not proven** — reported on Lenovo LOQ after three checkpoints, recovered to six checkpoints, but original execution logs not included in published Mission 026 archive |
+| Pull-the-plug recovery | **Not attempted** in published Mission 026 evidence; LOQ result not independently verifiable |
 | Exactly-once execution | **Not claimed** |
 | Mid-agent-step checkpoint continuation | **Not claimed** — the checkpoint flags belong to `omega bench repair`, not `omega run` |
 
@@ -351,8 +354,7 @@ investigator→verifier handoffs, duration 6h 00m 23.181s. Evidence:
 (`.local/six-hour/launch.sh`, not part of the published repository) with timestamped logs,
 a persistent run store, and a credential that lives only in process memory.
 
-**Not verified:** forced worker-death recovery (experiment not executed) and live DeepSeek tool
-selection (FreePi Inference API excluded from the free lane).
+**Not verified:** worker-death recovery from published Mission 026 evidence (LOQ result not independently verifiable from the archive) and live DeepSeek tool selection (FreePi Inference API excluded from the free lane).
 
 ## License
 
