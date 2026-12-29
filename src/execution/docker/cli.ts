@@ -6,12 +6,14 @@ export interface CommandRunner {
   (argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome>;
 }
 
-export const dockerBinary = process.env.GATEKEEPER_DOCKER_BIN ?? "docker";
+export function dockerBinary(): string {
+  return process.env.GATEKEEPER_DOCKER_BIN ?? "docker";
+}
 export const gitBinary = process.env.GATEKEEPER_GIT_BIN ?? "git";
 
 /** Docker CLI only: no host environment is forwarded beyond PATH. */
 export function defaultDockerRunner(argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome> {
-  return runProcess([dockerBinary, ...argv], {
+  return runProcess([dockerBinary(), ...argv], {
     timeoutMs,
     env: { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin" }
   });
