@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -145,6 +145,99 @@ describe("fetchPrMetadata", () => {
     expect(metadata.author).toBe("pr-author");
     expect(metadata.state).toBe("open");
     expect(metadata.headRepositoryUrl).toBe("https://github.com/owner/repo");
+  });
+
+  it("uses gh pr view NUMBER --repo OWNER/REPO argument-array syntax", async () => {
+    const calls: string[][] = [];
+    const metadata = await fetchPrMetadata("owner/repo#123", {
+      ghRunner: async (argv) => {
+        calls.push([...argv]);
+        return okProcess(PR_METADATA_JSON);
+      }
+    });
+    expect(metadata.number).toBe(123);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toHaveLength(6);
+    expect(calls[0]!.slice(0, 5)).toEqual(["pr", "view", "123", "--repo", "owner/repo"]);
+  });
+
+  it("requests only supported gh pr view JSON fields", async () => {
+    let calledArgv: readonly string[] = [];
+    await fetchPrMetadata("owner/repo#123", {
+      ghRunner: async (argv) => {
+        calledArgv = argv;
+        return okProcess(PR_METADATA_JSON);
+      }
+    });
+    const jsonFlag = calledArgv[5]!;
+    expect(jsonFlag.startsWith("--json=")).toBe(true);
+    const fields = jsonFlag.slice("--json=".length).split(",");
+    expect(fields).toEqual([
+      "number",
+      "url",
+      "baseRefName",
+      "baseRefOid",
+      "headRefName",
+      "headRefOid",
+      "author",
+      "title",
+      "state",
+      "headRepositoryOwner",
+      "headRepository"
+    ]);
+    expect(fields).not.toContain("repository");
+  });
+
+  it("gives gh HOME and GH_CONFIG_DIR without inheriting token variables", async () => {
+    const dir = tempDir();
+    const capturePath = join(dir, "capture.json");
+    const scriptPath = join(dir, "fake-gh.mjs");
+    writeFileSync(
+      scriptPath,
+      [
+        `#!${process.execPath}`,
+        'import { writeFileSync } from "node:fs";',
+        `writeFileSync(${JSON.stringify(capturePath)}, JSON.stringify({ argv: process.argv.slice(2), home: process.env.HOME ?? null, ghConfigDir: process.env.GH_CONFIG_DIR ?? null, ghToken: process.env.GH_TOKEN ?? null, githubToken: process.env.GITHUB_TOKEN ?? null }));`,
+        `process.stdout.write(${JSON.stringify(PR_METADATA_JSON)});`
+      ].join("\n")
+    );
+    chmodSync(scriptPath, 0o755);
+
+    const fakeToken = ["ghp", "x".repeat(36)].join("_");
+    const original = {
+      GATEKEEPER_GH_BIN: process.env.GATEKEEPER_GH_BIN,
+      HOME: process.env.HOME,
+      GH_CONFIG_DIR: process.env.GH_CONFIG_DIR,
+      GH_TOKEN: process.env.GH_TOKEN,
+      GITHUB_TOKEN: process.env.GITHUB_TOKEN
+    };
+    const expectedHome = join(dir, "home");
+    const expectedConfigDir = join(dir, "gh-config");
+    process.env.GATEKEEPER_GH_BIN = scriptPath;
+    process.env.HOME = expectedHome;
+    process.env.GH_CONFIG_DIR = expectedConfigDir;
+    process.env.GH_TOKEN = fakeToken;
+    process.env.GITHUB_TOKEN = fakeToken;
+    try {
+      const metadata = await fetchPrMetadata("owner/repo#123");
+      expect(metadata.baseSha).toBe(BASE_SHA);
+      const captured = JSON.parse(readFileSync(capturePath, "utf8"));
+      expect(captured.argv.slice(0, 5)).toEqual(["pr", "view", "123", "--repo", "owner/repo"]);
+      expect(captured.home).toBe(expectedHome);
+      expect(captured.ghConfigDir).toBe(expectedConfigDir);
+      expect(captured.ghToken).toBeNull();
+      expect(captured.githubToken).toBeNull();
+      expect(JSON.stringify(captured)).not.toContain(fakeToken);
+    } finally {
+      for (const key of Object.keys(original) as Array<keyof typeof original>) {
+        const value = original[key];
+        if (value === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = value;
+        }
+      }
+    }
   });
 
   it("rejects an invalid PR reference", async () => {

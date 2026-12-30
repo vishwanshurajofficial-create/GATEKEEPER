@@ -49,10 +49,10 @@ export async function fetchPrMetadata(
   const gh = options.ghRunner ?? defaultGhRunner;
   const specRef = `${owner}/${repo}#${number}`;
   const fields =
-    "number,url,baseRefName,baseRefOid,headRefName,headRefOid,author,title,state,repository,headRepositoryOwner,headRepository";
+    "number,url,baseRefName,baseRefOid,headRefName,headRefOid,author,title,state,headRepositoryOwner,headRepository";
   const stdout = await requireSuccess(
     gh,
-    ["pr", "view", specRef, `--json=${fields}`],
+    ["pr", "view", String(number), "--repo", `${owner}/${repo}`, `--json=${fields}`],
     60_000,
     `gh pr view ${specRef}`
   );
@@ -106,8 +106,12 @@ export async function fetchPrMetadata(
 }
 
 async function defaultGhRunner(argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome> {
-  return runProcess([ghBinary(), ...argv], {
-    timeoutMs,
-    env: { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin" }
-  });
+  const env: NodeJS.ProcessEnv = {
+    PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+    GH_PROMPT_DISABLED: "1",
+    GH_NO_UPDATE_NOTIFIER: "1"
+  };
+  if (process.env.HOME) env.HOME = process.env.HOME;
+  if (process.env.GH_CONFIG_DIR) env.GH_CONFIG_DIR = process.env.GH_CONFIG_DIR;
+  return runProcess([ghBinary(), ...argv], { timeoutMs, env });
 }
