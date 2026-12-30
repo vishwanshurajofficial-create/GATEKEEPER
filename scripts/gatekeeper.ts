@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Developer entry point: run a deterministic simulated investigation, or verify a capsule.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { buildReplayCapsule, serializeCapsule, verifyReplayCapsule } from "../src/capsule.js";
 import { DEFAULT_SCENARIO_ID, isDirectExecution } from "../src/cli-support.js";
 import { buildInvestigationId, runInvestigation } from "../src/orchestrator.js";
@@ -15,6 +15,8 @@ import { createDockerExecutionAdapter, cleanupSnapshots } from "../src/execution
 import { defaultGitRunner, dockerBinary, probeDocker, resolveImageDigest, type CommandRunner } from "../src/execution/docker/cli.js";
 import { runProcess } from "../src/execution/docker/process.js";
 import { DEFAULT_CONTAINER_LIMITS } from "../src/execution/docker/args.js";
+import { fetchPrMetadata, type PrMetadata } from "../src/github/pr.js";
+import { isolatePrRepository, type IsolatedPrRepository } from "../src/github/checkout.js";
 
 /** Simulated runs use a fixed clock so the same scenario always seals to the same capsule. */
 export const SIMULATED_CLOCK_ORIGIN = "2026-01-01T00:00:00.000Z";
@@ -189,12 +191,16 @@ const USAGE = [
   "Usage:",
   "  npm run investigate -- [--scenario <id>] [--out <dir>]",
   "  npm run investigate -- --repository <path> --base <sha> --pr <sha> --command <test command>",
+  "  npm run investigate -- --github-pr OWNER/REPO#NUMBER --command <test command>",
   "  npm run investigate -- verify <capsule.json>",
   "  npm run investigate -- scenarios",
   "",
   "Default (--scenario) is SIMULATED: no test suite, Docker container or CI runner is executed.",
   "Real mode (--repository/--base/--pr/--command) runs the identical test command in a hardened",
   "container against both commits and requires Docker. No result is ever fabricated.",
+  "GitHub PR mode (--github-pr) resolves base and head commits via `gh`, checks them out into",
+  "an isolated temp clone, and runs the same counterfactual investigation. `--command` is",
+  "required and is never auto-discovered from PR content.",
   `Scenarios: ${Object.keys(SCENARIOS).join(", ")}`
 ].join("\n");
 
@@ -208,6 +214,8 @@ interface Args {
   repository: string | null;
   baseSha: string | null;
   prSha: string | null;
+  /** GitHub PR reference `OWNER/REPO#NUMBER`; resolves base and head SHAs automatically. */
+  githubPr: string | null;
   /** The test command, split on whitespace into argv. */
   testCommand: readonly string[] | null;
   repetitions: number;
@@ -225,6 +233,7 @@ export function parseArgs(argv: readonly string[]): Args {
     repository: null,
     baseSha: null,
     prSha: null,
+    githubPr: null,
     testCommand: null,
     repetitions: DEFAULT_REPETITIONS,
     timeoutSeconds: DEFAULT_TIMEOUT_SECONDS,
@@ -243,7 +252,7 @@ export function parseArgs(argv: readonly string[]): Args {
     args.command = "scenarios";
     return args;
   }
-  const valueFlags = new Set(["--scenario", "--out", "--repository", "--base", "--pr", "--command", "--repetitions", "--timeout", "--image"]);
+  const valueFlags = new Set(["--scenario", "--out", "--repository", "--base", "--pr", "--github-pr", "--command", "--repetitions", "--timeout", "--image"]);
   while (rest.length > 0) {
     const flag = rest.shift();
     const value = rest.shift();
@@ -270,6 +279,9 @@ export function parseArgs(argv: readonly string[]): Args {
         break;
       case "--pr":
         args.prSha = value;
+        break;
+      case "--github-pr":
+        args.githubPr = value;
         break;
       case "--command":
         args.testCommand = value.split(/\s+/).filter((part) => part !== "");
@@ -298,11 +310,24 @@ export function parseArgs(argv: readonly string[]): Args {
     }
   }
   if (args.command === "investigate") {
-    const real = [args.repository, args.baseSha, args.prSha, args.testCommand].some((value) => value !== null);
-    const complete = real && [args.repository, args.baseSha, args.prSha, args.testCommand].every((value) => value !== null);
-    if (real && !complete) {
-      args.error = "real mode requires --repository, --base, --pr and --command together";
+    const directReal = [args.repository, args.baseSha, args.prSha].some((value) => value !== null);
+    const githubReal = args.githubPr !== null;
+    if (directReal && githubReal) {
+      args.error = "--github-pr cannot be combined with --repository, --base or --pr";
       return args;
+    }
+    if (githubReal && args.testCommand === null) {
+      args.error = "--github-pr requires --command";
+      return args;
+    }
+    if (directReal) {
+      const complete = [args.repository, args.baseSha, args.prSha, args.testCommand].every(
+        (value) => value !== null
+      );
+      if (!complete) {
+        args.error = "real mode requires --repository, --base, --pr and --command together";
+        return args;
+      }
     }
   }
   return args;
@@ -335,19 +360,46 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
     process.stdout.write(renderVerification(path, verification));
     return verification.valid ? 0 : 1;
   }
-  if (args.command === "investigate" && args.repository !== null) {
+  if (args.command === "investigate" && (args.repository !== null || args.githubPr !== null)) {
     let run: InvestigationRunResult;
+    let prMetadata: PrMetadata | null = null;
+    let isolated: IsolatedPrRepository | null = null;
     try {
+      let repository: string;
+      let baseSha: string;
+      let prSha: string;
+      if (args.githubPr !== null) {
+        prMetadata = await fetchPrMetadata(args.githubPr);
+        isolated = await isolatePrRepository({
+          owner: prMetadata.owner,
+          repo: prMetadata.repo,
+          baseSha: prMetadata.baseSha,
+          headSha: prMetadata.headSha,
+          headRepositoryUrl: prMetadata.headRepositoryUrl
+        });
+        repository = isolated.repositoryPath;
+        baseSha = isolated.baseCommit.sha;
+        prSha = isolated.prCommit.sha;
+      } else {
+        repository = args.repository!;
+        baseSha = args.baseSha!;
+        prSha = args.prSha!;
+      }
       run = await investigateReal({
-        repository: args.repository,
-        baseSha: args.baseSha!,
-        prSha: args.prSha!,
+        repository,
+        baseSha,
+        prSha,
         command: args.testCommand!,
         repetitions: args.repetitions,
         timeoutSeconds: args.timeoutSeconds,
         imageReference: args.imageReference,
         outDir: args.outDir
       });
+      if (prMetadata) {
+        const capsuleId = basename(run.capsulePath, ".json");
+        const prMetaFile = join(args.outDir, `${capsuleId}.pr-metadata.json`);
+        writeFileSync(prMetaFile, JSON.stringify(prMetadata, null, 2), "utf8");
+      }
     } catch (error) {
       if (error instanceof ValidationError) {
         process.stderr.write(`invalid request: ${error.message}\n`);
@@ -355,9 +407,17 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
       }
       process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
       return 1;
+    } finally {
+      if (isolated !== null) {
+        isolated.cleanup();
+      }
     }
     process.stdout.write(run.report);
     process.stdout.write(`\nJSON report: ${run.jsonReport ? run.capsulePath.replace(/\.json$/, ".report.json") : run.capsulePath}\n`);
+    if (prMetadata) {
+      const capsuleId = basename(run.capsulePath, ".json");
+      process.stdout.write(`PR metadata: ${join(args.outDir, `${capsuleId}.pr-metadata.json`)}\n`);
+    }
     return VERDICT_EXIT_CODE[run.classification as DiagnosisClassification] ?? 3;
   }
   try {
