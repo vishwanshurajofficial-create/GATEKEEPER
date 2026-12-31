@@ -1,5 +1,11 @@
 // Presentation only. No domain decisions are made here.
-import type { InvestigationDiagnosis, InvestigationEvidence, ReplayCapsule } from "./domain.js";
+import type {
+  DiagnosisClassification,
+  InvestigationDiagnosis,
+  InvestigationEvidence,
+  RevisionRole,
+  ReplayCapsule
+} from "./domain.js";
 import type { CapsuleVerification } from "./capsule.js";
 
 function pad(label: string): string {
@@ -53,6 +59,7 @@ export function renderInvestigation(
   lines.push("Diagnosis (derived conclusion)");
   lines.push("-".repeat(64));
   lines.push(`${pad("classification")}${diagnosis.classification}`);
+  lines.push(`${pad("verdict")}${missionVerdict(diagnosis.classification)}`);
   lines.push(`${pad("summary")}${diagnosis.summary}`);
   lines.push(`${pad("base")}${diagnosis.base.passed} pass / ${diagnosis.base.failed} fail / ${diagnosis.base.incomplete} incomplete / ${diagnosis.base.errors} error (of ${diagnosis.base.total})`);
   lines.push(`${pad("pr")}${diagnosis.pr.passed} pass / ${diagnosis.pr.failed} fail / ${diagnosis.pr.incomplete} incomplete / ${diagnosis.pr.errors} error (of ${diagnosis.pr.total})`);
@@ -93,4 +100,90 @@ export function renderVerification(capsulePath: string, verification: CapsuleVer
     }
   }
   return `${lines.join("\n")}\n`;
+}
+
+export const VERDICT_EXIT_CODE: Record<DiagnosisClassification, number> = {
+  pr_regression: 1,
+  preexisting_failure: 2,
+  intermittent: 3,
+  environment_mismatch: 3,
+  inconclusive: 3,
+  no_regression: 0
+};
+
+export function missionVerdict(classification: DiagnosisClassification): string {
+  switch (classification) {
+    case "pr_regression":
+      return "REGRESSION_INTRODUCED";
+    case "preexisting_failure":
+      return "PRE_EXISTING_FAILURE";
+    case "no_regression":
+      return "NO_REGRESSION_DETECTED";
+    case "intermittent":
+    case "environment_mismatch":
+    case "inconclusive":
+    default:
+      return "INCONCLUSIVE";
+  }
+}
+
+export interface ReportContext {
+  readonly evidence: InvestigationEvidence;
+  readonly diagnosis: InvestigationDiagnosis;
+  readonly capsule: ReplayCapsule;
+  readonly capsulePath: string;
+}
+
+/** Machine-readable report: the same facts the capsule seals, in a stable shape a script can parse. */
+export function renderJsonReport(context: ReportContext): string {
+  const { evidence, diagnosis, capsule, capsulePath } = context;
+  const summary = (role: RevisionRole) => {
+    const revision = role === "base" ? diagnosis.base : diagnosis.pr;
+    return {
+      role,
+      total: revision.total,
+      passed: revision.passed,
+      failed: revision.failed,
+      incomplete: revision.incomplete,
+      errors: revision.errors,
+      complete: revision.complete,
+      failureSignatureIds: [...revision.failureSignatureIds]
+    };
+  };
+  const report = {
+    schemaVersion: "gatekeeper.report/1",
+    investigationId: evidence.investigationId,
+    repository: evidence.request.repository,
+    title: evidence.request.title,
+    baseCommit: { ...evidence.request.baseCommit },
+    prCommit: { ...evidence.request.prCommit },
+    command: { argv: [...evidence.request.profile.argv], repetitions: evidence.request.profile.repetitions },
+    executionMode: evidence.executionMode,
+    adapterId: evidence.adapterId,
+    environments: {
+      base: evidence.environment.base,
+      pr: evidence.environment.pr,
+      comparison: evidence.environment.comparison
+    },
+    verdict: missionVerdict(diagnosis.classification),
+    classification: diagnosis.classification,
+    summary: diagnosis.summary,
+    base: summary("base"),
+    pr: summary("pr"),
+    runs: evidence.runs.map((run) => ({
+      runId: run.runId,
+      role: run.role,
+      commitSha: run.commitSha,
+      repetition: run.repetition,
+      outcome: run.outcome,
+      exitCode: run.exitCode,
+      durationMs: run.durationMs,
+      failureSignatures: [...run.failureSignatures]
+    })),
+    uncertainties: [...diagnosis.uncertainties],
+    integrityDigest: capsule.integrity.digest,
+    capsulePath,
+    createdAt: evidence.createdAt
+  };
+  return `${JSON.stringify(report, null, 2)}\n`;
 }

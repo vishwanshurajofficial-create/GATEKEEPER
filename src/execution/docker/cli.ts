@@ -6,21 +6,34 @@ export interface CommandRunner {
   (argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome>;
 }
 
-export const dockerBinary = process.env.GATEKEEPER_DOCKER_BIN ?? "docker";
+export function dockerBinary(): string {
+  return process.env.GATEKEEPER_DOCKER_BIN ?? "docker";
+}
 export const gitBinary = process.env.GATEKEEPER_GIT_BIN ?? "git";
 
 /** Docker CLI only: no host environment is forwarded beyond PATH. */
 export function defaultDockerRunner(argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome> {
-  return runProcess([dockerBinary, ...argv], {
+  return runProcess([dockerBinary(), ...argv], {
     timeoutMs,
     env: { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin" }
   });
 }
 
+// Minimal environment for Git subprocesses: no system/global config, no credential helpers,
+// no SSH agent, no GIT_CONFIG_* overrides. Prevents url.*.insteadOf redirects and credential
+// leakage into Git operations on untrusted repositories.
+export function gitEnv(): NodeJS.ProcessEnv {
+  return {
+    PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+    GIT_CONFIG_NOSYSTEM: "1",
+    GIT_CONFIG_GLOBAL: "/dev/null"
+  };
+}
+
 export function defaultGitRunner(argv: readonly string[], timeoutMs: number): Promise<ProcessOutcome> {
   return runProcess([gitBinary, ...argv], {
     timeoutMs,
-    env: { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin" }
+    env: gitEnv()
   });
 }
 

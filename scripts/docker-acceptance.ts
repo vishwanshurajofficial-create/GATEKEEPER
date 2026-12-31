@@ -45,7 +45,7 @@ const EXPECTED_BASE_DIGEST = "sha256:557e52a0fcb928ee113df7e1fb5d4f60c1341dbda53
 /** Byte-identical for both revisions. An argv array, never a concatenated shell string. */
 export const FIXTURE_ARGV = ["npx", "--no-install", "vitest", "run", "--reporter=json", "--reporter=default", "--no-color"] as const;
 
-const DOCKER_RUNNER: CommandRunner = (argv, timeoutMs) => runProcess([dockerBinary, ...argv], { timeoutMs });
+const DOCKER_RUNNER: CommandRunner = (argv, timeoutMs) => runProcess([dockerBinary(), ...argv], { timeoutMs });
 
 /**
  * A step that cannot proceed. Carries its own detail so the caller decides how to report it: the CLI
@@ -398,6 +398,16 @@ export function loadCapsules(dir: string): CapsuleFile[] {
   return loaded;
 }
 
+/** Escape a table cell so it cannot break the Markdown table structure. */
+export function escapeTableCell(value: string): string {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/\r\n/g, " ")
+    .replace(/\n/g, " ")
+    .replace(/\r/g, " ");
+}
+
 /** The line a run's captured log shows for its container invocation. */
 export function dockerCommand(log: string): string | null {
   return log.split("\n").find((line) => line.startsWith("$ docker run")) ?? null;
@@ -497,8 +507,8 @@ async function reportMode(dir: string): Promise<number> {
   for (const run of capsule.evidence.runs) {
     const sigs =
       run.failureSignatures.map((sig) => `${sig.id.slice(0, 12)}${sig.testId ? ` (${sig.testId})` : ""}`).join(", ") || "—";
-    const summary = logSummary(run.artifacts[0]?.content ?? "").replace(/\|/g, "\\|");
-    console.log(`| ${run.runId} | ${run.role} | ${run.commitSha.slice(0, 12)} | ${run.exitCode} | ${run.durationMs} ms | ${run.outcome} | ${sigs} | ${summary} |`);
+    const summary = escapeTableCell(logSummary(run.artifacts[0]?.content ?? ""));
+    console.log(`| ${escapeTableCell(run.runId)} | ${escapeTableCell(run.role)} | ${escapeTableCell(run.commitSha.slice(0, 12))} | ${run.exitCode} | ${run.durationMs} ms | ${escapeTableCell(run.outcome)} | ${escapeTableCell(sigs)} | ${summary} |`);
   }
 
   console.log("\n## 6. Diagnosis (Mission 001 engine, unchanged)\n");
