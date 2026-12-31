@@ -144,16 +144,14 @@ Apache-2.0 above does not replace it.
 
 ## AI tools used
 
-The following AI tools were used during GATEKEEPER development, distinguished
-by role:
+AI-assisted tools were used during GATEKEEPER development, integration and testing. They are development tools and are not required dependencies of the application.
 
 | Tool | Role | Runtime inference? |
-|------|------|-------------------|
-| FreePi — DeepSeek V4.1 Flash 1214 | Development assistance via Omega gateway | No (probed only; zero-cost boundary not established) |
-| Ollama — Qwen3 1.7B | Local model inference for Mission 026 six-hour run | Yes (local, `http://localhost:11434`) |
-| Kilo Code | Development environment | No |
-| MausBot | Documentation and video-production support | No |
+|---|---|---|
+| OpenCode | AI-assisted coding environment for implementation, testing and repository maintenance | No |
+| Tirion | Agent orchestration and supported-repair delegate integration through Omega | Not invoked by the current read-only execution path |
+| Ollama — Qwen3 1.7B | Local model inference during the separately documented Mission 026 experiment | Yes, during that experiment; not part of the default execution path |
 
-No AI tool was used to fabricate evidence, generate false tool traces, or
-simulate recovery results. Tirion is named in Omega configuration as a
-supported-repair delegate but is not invoked by the read-only codebase.
+No AI tool was used to fabricate evidence, generate false tool traces, or simulate recovery results.
+
+Tirion is configured in Omega as a supported-repair delegate. The current read-only codebase does not invoke that delegate.
