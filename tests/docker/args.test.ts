@@ -63,6 +63,23 @@ describe("docker run argument construction", () => {
     expect(built.some((arg) => arg === "-c" || arg === "sh" || arg === "bash")).toBe(false);
   });
 
+  it("passes only non-credential environment variables into Docker", () => {
+    const built = args();
+    const envValues = built.flatMap((arg, index) => (arg === "--env" ? [built[index + 1]!] : []));
+    expect(envValues).toEqual(["HOME=/tmp", "CI=true"]);
+    const joined = built.join("\n");
+    for (const secretName of [
+      "GH_TOKEN",
+      "GITHUB_TOKEN",
+      "GATEKEEPER_GITHUB_TOKEN",
+      "AWS_ACCESS_KEY_ID",
+      "SSH_AUTH_SOCK",
+      "DOCKER_AUTH_CONFIG"
+    ]) {
+      expect(joined).not.toContain(secretName);
+    }
+  });
+
   it("refuses a mutable tag as the execution identity", () => {
     expect(() => args({ imageDigest: "node:22" })).toThrow(InfrastructureFailure);
     expect(() => args({ imageDigest: "sha256:short" })).toThrow(/immutable sha256 digest/);

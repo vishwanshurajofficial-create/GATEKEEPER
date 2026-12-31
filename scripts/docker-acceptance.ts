@@ -45,7 +45,7 @@ const EXPECTED_BASE_DIGEST = "sha256:557e52a0fcb928ee113df7e1fb5d4f60c1341dbda53
 /** Byte-identical for both revisions. An argv array, never a concatenated shell string. */
 export const FIXTURE_ARGV = ["npx", "--no-install", "vitest", "run", "--reporter=json", "--reporter=default", "--no-color"] as const;
 
-const DOCKER_RUNNER: CommandRunner = (argv, timeoutMs) => runProcess([dockerBinary, ...argv], { timeoutMs });
+const DOCKER_RUNNER: CommandRunner = (argv, timeoutMs) => runProcess([dockerBinary(), ...argv], { timeoutMs });
 
 /**
  * A step that cannot proceed. Carries its own detail so the caller decides how to report it: the CLI
