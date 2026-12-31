@@ -16,7 +16,7 @@ export function missingProbeConfig(env: NodeJS.ProcessEnv = process.env): readon
 /** What may be printed about the configuration: the key appears only as a length. */
 export function probeBanner(env: NodeJS.ProcessEnv = process.env): readonly string[] {
   return [
-    `probe: base_url=${env.OMEGA_MODEL_BASE_URL}`,
+    `probe: base_url=${sanitizeBaseUrl(env.OMEGA_MODEL_BASE_URL)}`,
     `probe: model=${env.OMEGA_MODEL}`,
     `probe: key=<set, ${(env.OMEGA_MODEL_API_KEY ?? "").length} chars, not shown>`
   ];
@@ -26,6 +26,20 @@ export function probeBanner(env: NodeJS.ProcessEnv = process.env): readonly stri
 export function scrubSecret(value: unknown, secret: string): string {
   const text = typeof value === "string" ? value : JSON.stringify(value);
   return secret.length === 0 ? text : text.split(secret).join("<redacted>");
+}
+
+/** Logs only the URL origin (scheme + host + port): never username, password, path, query or fragment. */
+export function sanitizeBaseUrl(value: string | undefined): string {
+  if (value === undefined || value.length === 0) {
+    return "<unset>";
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return "<invalid-url>";
+  }
+  return `${parsed.protocol}//${parsed.host}`;
 }
 
 /** Only a `passed` receipt is exit 0; every other status is a failure. */
@@ -77,7 +91,7 @@ export async function runProbe(deps: ProbeDeps = {}): Promise<number> {
   log(`probe: providerId=${receipt.providerId}`);
   log(`probe: status=${receipt.status}`);
   log(`probe: model=${env.OMEGA_MODEL}`);
-  log(`probe: base_url=${env.OMEGA_MODEL_BASE_URL}`);
+  log(`probe: base_url=${sanitizeBaseUrl(env.OMEGA_MODEL_BASE_URL)}`);
   log(`probe: challengePassed=${receipt.challengePassed}`);
   log(`probe: responseLength=${receipt.responseContentLength}`);
   log(`probe: preview=${scrubSecret(receipt.responsePreview, key)}`);
