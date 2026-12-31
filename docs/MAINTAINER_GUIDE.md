@@ -44,8 +44,7 @@ assignment, PR review, security review, releases, and abandoned work.
 ## PR review
 
 1. Confirm the PR targets `main` and uses `.github/PULL_REQUEST_TEMPLATE.md`.
-2. Confirm `npm ci`, `npm run typecheck`, and `npm test` pass (30 files / 344
-   tests reproducible via `npm test`).
+2. Confirm `npm ci`, `npm run typecheck`, and `npm test` pass (reproducible via `npm test`).
 3. Confirm the PR states: what changed, related issue, how it was tested,
    security impact, compatibility impact, documentation changes, and evidence.
 4. For security-sensitive files (`src/redact.ts`, `src/canonical.ts`,
@@ -74,10 +73,6 @@ assignment, PR review, security review, releases, and abandoned work.
 - Distinguish implemented functionality from planned roadmap items.
 - Preserve existing evidence disclosures; do not upgrade claims under
   questioning.
-
-Note: `npm run workflow` currently exits 1 with a pre-existing
-"Invalid AgentSpec: $.tools: must be an array of strings" failure. This is a
-known item in `docs/ROADMAP.md`; do not document it as passing.
 
 ## Handling incomplete or abandoned work
 

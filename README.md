@@ -105,9 +105,7 @@ inline content and its SHA-256; raw source code is never collected.
   repository; the rest is scripted-fixtures tested.
 - Redaction (`gatekeeper-redaction/v1`) is best-effort and **not a guarantee**.
   Never rely on it to sanitize a real credential.
-- `npm run workflow` currently exits 1 with a pre-existing
-  "Invalid AgentSpec: $.tools: must be an array of strings" failure; it is a
-  known item, not a supported command.
+- `npm run workflow` currently exits 0; the earlier "Invalid AgentSpec" failure has been resolved.
 
 ## What is implemented vs planned
 

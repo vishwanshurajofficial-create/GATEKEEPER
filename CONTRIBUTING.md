@@ -29,7 +29,7 @@ npm ci
 |---|---|---|
 | Install dependencies | `npm ci` | 58 packages, 0 vulnerabilities |
 | Typecheck | `npm run typecheck` | `tsc --noEmit`, exit 0 |
-| Run tests | `npm test` | `vitest run`, 30 files / 344 passed, exit 0 |
+| Run tests | `npm test` | `vitest run`, exit 0 |
 | Investigate (simulated, default) | `npm run investigate` | No Docker, no network, fixed clock |
 | Investigate a scenario | `npm run investigate -- --scenario no-regression --out .gatekeeper/capsules` | |
 | Verify a capsule | `npm run investigate -- verify .gatekeeper/capsules/<file>.json` | Independent digest + diagnosis re-check |
@@ -47,7 +47,7 @@ Do not hardcode test counts in documentation; the reproducible source of truth i
 - `src/execution/` — the execution seam: `adapter.ts` (`ExecutionAdapter` interface), `simulated.ts` (deterministic fixture adapter, the default), `docker/` (hardened container adapter), `environment.ts`, `scenarios.ts`.
 - `src/github/` — read-only GitHub Actions connector (Mission 003): incident assessment, log retrieval, image profile resolution, pipeline. Every API operation is a `GET`; nothing can create, push, comment, merge, or dispatch.
 - `scripts/` — entry points: `gatekeeper.ts` (`investigate`), `github.ts`, `docker-acceptance.ts`, `check-scaffold.ts`, omega probes.
-- `tests/` — unit, integration, and Docker acceptance tests (30 files).
+- `tests/` — unit, integration, and Docker acceptance tests.
 - `fixtures/vitest-basic/` — TypeScript + Vitest fixture used by simulated and Docker execution.
 - `capsules/` — sealed Replay Capsules (evidence, not source).
 - `.github/workflows/build.yml` — CI: typecheck, test with coverage, SonarQube analysis via OIDC (no stored token).
