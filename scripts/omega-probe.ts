@@ -13,12 +13,12 @@ export function missingProbeConfig(env: NodeJS.ProcessEnv = process.env): readon
   return REQUIRED.filter((name) => (env[name] ?? "").length === 0);
 }
 
-/** What may be printed about the configuration: the key appears only as a length. */
+/** What may be printed about the configuration: no key value or length is disclosed. */
 export function probeBanner(env: NodeJS.ProcessEnv = process.env): readonly string[] {
   return [
     `probe: base_url=${sanitizeBaseUrl(env.OMEGA_MODEL_BASE_URL)}`,
     `probe: model=${env.OMEGA_MODEL}`,
-    `probe: key=<set, ${(env.OMEGA_MODEL_API_KEY ?? "").length} chars, not shown>`
+    `probe: key=<omitted>`
   ];
 }
 
