@@ -8,7 +8,7 @@ GATEKEEPER runs the identical test command against a base commit and a PR commit
 
 ```bash
 # From the repository root
-npm install
+npm ci
 ```
 
 Required:
@@ -82,7 +82,7 @@ Optional flags with defaults:
 | Flag | Default | Meaning |
 |------|---------|---------|
 | `--out` | `.gatekeeper/capsules` | Directory for capsule + JSON + Markdown reports |
-| `--repetitions` | `2` | Runs per revision (minimum 1) |
+| `--repetitions` | `2` | Runs per revision (minimum 2, maximum 10) |
 | `--timeout` | `120` | Per-run timeout in seconds |
 | `--image` | `gatekeeper-vitest-runner:2.0.0` | Pinned container image reference |
 
