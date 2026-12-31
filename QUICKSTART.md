@@ -8,7 +8,7 @@ GATEKEEPER runs the identical test command against a base commit and a PR commit
 
 ```bash
 # From the repository root
-npm install
+npm ci
 ```
 
 Required:
