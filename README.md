@@ -55,12 +55,17 @@ Never present a simulated run as real execution. A capsule's `executionMode` fie
 | Investigate (simulated, default) | `npm run investigate` |
 | Investigate a scenario | `npm run investigate -- --scenario no-regression --out .gatekeeper/capsules` |
 | Verify a capsule | `npm run investigate -- verify .gatekeeper/capsules/<file>.json` |
-| GitHub connector (read-only) | `npm run github -- list --repo owner/name` |
+| GitHub metadata connector (read-only, GET only) | `npm run github -- list --repo owner/name` |
 | Omega validate | `npm run validate` |
 | Omega framework | `npm run framework` |
 | Scaffold check | `npm run check:scaffold` |
 
 Do not hardcode test counts in documentation; the reproducible source of truth is `npm test`.
+
+GitHub functionality is split into two parts:
+
+- **GitHub metadata connector (read-only):** `npm run github` makes `GET`-only calls to the GitHub API (public repos anonymously; private repos with a token). It cannot create branches, push commits, comment, merge, or dispatch Actions runs.
+- **GitHub PR ingestion:** resolves pull request metadata (base and head SHAs), fetches both revisions into an isolated temporary clone, and runs the same counterfactual investigation inside the hardened Docker environment. This is exercised through `npm run investigate -- --github-pr OWNER/REPO#NUMBER --command <test command>`.
 
 ## Contributing (ECWoC 2027 & Open Source)
 
@@ -81,8 +86,6 @@ Read the issue description and acceptance criteria before starting. Follow CONTR
 Have an idea or found an issue that is not listed? Open a GitHub issue with a clear problem description and reproducible evidence.
 
 All contributions must satisfy the repository's tests and review requirements.
-
-Preserve contributor issues #12–#18. Do not close, rewrite, implement, or reassign them.
 
 ## Replay Capsule verification
 
@@ -140,11 +143,9 @@ AI-assisted tools were used during GATEKEEPER development, integration, and test
 | Tool | Role | Runtime inference? |
 |---|---|---|
 | OpenCode | AI-assisted coding environment for implementation, testing, and repository maintenance | No |
-| Tirion | Agent orchestration and supported-repair delegate integration through Omega | Not invoked by the current read-only execution path |
+| Tirion | Agent orchestration and supported-repair delegate integration through Omega | Tirion is used in the GATEKEEPER development workflow and configured through Omega as a supported-repair delegate. The published GATEKEEPER runtime does not invoke autonomous repair through Tirion. |
 | Ollama — Qwen3 1.7B | Local model inference during the separately documented Mission 026 experiment | Yes, during that experiment; not part of the default execution path |
 
 No AI tool was used to fabricate evidence, generate false tool traces, or simulate recovery results.
-
-Tirion is configured in Omega as a supported-repair delegate. The current read-only codebase does not invoke that delegate.
 
 Ollama was used for the separate Mission 026 local inference experiment. It is not a required application dependency and is not invoked by the published application.
