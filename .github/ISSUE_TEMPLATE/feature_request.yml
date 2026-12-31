@@ -1,0 +1,59 @@
+name: Feature request
+description: Propose a new capability or improvement for GATEKEEPER.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Feature requests are reviewed against the roadmap in `docs/ROADMAP.md`. Proposed items are marked planned, not implemented."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are you trying to solve?
+      placeholder: "When I ..., I cannot ..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Who does this help and how?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Exactly what should happen when this is implemented.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: What is explicitly out of scope for this request.
+  - type: textarea
+    id: testing
+    attributes:
+      label: Suggested testing
+      description: How would a contributor verify this works? (`npm test`, a scenario, a capsule verification.)
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Estimated difficulty
+      options:
+        - beginner
+        - intermediate
+        - advanced
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked `docs/ROADMAP.md` and `docs/maintainer/INITIAL_ISSUE_BACKLOG.md` for overlap.
+          required: true
+        - label: I checked for duplicate issues and open PRs.
+          required: true

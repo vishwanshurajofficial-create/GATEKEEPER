@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible problem in GATEKEEPER.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for reporting a bug. Please reproduce it on `main` before filing."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear, concise description of the bug.
+      placeholder: "Running `npm test` fails with..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands and inputs needed to reproduce.
+      placeholder: |
+        1. `npm ci`
+        2. `npm run investigate -- --scenario <id>`
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        - OS and version:
+        - Node version (`node --version`):
+        - Docker available? (yes/no):
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Paste the command output or error. Redact secrets first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I reproduced this on `main`.
+          required: true
+        - label: I ran `npm run typecheck` and `npm test`.
+          required: true
+        - label: I did not include secrets, tokens, or credentials.
+          required: true
