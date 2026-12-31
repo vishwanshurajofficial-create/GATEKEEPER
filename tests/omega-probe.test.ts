@@ -5,6 +5,7 @@ import {
   probeBanner,
   probeExitCode,
   runProbe,
+  sanitizeBaseUrl,
   scrubSecret
 } from "../scripts/omega-probe.js";
 
@@ -159,5 +160,85 @@ describe("probe execution", () => {
         logError: () => {}
       })
     ).rejects.toThrow("network down");
+  });
+});
+
+describe("sanitizeBaseUrl", () => {
+  it("logs only the origin for a normal URL", () => {
+    expect(sanitizeBaseUrl("https://inference.freepi.ai/v1")).toBe("https://inference.freepi.ai");
+  });
+
+  it("never logs username or password", () => {
+    const sanitized = sanitizeBaseUrl("https://user:secret@host.example.com/v1");
+    expect(sanitized).toBe("https://host.example.com");
+    expect(sanitized).not.toContain("user");
+    expect(sanitized).not.toContain("secret");
+  });
+
+  it("never logs query parameters", () => {
+    const sanitized = sanitizeBaseUrl("https://host.example.com/?token=SECRET&q=1");
+    expect(sanitized).toBe("https://host.example.com");
+    expect(sanitized).not.toContain("token");
+    expect(sanitized).not.toContain("SECRET");
+    expect(sanitized).not.toContain("?");
+  });
+
+  it("never logs URL fragments", () => {
+    const sanitized = sanitizeBaseUrl("https://host.example.com/#token=FRAGMENT");
+    expect(sanitized).toBe("https://host.example.com");
+    expect(sanitized).not.toContain("FRAGMENT");
+    expect(sanitized).not.toContain("#");
+  });
+
+  it("includes the port when present", () => {
+    expect(sanitizeBaseUrl("https://host.example.com:8443/v1")).toBe("https://host.example.com:8443");
+  });
+
+  it("handles an unset value", () => {
+    expect(sanitizeBaseUrl(undefined)).toBe("<unset>");
+    expect(sanitizeBaseUrl("")).toBe("<unset>");
+  });
+
+  it("handles a malformed URL safely", () => {
+    expect(sanitizeBaseUrl("://not-a-url")).toBe("<invalid-url>");
+    expect(sanitizeBaseUrl("no-scheme-at-all")).toBe("<invalid-url>");
+  });
+});
+
+describe("probe never leaks URL credentials into output", () => {
+  it("omits credentials embedded in base_url from captured logs", async () => {
+    const smokeProof = vi.fn(async () => receipt("passed"));
+    const r = recorder();
+    const code = await runProbe({
+      env: configured({
+        OMEGA_MODEL_BASE_URL: "https://leak-user:leak-pass@host.example.com/path?token=SECRET#frag"
+      }),
+      smokeProof,
+      log: r.log,
+      logError: r.logError
+    });
+    expect(code).toBe(0);
+    const printed = r.lines.join("\n");
+    expect(printed).not.toContain("leak-user");
+    expect(printed).not.toContain("leak-pass");
+    expect(printed).not.toContain("SECRET");
+    expect(printed).not.toContain("frag");
+    expect(printed).not.toContain("/path");
+    expect(printed).not.toContain("?");
+    expect(printed).not.toContain("#");
+    expect(printed).toContain("base_url=https://host.example.com");
+  });
+
+  it("logs a safe placeholder for a malformed base_url", async () => {
+    const smokeProof = vi.fn(async () => receipt("passed"));
+    const r = recorder();
+    await runProbe({
+      env: configured({ OMEGA_MODEL_BASE_URL: "://broken" }),
+      smokeProof,
+      log: r.log,
+      logError: r.logError
+    });
+    const printed = r.lines.join("\n");
+    expect(printed).toContain("base_url=<invalid-url>");
   });
 });

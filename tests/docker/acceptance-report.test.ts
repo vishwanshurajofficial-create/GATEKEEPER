@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { reportMode } from "../../scripts/docker-acceptance.js";
+import { reportMode, escapeTableCell } from "../../scripts/docker-acceptance.js";
 
 /**
  * `reportMode` assembles the acceptance verdict from capsules already on disk. It is the only code
@@ -54,5 +54,45 @@ describe("reportMode", () => {
     for (const row of rows) {
       expect(row.split("|").length).toBeGreaterThanOrEqual(9);
     }
+  });
+});
+
+describe("escapeTableCell", () => {
+  it("escapes a pipe so it cannot add a table column", () => {
+    expect(escapeTableCell("a|b")).toBe("a\\|b");
+  });
+
+  it("escapes a backslash before escaping pipes", () => {
+    expect(escapeTableCell("a\\b")).toBe("a\\\\b");
+  });
+
+  it("escapes an escaped pipe without creating an extra column", () => {
+    expect(escapeTableCell("a\\|b")).toBe("a\\\\\\|b");
+  });
+
+  it("collapses newlines into spaces so rows cannot be split", () => {
+    expect(escapeTableCell("a\nb")).toBe("a b");
+  });
+
+  it("collapses carriage-return line feeds into spaces", () => {
+    expect(escapeTableCell("a\r\nb")).toBe("a b");
+  });
+
+  it("collapses a lone carriage return into a space", () => {
+    expect(escapeTableCell("a\rb")).toBe("a b");
+  });
+
+  it("leaves a safe cell unchanged", () => {
+    expect(escapeTableCell("normal summary text")).toBe("normal summary text");
+  });
+
+  it("combines all malicious characters into one inert cell", () => {
+    const malicious = `a|b\\c\\|d\ne\r\nf\rg`;
+    const escaped = escapeTableCell(malicious);
+    // After backslash escaping, the only pipe characters are the ones we escaped;
+    // no unescaped pipe or newline may remain to restructure the table.
+    expect(escaped).not.toMatch(/\n|\r|(?<!\\)\|/);
+    expect(escaped.split("\n")).toHaveLength(1);
+    expect(escaped.split("\r")).toHaveLength(1);
   });
 });

@@ -74,9 +74,25 @@ export function trustedGitPath(dirs: readonly string[] = TRUSTED_PATH_DIRS): str
   return dirs.join(":");
 }
 
+/** Absolute path to the `git` executable in a trusted directory, never the inherited PATH. */
+export function trustedGitExecutable(dirs: readonly string[] = TRUSTED_PATH_DIRS): string {
+  const gitDir = dirs.find((dir) => {
+    try {
+      accessSync(`${dir}/git`, constants.X_OK);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  if (!gitDir) {
+    throw new Error(`git is not installed in any trusted directory (${dirs.join(":")})`);
+  }
+  return `${gitDir}/git`;
+}
+
 function git(repositoryPath: string, args: readonly string[]): string {
   const result = spawnSync(
-    "git",
+    trustedGitExecutable(),
     ["-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-C", repositoryPath, ...args],
     {
       encoding: "utf8",
