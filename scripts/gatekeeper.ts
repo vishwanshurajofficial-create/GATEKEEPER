@@ -205,7 +205,7 @@ const USAGE = [
 ].join("\n");
 
 interface Args {
-  command: "investigate" | "verify" | "scenarios";
+  command: "investigate" | "verify" | "scenarios" | "help";
   scenarioId: string;
   outDir: string;
   capsulePath: string | null;
@@ -240,6 +240,10 @@ export function parseArgs(argv: readonly string[]): Args {
     imageReference: DEFAULT_IMAGE_REFERENCE
   };
   const rest = [...argv];
+  if (rest.length === 0 || rest[0] === "--help" || rest[0] === "-h") {
+    args.command = "help";
+    return args;
+  }
   if (rest[0] === "verify") {
     args.command = "verify";
     args.capsulePath = rest[1] ?? null;
@@ -338,6 +342,10 @@ export async function main(argv: readonly string[] = process.argv.slice(2)): Pro
   if (args.error !== null) {
     process.stderr.write(`${args.error}\n\n${USAGE}\n`);
     return 2;
+  }
+  if (args.command === "help") {
+    process.stdout.write(`${USAGE}\n`);
+    return 0;
   }
   if (args.command === "scenarios") {
     process.stdout.write(
