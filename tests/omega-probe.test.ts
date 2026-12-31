@@ -139,14 +139,36 @@ describe("probe execution", () => {
     expect(code).toBe(1);
   });
 
-  it("redacts a key echoed back inside the response preview", async () => {
+  it("never logs the API key or a preview containing it", async () => {
     const smokeProof = vi.fn(async () => receipt("passed", { responsePreview: `echoed ${KEY}` }));
     const r = recorder();
     await runProbe({ env: configured(), smokeProof, log: r.log, logError: r.logError });
     const printed = r.lines.join("\n");
     expect(printed).not.toContain(KEY);
-    // The surrounding text survives; only the secret is replaced.
-    expect(printed).toContain("preview=echoed <redacted>");
+    expect(printed).not.toContain("echoed");
+    expect(printed).toContain("preview=<redacted>");
+  });
+
+  it("redacts a sentinel API key from captured output", async () => {
+    const sentinel = "sk-live-not-a-real-sentinel-key";
+    const smokeProof = vi.fn(async () => receipt("passed", { responsePreview: `echoed ${sentinel}` }));
+    const r = recorder();
+    await runProbe({ env: configured({ OMEGA_MODEL_API_KEY: sentinel }), smokeProof, log: r.log, logError: r.logError });
+    const printed = r.lines.join("\n");
+    expect(printed).not.toContain(sentinel);
+    expect(printed).toContain("preview=<redacted>");
+  });
+
+  it("handles success, failure and malformed responses without logging the key", async () => {
+    const KEY = "sk-test-not-a-real-key";
+    for (const status of ["passed", "failed", "unexpected"]) {
+      const smokeProof = vi.fn(async () => receipt(status, { responsePreview: `echoed ${KEY}` }));
+      const r = recorder();
+      await runProbe({ env: configured(), smokeProof, log: r.log, logError: r.logError });
+      const printed = r.lines.join("\n");
+      expect(printed).not.toContain(KEY);
+      expect(printed).toContain("preview=<redacted>");
+    }
   });
 
   it("propagates a thrown provider error instead of reporting a pass", async () => {

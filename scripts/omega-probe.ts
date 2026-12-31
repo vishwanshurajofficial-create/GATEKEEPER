@@ -87,14 +87,13 @@ export async function runProbe(deps: ProbeDeps = {}): Promise<number> {
     live: true
   });
 
-  const key = env.OMEGA_MODEL_API_KEY ?? "";
   log(`probe: providerId=${receipt.providerId}`);
   log(`probe: status=${receipt.status}`);
   log(`probe: model=${env.OMEGA_MODEL}`);
   log(`probe: base_url=${sanitizeBaseUrl(env.OMEGA_MODEL_BASE_URL)}`);
   log(`probe: challengePassed=${receipt.challengePassed}`);
   log(`probe: responseLength=${receipt.responseContentLength}`);
-  log(`probe: preview=${scrubSecret(receipt.responsePreview, key)}`);
+  log(`probe: preview=<redacted>`);
 
   const code = probeExitCode(receipt.status);
   log(`probe: exit=${code}`);
