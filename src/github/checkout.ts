@@ -17,76 +17,66 @@ const SAFE_GIT_CONFIG = [
   "-c", "remote.origin.uploadpack="
 ];
 
-/** Returns a URL stripped of userinfo, port, query and fragment — safe to include in error messages. */
-function redactRemoteUrl(url: string): string {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    return "<unparseable>";
-  }
-  return `${parsed.protocol}//${parsed.hostname}${parsed.pathname}`;
-}
-
 // Validates a GitHub remote URL using Node's URL parser rather than a regex.
 // Returns a normalized canonical remote; never returns the unchecked original.
+// Error messages never interpolate user-controlled URL components (hostname,
+// pathname, username, password, query string or fragment) so that validation
+// failures never disclose credentials or tokens embedded in a supplied URL.
 export function normalizeGithubRemote(url: string): string {
   let parsed: URL;
   try {
     parsed = new URL(url);
   } catch {
-    throw new InfrastructureFailure(`invalid remote URL: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("invalid remote URL");
   }
 
   // Protocol must be exactly https:.
   if (parsed.protocol !== "https:") {
-    throw new InfrastructureFailure(`remote protocol must be https, got ${parsed.protocol}: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote protocol must be https");
   }
 
   // Hostname must be exactly github.com.
   if (parsed.hostname !== "github.com") {
-    throw new InfrastructureFailure(`remote host must be github.com, got ${parsed.hostname}: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote host must be github.com");
   }
 
   // No username/password (userinfo).
   if (parsed.username !== "" || parsed.password !== "") {
-    throw new InfrastructureFailure(`remote URL must not contain userinfo: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain userinfo");
   }
 
   // No port.
   if (parsed.port !== "") {
-    throw new InfrastructureFailure(`remote URL must not contain a port: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain a port");
   }
 
   // No query string or fragment.
   if (parsed.search !== "") {
-    throw new InfrastructureFailure(`remote URL must not contain a query string: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain a query string");
   }
   if (parsed.hash !== "") {
-    throw new InfrastructureFailure(`remote URL must not contain a fragment: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain a fragment");
   }
 
   // Reject backslashes anywhere in the URL string (Windows path escape).
   if (url.includes("\\")) {
-    throw new InfrastructureFailure(`remote URL must not contain backslashes: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain backslashes");
   }
 
   // Reject percent-encoded separators that could confuse path parsing.
   if (/%2F|%2f|%5C|%5c/.test(url)) {
-    throw new InfrastructureFailure(`remote URL must not contain encoded separators: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote URL must not contain encoded separators");
   }
 
   // Path must be exactly /owner/repo with an optional .git suffix.
   const pathname = parsed.pathname;
   const segments = pathname.split("/").filter((segment) => segment !== "");
   if (segments.length !== 2) {
-    throw new InfrastructureFailure(
-      `remote path must be exactly /owner/repo, got ${segments.length} segment(s): ${redactRemoteUrl(url)}`
-    );
+    throw new InfrastructureFailure("remote path must be exactly /owner/repo");
   }
   const [owner, repo] = segments;
   if (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo)) {
-    throw new InfrastructureFailure(`remote owner/repo contains invalid characters: ${redactRemoteUrl(url)}`);
+    throw new InfrastructureFailure("remote owner/repo contains invalid characters");
   }
 
   // Normalize: canonical https://github.com/owner/repo.git (add .git only if missing).
