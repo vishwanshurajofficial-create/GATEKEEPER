@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { main } from "../scripts/gatekeeper.js";
+import { SCENARIOS } from "../src/execution/scenarios.js";
 
 let outDir: string;
 const capture = () => {
@@ -60,6 +61,36 @@ describe("developer entry point", () => {
       process.stdout.write = original;
     }
     expect(written.join("")).toContain("environment-mismatch");
+  });
+
+  it("prints usage and every scenario id with no arguments or --help", async () => {
+    const captureMain = async (argv: string[]) => {
+      const original = process.stdout.write.bind(process.stdout);
+      const written: string[] = [];
+      process.stdout.write = ((chunk: string | Uint8Array) => {
+        written.push(typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8"));
+        return true;
+      }) as typeof process.stdout.write;
+      try {
+        return { code: await main(argv), output: written.join("") };
+      } finally {
+        process.stdout.write = original;
+      }
+    };
+
+    const noArgs = await captureMain([]);
+    const withHelp = await captureMain(["--help"]);
+    const withShortHelp = await captureMain(["-h"]);
+
+    expect(noArgs.code).toBe(0);
+    expect(withHelp.code).toBe(0);
+    expect(withShortHelp.code).toBe(0);
+    expect(withHelp.output).toBe(noArgs.output);
+    expect(withShortHelp.output).toBe(noArgs.output);
+    expect(noArgs.output).toContain("Usage:");
+    for (const id of Object.keys(SCENARIOS)) {
+      expect(noArgs.output).toContain(id);
+    }
   });
 
   it("exits non-zero with usage on an invalid argument", async () => {
