@@ -53,14 +53,16 @@ describe("configuration validation", () => {
 });
 
 describe("credential-safe logging", () => {
-  it("describes the key only by length", () => {
-    const banner = probeBanner(configured()).join("\n");
-    expect(banner).toContain(`key=<set, ${KEY.length} chars, not shown>`);
-    expect(banner).not.toContain(KEY);
+  it("never discloses the key or its length", () => {
+    const sentinel = "sk-sentinel-not-a-real-key";
+    const banner = probeBanner({ ...configured(), OMEGA_MODEL_API_KEY: sentinel }).join("\n");
+    expect(banner).not.toContain(sentinel);
+    expect(banner).not.toContain(String(sentinel.length));
+    expect(banner).toContain("key=<omitted>");
   });
 
-  it("never prints an unset key length as a value", () => {
-    expect(probeBanner({}).join("\n")).toContain("key=<set, 0 chars, not shown>");
+  it("uses the static marker even when the key is unset", () => {
+    expect(probeBanner({}).join("\n")).toContain("key=<omitted>");
   });
 
   it("replaces every occurrence of the secret, and leaves text alone when there is none", () => {
